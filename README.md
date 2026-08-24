@@ -28,6 +28,12 @@ claude plugin install project-context@persisted-context-routing
 
 The Claude UI marketplace URL field does not accept absolute local filesystem paths such as `/Users/chris/projects/persisted-context-routing/`. For that field, publish this repository to a git host and enter the GitHub `owner/repo` shorthand or the hosted git URL.
 
+For this repository, use:
+
+```text
+ssh://git@192.168.8.207:30009/mfpudge/persisted-context-routing.git
+```
+
 For local testing:
 
 ```bash
