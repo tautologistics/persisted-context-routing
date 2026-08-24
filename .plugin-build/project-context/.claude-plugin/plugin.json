@@ -1,0 +1,8 @@
+{
+  "name": "project-context",
+  "version": "0.1.0",
+  "description": "Progressive project context routing for durable Markdown project memory.",
+  "author": {
+    "name": "Local developer"
+  }
+}
