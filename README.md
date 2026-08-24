@@ -19,6 +19,13 @@ Both marketplace manifests point to `./plugins/project-context`.
 
 ## Claude Code
 
+Add the local marketplace from the repository root:
+
+```bash
+claude plugin marketplace add .
+claude plugin install project-context@persisted-context-routing
+```
+
 For local testing:
 
 ```bash
