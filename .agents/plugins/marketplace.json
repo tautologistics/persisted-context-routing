@@ -1,0 +1,20 @@
+{
+  "name": "persisted-context-routing",
+  "interface": {
+    "displayName": "Persisted Context Routing"
+  },
+  "plugins": [
+    {
+      "name": "project-context",
+      "source": {
+        "source": "local",
+        "path": "./plugins/project-context"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

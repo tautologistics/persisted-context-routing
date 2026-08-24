@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "persisted-context-routing",
+  "version": "0.1.0",
+  "description": "Project context routing plugins for durable Markdown project memory.",
+  "owner": {
+    "name": "Local developer"
+  },
+  "plugins": [
+    {
+      "name": "project-context",
+      "description": "Progressive project context routing for durable Markdown project memory.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Local developer"
+      },
+      "source": "./plugins/project-context",
+      "category": "productivity"
+    }
+  ]
+}
