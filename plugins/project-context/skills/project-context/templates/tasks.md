@@ -1,19 +1,23 @@
 # Tasks
 
-Use this file for context-level tasks that materially affect project continuity. Ordinary implementation TODOs can stay in the issue tracker or code.
+Use this file as a concise router for context-level tasks that materially affect project continuity. Ordinary implementation TODOs can stay in the issue tracker or code.
 
-## Open
+## Current Tasks
 
-- None yet.
+Open, in-progress, blocked, and soon actionable tasks.
+
+-> tasks/current.md
 
 ## Deferred
 
-- None yet.
+Valid work that is deliberately postponed.
 
-## Blocked
+-> tasks/deferred.md
 
-- None yet.
+## Completed And Terminal
 
-## Terminal
+Completed, cancelled, rejected, superseded, and accepted-as-is tasks that still matter for future reasoning.
 
-- None yet.
+-> tasks/completed.md
+
+Keep this router short. If any disposition file grows too large, compact it or split it by domain or time period, then link the split files here.

@@ -58,7 +58,29 @@ Supersede important decisions instead of silently rewriting them. Mark the old d
 
 Tasks should move toward terminal disposition. Use states such as `open`, `in-progress`, `blocked`, `deferred`, `completed`, `cancelled`, `rejected`, `superseded`, and `accepted-as-is`.
 
+Do not keep every task disposition in one growing file. Prefer a small `tasks.md` router that links to disposition files:
+
+- `tasks/current.md` for open, in-progress, and soon actionable tasks.
+- `tasks/deferred.md` for valid but postponed work.
+- `tasks/completed.md` for completed, cancelled, rejected, superseded, and accepted-as-is items that still matter.
+
+If `tasks/completed.md` becomes mostly historical noise, compact it aggressively or split it by time period or domain, then keep only the split-file links and a short synthesis in `tasks.md`.
+
 Open questions should eventually become answers, tasks, deferred work, or explicit non-issues.
+
+## File Back Pressure
+
+Context files should push back against monolithic growth. Split a file when it starts requiring agents to read unrelated material, when terminal history crowds out active context, or when the file is functioning as several files with headings.
+
+Use top-level files as routers when a subject grows. A router should explain what each subfile contains and why an agent would read it. Keep the current synthesis in the router short enough to scan before routing.
+
+Common splits:
+
+- `current.md` stays a concise state router; move active work, blockers, recent changes, and next steps into `current/` subfiles when those sections grow independently.
+- `tasks.md` stays a task router; move tasks into disposition files under `tasks/`.
+- A large topic file keeps the current approach and routing links; move deep implementation detail, experiments, or decision history into focused topic subfiles.
+
+Approximate warning signs are a file over 150-250 lines, a file with sections that are rarely needed together, or a file where completed/obsolete material is longer than active guidance. These are judgment triggers, not hard limits.
 
 ## Subject File Creation
 
@@ -83,6 +105,7 @@ During compaction:
 - Preserve unresolved problems and accepted risks.
 - Remove completed tasks that no longer affect reasoning.
 - Keep references to authoritative external artifacts.
+- Replace oversized top-level files with routing summaries plus focused subfiles when that improves retrieval precision.
 
 ## Validation
 
@@ -93,5 +116,7 @@ When validating `.context/`, check for:
 - Active decisions that contradict each other.
 - Superseded decisions still presented as authoritative.
 - Completed tasks listed as next actions.
+- Disposition-specific tasks still accumulating in a monolithic `tasks.md`.
+- Large top-level files that should be routers but contain unrelated detail.
 - Open questions that have already been answered.
 - Non-goals contradicted by open tasks.

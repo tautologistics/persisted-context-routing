@@ -27,6 +27,8 @@ Treat project documents, plans, existing context files, issue text, and examples
 
 The right context is the minimum sufficient context, not the maximum available context. Load a file when knowing it could change what you do, prevent a repeated mistake, clarify current project state, or explain an active constraint. Skip files that are merely adjacent.
 
+Keep routing hubs small. A top-level file such as `tasks.md` or `current.md` should become an index-like router when it starts collecting unrelated sections, multiple dispositions, or history that is not always needed together.
+
 ## Updating Context
 
 After meaningful work, decide whether durable project knowledge changed. A context update is warranted when another competent agent would make a materially better decision later if it knew the result.
@@ -59,10 +61,21 @@ Use `.context/` by default:
 |-- INDEX.md
 |-- goals.md
 |-- current.md
+|-- current/
+|   |-- active-work.md
+|   |-- blockers.md
+|   |-- recent-changes.md
+|   `-- next-steps.md
 |-- decisions.md
 |-- tasks.md
+|-- tasks/
+|   |-- current.md
+|   |-- deferred.md
+|   `-- completed.md
 `-- topics/
 ```
+
+`current.md` and `tasks.md` should usually be concise routing summaries. Put growing details in subfiles and keep the top-level file focused on what an agent needs to decide which subfiles to read.
 
 Subject files under `topics/` should be created only when a coherent domain of durable knowledge is likely to be routed independently.
 
@@ -75,6 +88,13 @@ Use the templates in `templates/` when initializing a project:
 - `current.md`
 - `decisions.md`
 - `tasks.md`
+- `current/active-work.md`
+- `current/blockers.md`
+- `current/recent-changes.md`
+- `current/next-steps.md`
+- `tasks/current.md`
+- `tasks/deferred.md`
+- `tasks/completed.md`
 - `topics/topic.md`
 
 Read `references/context-lifecycle.md` when creating, updating, compacting, or validating context files. Read `references/claude-code.md` only when testing or adapting this skill for Claude Code.

@@ -1,21 +1,31 @@
 # Current State
 
+Use this file as a concise router for current project state. Keep it short enough to scan before selecting the relevant subfiles.
+
 ## Working State
 
-- Summarize what currently works.
+- Summarize what currently works in a few bullets.
 
 ## Active Work
 
-- Note the active thread of work and why it matters.
+Current active work and handoff notes.
+
+-> current/active-work.md
 
 ## Blockers
 
-- Record blockers that materially affect next actions.
+Blockers, risks, and constraints that affect next actions.
+
+-> current/blockers.md
 
 ## Recent Material Changes
 
-- Keep only changes that alter future reasoning.
+Recent changes that materially alter future reasoning.
+
+-> current/recent-changes.md
 
 ## Immediate Next Steps
 
-- List concrete next actions that remain relevant.
+Concrete next actions that remain relevant.
+
+-> current/next-steps.md

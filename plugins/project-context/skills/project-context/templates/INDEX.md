@@ -14,6 +14,8 @@ What currently works, active work, blockers, recent material changes, and immedi
 
 -> current.md
 
+Load only the linked `current/` subfiles that are relevant to the task.
+
 ## Decisions
 
 Authoritative architectural and implementation decisions, including superseded decisions that explain current constraints.
@@ -25,6 +27,8 @@ Authoritative architectural and implementation decisions, including superseded d
 Important open, blocked, deferred, completed, cancelled, rejected, or superseded context-level tasks.
 
 -> tasks.md
+
+Load only the linked `tasks/` disposition files that are relevant to the task.
 
 ## Subject Context
 
