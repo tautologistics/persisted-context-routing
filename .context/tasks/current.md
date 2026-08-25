@@ -4,27 +4,6 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-002 - Define Execution Profile Policy
-
-Description: Add focused policy references for task assessment dimensions and the abstract `execution_profile` schema.
-
-Acceptance criteria:
-- Policy defines task_class, complexity, consequence, ambiguity, model_tier, reasoning_effort, delegation, context_policy, verification_policy, escalation_policy, and persistence_policy.
-- Policy uses abstract model tiers only: small, standard, strong, frontier.
-- The skill routes to the policy reference when assessment or model/reasoning selection is needed.
-
-Verification:
-- Check references from `SKILL.md` to policy files resolve.
-- Run `git diff --check`.
-
-Dependencies: AO-001.
-
-Files likely touched:
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/SKILL.md`
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/policy.md`
-
-Estimated scope: Small, 2 files.
-
 ### AO-003 - Define Project-Context Handoff In Adaptive Orchestration
 
 Description: Document how adaptive orchestration consumes `project-context.resolve_context` and returns durable updates through `project-context.persist_updates`.

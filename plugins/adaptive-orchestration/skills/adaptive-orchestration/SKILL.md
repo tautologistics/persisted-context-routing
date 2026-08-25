@@ -31,6 +31,11 @@ Adaptive orchestration owns:
 
 1. Build a concise task descriptor from the user request, scope, anchors, constraints, and intended output.
 2. Call `project-context` for the minimum durable context needed when project context may affect the task.
-3. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-4. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-5. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+3. Read `references/policy.md` when task assessment, model tier selection, reasoning effort selection, or an `execution_profile` is needed.
+4. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+5. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+6. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+
+## Policy References
+
+- `references/policy.md`: task assessment dimensions, abstract `execution_profile` schema, default model tier and reasoning effort policy, delegation, context, verification, escalation, and persistence policy.
