@@ -1,6 +1,6 @@
 # Tasks
 
-Use this file as a concise router for context-level tasks that materially affect project continuity. Ordinary implementation TODOs can stay in the issue tracker or code.
+Use this file as the stable hub for context-level tasks that materially affect project continuity. Ordinary implementation TODOs can stay in the issue tracker or code. Keep only routing context and high-signal synthesis here; route disposition detail to `tasks/` breakout files.
 
 ## Current Tasks
 

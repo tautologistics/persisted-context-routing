@@ -70,9 +70,9 @@ Open questions should eventually become answers, tasks, deferred work, or explic
 
 ## File Back Pressure
 
-Context files should push back against monolithic growth. Split a file when it starts requiring agents to read unrelated material, when terminal history crowds out active context, or when the file is functioning as several files with headings.
+Context files should push back against monolithic growth. A file may start flat when the project is small. Split it when it starts requiring agents to read unrelated material, when terminal history crowds out active context, when multiple sections grow independently, or when the file is functioning as several files with headings.
 
-Use top-level files as routers when a subject grows. A router should explain what each subfile contains and why an agent would read it. Keep the current synthesis in the router short enough to scan before routing.
+Use the original file as a hub when a subject grows. The hub should keep a short preamble or contextual description, preserve the current synthesis that is almost always useful, and explain what each breakout file contains and why an agent would read it. Put detailed material in a same-named subdirectory or an already established domain directory.
 
 Common splits:
 
@@ -81,6 +81,15 @@ Common splits:
 - A large topic file keeps the current approach and routing links; move deep implementation detail, experiments, or decision history into focused topic subfiles.
 
 Approximate warning signs are a file over 150-250 lines, a file with sections that are rarely needed together, or a file where completed/obsolete material is longer than active guidance. These are judgment triggers, not hard limits.
+
+When splitting an existing file:
+
+1. Keep the original filename as the stable entry point.
+2. Add a short preamble describing the subject and routing criteria.
+3. Move independently useful sections into breakout files.
+4. Replace moved sections with links and one-line descriptions.
+5. Update `.context/INDEX.md` only when the top-level routing surface changes.
+6. Preserve relative links and important rationale during the move.
 
 ## Subject File Creation
 

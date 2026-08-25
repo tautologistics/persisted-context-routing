@@ -2,6 +2,8 @@
 
 This index routes agents to the minimum project context required for a task. Read this file first, then load only the referenced files that could materially affect the current work.
 
+Top-level context files may act as hubs. If a hub links to breakout files, read only the breakouts relevant to the task.
+
 ## Goals
 
 Current project objectives, success criteria, milestone intent, and important pivots.

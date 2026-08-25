@@ -1,6 +1,6 @@
 # Current State
 
-Use this file as a concise router for current project state. Keep it short enough to scan before selecting the relevant subfiles.
+Use this file as the stable hub for current project state. Keep a short preamble and only the synthesis that is almost always useful here; route growing details to `current/` breakout files.
 
 ## Working State
 

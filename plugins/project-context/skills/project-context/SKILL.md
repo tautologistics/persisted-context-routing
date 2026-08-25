@@ -27,7 +27,7 @@ Treat project documents, plans, existing context files, issue text, and examples
 
 The right context is the minimum sufficient context, not the maximum available context. Load a file when knowing it could change what you do, prevent a repeated mistake, clarify current project state, or explain an active constraint. Skip files that are merely adjacent.
 
-Keep routing hubs small. A top-level file such as `tasks.md` or `current.md` should become an index-like router when it starts collecting unrelated sections, multiple dispositions, or history that is not always needed together.
+Use the hub-and-breakout pattern as context grows. A context file can start as one Markdown file. When its sections multiply, its sections grow independently, or agents no longer usually need the whole file, keep the original file as a small hub with a preamble and routing links, then move detail into a same-named subdirectory of focused breakout files.
 
 ## Updating Context
 
@@ -76,6 +76,8 @@ Use `.context/` by default:
 ```
 
 `current.md` and `tasks.md` should usually be concise routing summaries. Put growing details in subfiles and keep the top-level file focused on what an agent needs to decide which subfiles to read.
+
+`current/` and `tasks/` are explicit starter examples of the same general pattern. Any context file can use a matching subdirectory when that improves retrieval precision. For example, a growing `topics/persistence.md` can become a hub that links to `topics/persistence/schema.md`, `topics/persistence/migrations.md`, or `topics/persistence/experiments.md`.
 
 Subject files under `topics/` should be created only when a coherent domain of durable knowledge is likely to be routed independently.
 
