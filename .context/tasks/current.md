@@ -4,29 +4,6 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-001 - Scaffold Adaptive Orchestration Plugin Source
-
-Description: Create the visible sibling plugin source layout for adaptive orchestration without marketplace entries yet.
-
-Acceptance criteria:
-- `plugins/adaptive-orchestration/` exists with portable Codex and Claude plugin metadata where appropriate.
-- `skills/adaptive-orchestration/SKILL.md` exists with shared frontmatter limited to `name` and `description`.
-- The skill body states that adaptive orchestration owns execution policy and calls `project-context` for durable context.
-
-Verification:
-- Run JSON parsing for any new plugin manifests.
-- Check shared `SKILL.md` frontmatter stays portable.
-- Run `git diff --check`.
-
-Dependencies: None.
-
-Files likely touched:
-- `plugins/adaptive-orchestration/.codex-plugin/plugin.json`
-- `plugins/adaptive-orchestration/.claude-plugin/plugin.json`
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/SKILL.md`
-
-Estimated scope: Small, 3 files.
-
 ### AO-002 - Define Execution Profile Policy
 
 Description: Add focused policy references for task assessment dimensions and the abstract `execution_profile` schema.

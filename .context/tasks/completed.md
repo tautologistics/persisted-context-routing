@@ -9,6 +9,7 @@ Remove entries that no longer affect future decisions. If this file grows large,
 - Created and published the initial `project-context` marketplace layout.
 - Initialized `.context/` and project bootstrap files for future adaptive orchestration work.
 - Defined the `project-context` integration contract for adaptive orchestration as behavior-level `resolve_context` and `persist_updates` operations.
+- Completed AO-001 by adding visible `plugins/adaptive-orchestration/` source with Codex and Claude plugin metadata plus portable shared skill frontmatter. Marketplace entries remain intentionally deferred to AO-006.
 
 ## Cancelled
 
