@@ -1,0 +1,9 @@
+# Recent Material Changes
+
+Record only recent changes that materially alter future reasoning. Fold stale entries into the relevant durable context and remove them from this file.
+
+## Changes
+
+- Initialized `.context/` for this marketplace repository.
+- Added project-level bootstrap instructions in `AGENTS.md` and `CLAUDE.md`.
+- Captured the planned adaptive orchestration skill as a sibling-skill direction.

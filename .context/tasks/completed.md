@@ -1,0 +1,26 @@
+# Completed And Terminal Tasks
+
+Use this file for completed, cancelled, rejected, superseded, and accepted-as-is context-level tasks that still matter for future reasoning.
+
+Remove entries that no longer affect future decisions. If this file grows large, compact it or split it by domain or time period.
+
+## Completed
+
+- Created and published the initial `project-context` marketplace layout.
+- Initialized `.context/` and project bootstrap files for future adaptive orchestration work.
+
+## Cancelled
+
+- None currently.
+
+## Rejected
+
+- None currently.
+
+## Superseded
+
+- None currently.
+
+## Accepted As-Is
+
+- None currently.

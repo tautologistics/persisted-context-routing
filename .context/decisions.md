@@ -1,0 +1,50 @@
+# Decisions
+
+Use this file for durable decisions that affect future implementation or planning. Do not record routine code churn.
+
+## DEC-001 - Use Visible Plugin Source Layout
+
+Status: active
+Date: 2026-08-25
+
+### Decision
+
+Keep plugin source in visible conventional directories under `plugins/<plugin-name>/`.
+
+### Rationale
+
+This repository is meant to be referenced as a marketplace. Visible plugin source makes the repository inspectable, avoids confusion from generated build directories, and works for both Codex and Claude Code marketplace flows.
+
+### Consequences
+
+- New plugins should be added as siblings under `plugins/` unless the user explicitly chooses a different packaging model.
+- Generated caches and build artifacts should stay out of the repository.
+- Marketplace manifests must point to the visible source directories.
+
+### Related Context
+
+- topics/plugin-marketplace.md
+
+## DEC-002 - Keep Project Context And Execution Orchestration Separate
+
+Status: active
+Date: 2026-08-25
+
+### Decision
+
+Add adaptive model/context orchestration as a sibling skill or plugin, not as expanded responsibility inside `project-context`.
+
+### Rationale
+
+`project-context` owns durable project knowledge, routing, synthesis, and persistence. Adaptive orchestration owns task assessment, model tier, reasoning effort, delegation, context isolation, escalation, and verification policy. Merging those responsibilities would make `project-context` less portable and less clear.
+
+### Consequences
+
+- `project-context` may gain a narrow integration contract for resolving relevant context and persisting durable findings.
+- Adaptive orchestration should query `project-context` for minimal persisted context instead of reading all `.context/` files or owning the context store.
+- Provider-specific model names belong in orchestration provider mappings, not in durable project-context behavior.
+
+### Related Context
+
+- topics/adaptive-orchestration.md
+- goals.md
