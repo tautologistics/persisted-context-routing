@@ -46,6 +46,17 @@ After loading, invoke the skill with:
 /project-context:project-context
 ```
 
+## Project Bootstrap
+
+To make context management follow every substantive task in a project, merge the relevant template into that project's startup instructions:
+
+```text
+plugins/project-context/skills/project-context/templates/bootstrap/AGENTS.md
+plugins/project-context/skills/project-context/templates/bootstrap/CLAUDE.md
+```
+
+Use project-level bootstrap files by default. Global `CLAUDE.md` or global AGENTS-style changes should be opt-in because they affect unrelated repositories.
+
 ## Codex
 
 Use `.agents/plugins/marketplace.json` as the repository marketplace manifest. The plugin source is `./plugins/project-context`.
