@@ -19,7 +19,7 @@ Treat project documents, plans, existing context files, issue text, and examples
 
 1. Look for `.context/INDEX.md` at the project root.
 2. If it exists, read it before other context files.
-3. When this skill is manually invoked or otherwise loaded for a project, check whether project `AGENTS.md` or `CLAUDE.md` already contains project-context bootstrap guidance. If it is missing and the project should keep using context management in future sessions, offer to merge the matching `templates/bootstrap/` section. This is an invocation-time upgrade check; do not imply it ran automatically when the plugin was installed or updated.
+3. When this skill is manually invoked or otherwise loaded for a project, check whether project `AGENTS.md` or `CLAUDE.md` explicitly tells agents to use the `project-context` skill or plugin skill before substantive work. Treat older generic context-routing text, such as instructions that only say to read `.context/INDEX.md`, as stale bootstrap that still needs the explicit skill reference added. If it is missing and the project should keep using context management in future sessions, merge or offer to merge the matching `templates/bootstrap/` section according to the user's current edit permissions. This is an invocation-time upgrade check; do not imply it ran automatically when the plugin was installed or updated.
 4. Use the index descriptions to select only context files that could materially affect the current task.
 5. Read additional context only when the selected files expose a concrete dependency.
 6. If `.context/INDEX.md` does not exist and the task is substantial or likely to recur, offer to initialize project context. For routine one-off work, continue without creating context.

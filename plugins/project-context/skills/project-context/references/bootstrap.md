@@ -28,10 +28,11 @@ Do not write global bootstrap files such as `~/.claude/CLAUDE.md` or a global AG
 The skill cannot assume its body ran just because a plugin was installed or updated. Treat bootstrap detection as an invocation-time check:
 
 1. When this skill is manually invoked or otherwise selected in a project, inspect project `AGENTS.md` and `CLAUDE.md` if they exist.
-2. Consider bootstrap present when the file tells agents to use `project-context` before substantive work and to read `.context/INDEX.md` for routing.
-3. If bootstrap is absent, tell the user that this upgrade requires manual invocation once, then offer to merge the matching template into the project-level file.
-4. If both files exist, prefer updating both so Codex and Claude Code behave consistently.
-5. If neither file exists, offer to create the file that matches the current agent environment, and mention the other template when cross-agent compatibility is desired.
+2. Consider current bootstrap present only when the file explicitly tells agents to use the `project-context` skill or plugin skill before substantive work and to read `.context/INDEX.md` for routing.
+3. Treat generic context-routing instructions as stale when they mention `.context/INDEX.md` but do not mention `project-context`. Do not classify those files as already upgraded.
+4. If bootstrap is absent or stale, tell the user that this upgrade requires manual invocation once, then merge or offer to merge the matching template into the project-level file according to the user's current edit permissions.
+5. If both files exist, prefer updating both so Codex and Claude Code behave consistently.
+6. If neither file exists, offer to create the file that matches the current agent environment, and mention the other template when cross-agent compatibility is desired.
 
 ## Bootstrap Behavior
 

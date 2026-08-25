@@ -57,7 +57,7 @@ plugins/project-context/skills/project-context/templates/bootstrap/CLAUDE.md
 
 Use project-level bootstrap files by default. Global `CLAUDE.md` or global AGENTS-style changes should be opt-in because they affect unrelated repositories.
 
-This bootstrap check is not automatic on plugin install or update. Invoke the skill once in a project so it can inspect `AGENTS.md` and `CLAUDE.md`, then merge the missing project-level bootstrap guidance.
+This bootstrap check is not automatic on plugin install or update. Invoke the skill once in a project so it can inspect `AGENTS.md` and `CLAUDE.md`, then merge missing or stale project-level bootstrap guidance. Older files that only say to read `.context/INDEX.md` should be upgraded to explicitly reference the `project-context` skill.
 
 ## Codex
 
