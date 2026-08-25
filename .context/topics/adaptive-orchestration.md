@@ -23,16 +23,18 @@ Adaptive orchestration should own:
 - verification and independent review policy;
 - provider capability mappings.
 
-## Integration Contract To Define
+## Integration Contract
 
-Prefer a narrow conceptual contract rather than coupling orchestration to `.context/` internals:
+The `project-context` plugin now defines a narrow conceptual integration contract rather than coupling orchestration to `.context/` internals:
 
 ```text
-project-context.resolve(task_descriptor) -> context_manifest
-project-context.persist(durable_updates) -> update_plan
+project-context.resolve_context(task_descriptor) -> context_manifest
+project-context.persist_updates(durable_updates) -> update_result
 ```
 
-The orchestration skill should ask for the minimum persisted context required for the current task, then return durable findings, decisions, issues, or actions to `project-context` for persistence.
+The orchestration skill should ask for the minimum persisted context required for the current task, then return durable findings, decisions, issues, or actions to `project-context` for persistence. The contract is behavior-level and portable across skill instructions, CLI commands, MCP adapters, or in-process wrappers; it does not require orchestration to depend on `.context/` file topology.
+
+Authoritative contract details live in `plugins/project-context/skills/project-context/references/integration-contract.md`.
 
 ## MVP Scope
 

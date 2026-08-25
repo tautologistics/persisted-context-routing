@@ -5,7 +5,6 @@ List concrete next actions that remain relevant across sessions.
 ## Immediate
 
 - Add the sibling adaptive orchestration plugin or skill scaffold in a visible conventional location.
-- Define the narrow integration contract between adaptive orchestration and `project-context`.
 - Update marketplace manifests only after the new plugin or skill source exists.
 
 ## Later

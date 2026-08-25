@@ -40,12 +40,25 @@ Preserve synthesized knowledge rather than a chronological work log. Fold discov
 
 Do not overwrite concurrent or user edits. Before editing a context file, re-read the target file if time has passed or other agents may be active.
 
+## Integration Contract
+
+Other skills, plugins, wrappers, or agents may integrate with `project-context` through two conceptual operations:
+
+- `resolve_context(task_descriptor) -> context_manifest`: route from a task descriptor to the minimum durable context needed for that task.
+- `persist_updates(durable_updates) -> update_result`: accept durable findings, decisions, issues, non-goals, deferred work, and actions, then synthesize them into project context.
+
+These operations describe portable behavior, not a required API, MCP schema, or file layout. Integrations must not depend on `.context/` internals beyond the stable project root convention and the index-first routing model. `project-context` remains responsible only for durable knowledge routing and persistence; model selection, delegation policy, reasoning effort, escalation, and verification strategy belong to orchestration layers.
+
+Read `references/integration-contract.md` when designing or adapting integrations with orchestration skills, CLIs, MCP servers, subagents, or other callers.
+
 ## Context Operations
 
 - `initialize`: create `.context/INDEX.md` and starter context files from the templates.
 - `route`: read the index and choose context files for the current task.
 - `read-context`: read the selected files and summarize only task-relevant facts.
+- `resolve-context`: produce a minimal context manifest for a caller-supplied task descriptor.
 - `update-context`: incorporate durable outcomes into synthesized context.
+- `persist-updates`: synthesize caller-supplied durable updates into the correct context files.
 - `record-decision`: add or supersede an architectural or implementation decision.
 - `record-discovery`: persist a discovery and integrate it into the proper subject.
 - `record-issue`: record a durable problem, risk, limitation, or accepted issue.
@@ -105,3 +118,5 @@ Use the templates in `templates/` when initializing a project:
 - `topics/topic.md`
 
 Read `references/context-lifecycle.md` when creating, updating, compacting, or validating context files. Read `references/bootstrap.md` when installing or advising always-on project context bootstrapping. Read `references/claude-code.md` only when testing or adapting this skill for Claude Code.
+
+Read `references/integration-contract.md` when another skill, plugin, wrapper, MCP adapter, or agent needs to call into project-context behavior without coupling to `.context/` file internals.

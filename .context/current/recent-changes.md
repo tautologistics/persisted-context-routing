@@ -7,3 +7,4 @@ Record only recent changes that materially alter future reasoning. Fold stale en
 - Initialized `.context/` for this marketplace repository.
 - Added project-level bootstrap instructions in `AGENTS.md` and `CLAUDE.md`.
 - Captured the planned adaptive orchestration skill as a sibling-skill direction.
+- Defined a transport-independent `project-context` integration contract for adaptive orchestration.
