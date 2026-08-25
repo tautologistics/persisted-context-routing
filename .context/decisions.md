@@ -48,3 +48,27 @@ Add adaptive model/context orchestration as a sibling skill or plugin, not as ex
 
 - topics/adaptive-orchestration.md
 - goals.md
+
+## DEC-003 - Use Abstract Execution Profiles For Adaptive Orchestration
+
+Status: active
+Date: 2026-08-25
+
+### Decision
+
+The adaptive orchestration MVP should produce an abstract `execution_profile` rather than selecting provider-specific model names in core skill instructions.
+
+### Rationale
+
+The skill needs to guide model selection and reasoning effort while remaining portable across Codex, Claude Code, and runtimes with different enforcement capabilities. Abstract tiers let the skill express policy without coupling shared behavior to current vendor names or flags.
+
+### Consequences
+
+- Core adaptive orchestration policy should use abstract fields such as `model_tier`, `reasoning_effort`, `delegation`, `context_policy`, `verification_policy`, and `escalation_policy`.
+- Exact model names, CLI flags, or runtime-specific settings belong in optional provider mapping references or adapters.
+- When a runtime cannot enforce a profile field, the skill should degrade to explicit guidance instead of treating that as a fatal error.
+
+### Related Context
+
+- topics/adaptive-orchestration.md
+- topics/adaptive-orchestration/mvp.md

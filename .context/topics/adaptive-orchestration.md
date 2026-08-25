@@ -4,6 +4,8 @@
 
 Add an adaptive model/context orchestration capability as a sibling skill or plugin. Its purpose is to manage execution policy for tasks while using `project-context` as the durable project knowledge substrate.
 
+The next implementation target is an MVP sibling plugin or skill that produces an abstract `execution_profile` for a task. The profile should guide model tier, reasoning effort, delegation, context use, verification, and escalation without hard-coding provider-specific model names into portable skill behavior.
+
 ## Responsibility Boundary
 
 `project-context` owns:
@@ -36,13 +38,16 @@ The orchestration skill should ask for the minimum persisted context required fo
 
 Authoritative contract details live in `plugins/project-context/skills/project-context/references/integration-contract.md`.
 
+## MVP And Task Plan
+
+Read `adaptive-orchestration/mvp.md` for the MVP definition, prerequisite context contract, phased implementation plan, launchable task IDs, and verification checkpoints.
+
 ## MVP Scope
 
-- Read a user or project execution profile if present.
-- Classify the task with lightweight dimensions such as complexity, consequence, ambiguity, scope, context volume, and verification availability.
-- Select abstract model tier, reasoning tier, delegation pattern, context policy, verification strategy, and escalation threshold.
-- Use isolated workers for context-heavy exploration when the environment supports them.
-- Persist only durable project conclusions through `project-context`; discard exploratory transcripts.
+- Produce an abstract `execution_profile` from a task descriptor and a `project-context` manifest.
+- Keep provider-specific model mapping optional and separate from core policy.
+- Scaffold only enough portable skill/plugin structure to validate Codex and Claude Code compatibility.
+- Persist durable orchestration outcomes through `project-context`; discard exploratory transcripts.
 
 ## Non-Goals
 
@@ -53,5 +58,6 @@ Authoritative contract details live in `plugins/project-context/skills/project-c
 
 ## Related Context
 
+- adaptive-orchestration/mvp.md
 - decisions.md
 - tasks/current.md
