@@ -10,7 +10,6 @@ None currently.
 
 - After AO-001: review source layout before adding marketplace entries.
 - After AO-002 and AO-003: confirm the MVP can produce an `execution_profile` from a task descriptor plus `project-context` manifest.
-- After AO-007: review whether examples are sufficient to launch implementation sessions without extra planning.
 
 ## In Progress
 

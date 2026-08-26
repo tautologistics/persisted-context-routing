@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Review whether the AO-007 examples are sufficient to launch implementation sessions without extra planning.
+- None currently.
 
 ## Later
 

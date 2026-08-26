@@ -49,6 +49,10 @@ Read `adaptive-orchestration/mvp.md` for the MVP definition, prerequisite contex
 - Scaffold only enough portable skill/plugin structure to validate Codex and Claude Code compatibility.
 - Persist durable orchestration outcomes through `project-context`; discard exploratory transcripts.
 
+## Launch Readiness
+
+The AO-007 examples are sufficient to launch follow-on implementation sessions without extra planning. They cover low-consequence implementation, medium-consequence review, and ambiguous high-consequence planning; each example includes a task descriptor, routed context manifest, complete `execution_profile`, and durable-only persistence behavior. Shared skill frontmatter and core policy remain provider-neutral; exact model names stay confined to optional runtime/provider mappings.
+
 ## Non-Goals
 
 - Do not hard-code current vendor model names into core policy.
