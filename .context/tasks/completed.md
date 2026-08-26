@@ -12,6 +12,7 @@ Remove entries that no longer affect future decisions. If this file grows large,
 - Completed AO-001 by adding visible `plugins/adaptive-orchestration/` source with Codex and Claude plugin metadata plus portable shared skill frontmatter. Marketplace entries remain intentionally deferred to AO-006.
 - Completed AO-002 by adding `references/policy.md` for task assessment dimensions, abstract `execution_profile` schema, model tier and reasoning effort policy, and runtime-portable delegation, context, verification, escalation, and persistence choices.
 - Completed AO-003 by adding a `project-context` handoff reference and wiring the adaptive orchestration skill to resolve minimal context before assessment, avoid depending on `.context/` topology, and persist only durable findings, decisions, issues, actions, non-goals, current-state changes, and open questions.
+- Completed AO-004 by adding `references/reassessment.md` for failed verification, changed scope, new high-consequence evidence, context contradiction, and user correction triggers; escalation outcomes now cover clarifying questions, approval requests, review pauses, and blocking while preserving runtime-specific enforcement boundaries.
 
 ## Cancelled
 

@@ -4,8 +4,8 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Launch AO-002 and AO-003 to define policy and `project-context` handoff.
-- Update marketplace manifests only after the new plugin or skill source exists.
+- Launch AO-005 to add an optional provider/runtime mapping placeholder without provider-specific model names in shared core policy.
+- Keep marketplace manifest updates deferred to AO-006.
 
 ## Later
 

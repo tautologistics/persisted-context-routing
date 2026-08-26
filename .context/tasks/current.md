@@ -4,27 +4,6 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-004 - Add Reassessment And Escalation Rules
-
-Description: Add rules for when orchestration should adjust the execution profile or stop for human input.
-
-Acceptance criteria:
-- Reassessment triggers include failed verification, changed scope, new high-consequence evidence, context contradiction, and user correction.
-- Escalation outcomes include ask_clarifying_question, request_approval, pause_for_review, and block.
-- The rules preserve the boundary that orchestration recommends policy while runtime capabilities determine enforcement.
-
-Verification:
-- Check references from `SKILL.md` resolve.
-- Run `git diff --check`.
-
-Dependencies: AO-002.
-
-Files likely touched:
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/reassessment.md`
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/SKILL.md`
-
-Estimated scope: Small, 2 files.
-
 ### AO-005 - Add Provider Mapping Placeholder
 
 Description: Add an optional adapter reference for provider/runtime mappings without putting exact model names in core policy.

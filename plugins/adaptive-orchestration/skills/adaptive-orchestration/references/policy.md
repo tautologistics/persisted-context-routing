@@ -132,3 +132,5 @@ Use the lowest tier and effort that can responsibly handle the assessed risk. Do
 ## Reassessment
 
 Recompute the profile when verification fails, scope changes, new high-consequence evidence appears, context contradicts the current plan, or the user corrects direction. If reassessment raises consequence to `irreversible` or ambiguity to `blocked`, escalate before continuing.
+
+Read `references/reassessment.md` for trigger definitions, escalation outcome guidance, and the boundary between orchestration recommendations and runtime enforcement.

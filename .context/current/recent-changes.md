@@ -9,3 +9,4 @@ Record only recent changes that materially alter future reasoning. Fold stale en
 - Captured the planned adaptive orchestration skill as a sibling-skill direction.
 - Defined a transport-independent `project-context` integration contract for adaptive orchestration.
 - Defined the adaptive orchestration MVP and split implementation into launchable AO-001 through AO-007 tasks.
+- Added adaptive orchestration reassessment and escalation rules while keeping enforcement runtime-specific.
