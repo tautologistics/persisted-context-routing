@@ -4,6 +4,8 @@ Use this optional reference only when adapting an abstract `execution_profile` t
 
 The shared adaptive orchestration skill core and `references/policy.md` must continue to use abstract values such as `model_tier: small | standard | strong | frontier`, `reasoning_effort: low | medium | high`, delegation modes, context policies, verification policies, and escalation policies. Exact model names, runtime flags, endpoint names, account settings, environment variables, feature gates, and service-specific capability checks belong outside shared policy.
 
+Before adding runtime-specific values, read `references/runtime-adapter-contract.md`. Provider mappings should feed that contract's `runtime_capabilities` input and should return its `runtime_application_result` shape after applying an `execution_profile`.
+
 ## Where Runtime-Specific Values Belong
 
 Configure provider-specific values in one of these runtime-owned locations:
@@ -28,6 +30,17 @@ reasoning_effort:
 ```
 
 Keep these mappings versioned near the runtime that consumes them. Do not copy provider-specific names or flags back into shared `SKILL.md`, `references/policy.md`, `references/reassessment.md`, or `references/project-context-handoff.md`.
+
+## Contract Boundary
+
+A runtime-specific mapping may define concrete values for capabilities such as model selection, reasoning controls, delegation mechanisms, approval prompts, pause behavior, verification runners, context limits, and persistence hooks. The mapping should translate those runtime facts into provider-neutral contract statuses:
+
+- `applied`: the runtime can enforce the abstract profile field directly.
+- `emulated`: the runtime cannot enforce it directly, but the agent or wrapper can safely approximate the intent through visible instructions, sequencing, review, or verification.
+- `unsupported`: the runtime has no safe direct or emulated behavior for the field.
+- `approval_required`: the runtime or user must satisfy an approval, review, credential, permission, or side-effect gate before continuing.
+
+Keep concrete runtime values in the mapping itself. Shared policy should only consume the resulting status, degradation, and effective behavior.
 
 ## Unsupported Runtime Capabilities
 

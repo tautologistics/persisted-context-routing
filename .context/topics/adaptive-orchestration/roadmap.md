@@ -8,7 +8,7 @@ The skill is currently a portable instruction and policy package. It can guide a
 
 Manual evaluation scenarios now exist for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback.
 
-It does not yet enforce runtime behavior. Model switching, subagent spawning, runtime adapters, provider-specific mappings, and cost accounting are follow-on capabilities.
+It does not yet enforce runtime behavior. The portable runtime adapter contract is defined, but model switching, subagent spawning, concrete provider-specific mappings, and cost accounting are follow-on capabilities.
 
 ## Roadmap
 
@@ -64,6 +64,8 @@ Estimated scope: Small.
 
 ### AO-009 - Define Runtime Adapter Contract
 
+Status: Completed.
+
 Description: Define the minimal portable contract for adapting an abstract `execution_profile` to runtime behavior. The contract should report applied, emulated, unsupported, and approval-required fields without requiring any specific provider.
 
 Acceptance criteria:
@@ -82,7 +84,7 @@ Dependencies: AO-008.
 Files likely touched:
 
 - `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/provider-mapping.md`
-- Optional new adapter reference under `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/`
+- `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/runtime-adapter-contract.md`
 - `.context/tasks/current.md`
 
 Estimated scope: Small to Medium.
@@ -188,4 +190,4 @@ Estimated scope: Medium.
 
 ## Recommended Next Test Target
 
-Start with AO-009. Use the AO-008 evaluation scenarios as fixtures for checking later adapter, delegation, model-switching, and cost-accounting work.
+Start with AO-010. Use the AO-009 adapter contract and AO-008 evaluation scenarios as fixtures for checking later provider mapping, delegation, model-switching, and cost-accounting work.

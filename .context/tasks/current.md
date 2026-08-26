@@ -4,12 +4,6 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-009 - Define Runtime Adapter Contract
-
-Define the minimal portable contract for adapting an abstract `execution_profile` into runtime behavior. The result should distinguish directly applied, emulated, unsupported, and approval-required fields.
-
-Dependencies: AO-008.
-
 ### AO-010 - Add Provider Or Runtime Mapping Example
 
 Add the first runtime-owned mapping example for translating abstract tiers, reasoning effort, delegation, approval, and verification fields into a specific runtime's supported behavior while keeping provider-specific names out of shared core policy.
@@ -30,8 +24,7 @@ Dependencies: AO-009; AO-010 for a concrete runtime mapping.
 
 ## Checkpoints
 
-- During AO-009: use the AO-008 evaluation scenarios as test targets before implementing runtime adapters.
-- After AO-009: confirm the adapter contract preserves provider-neutral shared policy.
+- During AO-010: use the AO-009 adapter contract and AO-008 evaluation scenarios as test targets for any provider or runtime mapping.
 - After AO-010 through AO-012: verify runtime-owned mappings and execution policies do not leak provider-specific values into shared `SKILL.md` or core policy references.
 
 ## In Progress

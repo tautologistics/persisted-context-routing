@@ -39,10 +39,11 @@ Adaptive orchestration owns:
 5. Read `references/project-context-handoff.md` when resolving or persisting durable project context through `project-context`.
 6. Read `references/examples.md` when examples would clarify profile selection or persistence behavior.
 7. Read `references/evaluation.md` when manually testing whether profile selection matches policy and examples.
-8. Read `references/provider-mapping.md` only when adapting abstract execution profiles to a specific provider or runtime.
-9. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-10. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-11. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+8. Read `references/runtime-adapter-contract.md` when adapting an abstract `execution_profile` into runtime-applied behavior.
+9. Read `references/provider-mapping.md` only when adding or using provider-specific or runtime-specific values for an adapter.
+10. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+11. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+12. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
@@ -51,4 +52,5 @@ Adaptive orchestration owns:
 - `references/project-context-handoff.md`: behavioral handoff with `project-context` for resolving minimal durable context and persisting durable updates without depending on `.context/` file topology.
 - `references/examples.md`: compact assessment examples for implementation, code review, and ambiguous high-consequence work.
 - `references/evaluation.md`: manual evaluation scenarios and pass/fail criteria for checking profile selection, reassessment, and unsupported runtime fallbacks.
-- `references/provider-mapping.md`: optional adapter guidance for mapping abstract tiers and profile fields to provider-specific model names, runtime flags, or unsupported-capability fallbacks outside the shared skill core.
+- `references/runtime-adapter-contract.md`: portable adapter input and output contract for applying, emulating, approval-gating, or declining abstract profile fields.
+- `references/provider-mapping.md`: optional adapter guidance for mapping abstract tiers and profile fields to provider-specific values or unsupported-capability fallbacks outside the shared skill core.
