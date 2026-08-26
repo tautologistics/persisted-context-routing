@@ -4,8 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Launch AO-006 to add adaptive orchestration marketplace entries and validate manifest compatibility.
-- Keep AO-007 examples deferred until marketplace entries are in place.
+- Review whether the AO-007 examples are sufficient to launch implementation sessions without extra planning.
 
 ## Later
 

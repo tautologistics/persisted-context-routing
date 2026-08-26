@@ -15,6 +15,7 @@ Remove entries that no longer affect future decisions. If this file grows large,
 - Completed AO-004 by adding `references/reassessment.md` for failed verification, changed scope, new high-consequence evidence, context contradiction, and user correction triggers; escalation outcomes now cover clarifying questions, approval requests, review pauses, and blocking while preserving runtime-specific enforcement boundaries.
 - Completed AO-005 by adding an optional `references/provider-mapping.md` adapter placeholder for runtime-specific model names, flags, settings, and unsupported-capability fallbacks while keeping shared skill policy abstract.
 - Completed AO-006 by adding adaptive orchestration entries to both Codex and Claude Code marketplace manifests pointing at `./plugins/adaptive-orchestration`.
+- Completed AO-007 by adding `references/examples.md` with compact implementation, review, and ambiguous high-consequence assessment examples. The examples use the AO-002 schema fields, abstract model tiers, and `durable_updates_only` persistence behavior without raw transcript logging.
 
 ## Cancelled
 
