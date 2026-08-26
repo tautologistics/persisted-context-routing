@@ -72,3 +72,28 @@ The skill needs to guide model selection and reasoning effort while remaining po
 
 - topics/adaptive-orchestration.md
 - topics/adaptive-orchestration/mvp.md
+
+## DEC-004 - Keep Adaptive Orchestration Conservative
+
+Status: active
+Date: 2026-08-25
+
+### Decision
+
+Adaptive orchestration should remain a conservative execution-policy assessor. It may apply simple, auditable predicates from task descriptors and routed project context, but it should not try to outguess project-scoped rules, implementation owners, or nuanced local tradeoffs.
+
+### Rationale
+
+Project-specific context and implementer judgment will usually be better than a generic orchestration skill at interpreting local priorities, workflow norms, and edge-case tradeoffs. The skill is most useful when it selects a coarse execution profile, identifies obvious dependency or risk gates, and preserves explicit project rules rather than inventing deeper planning conclusions.
+
+### Consequences
+
+- Treat project-scoped rules, accepted plans, task dependencies, and implementation-owner judgment as authoritative inputs.
+- Use adaptive orchestration for coarse classification, verification/escalation posture, context policy, and runtime capability guidance.
+- Avoid deriving clever launch-readiness or priority conclusions beyond explicit dependencies, blockers, risk thresholds, and verification availability.
+- When project context supports multiple reasonable interpretations, surface the ambiguity or ask for clarification instead of deciding through hidden heuristics.
+
+### Related Context
+
+- topics/adaptive-orchestration.md
+- topics/adaptive-orchestration/mvp.md

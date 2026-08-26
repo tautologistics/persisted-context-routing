@@ -4,6 +4,8 @@ Use this reference when assessing a task, choosing `model_tier` or `reasoning_ef
 
 The policy is abstract and runtime portable. Shared skill instructions and this core policy must use only these model tiers: `small`, `standard`, `strong`, and `frontier`. Exact provider model names, runtime flags, and service-specific mappings belong in optional provider adapters.
 
+Keep assessment conservative. Use explicit task facts, project-scoped rules, dependencies, blockers, consequence, ambiguity, and verification availability as the basis for profile fields. Do not infer nuanced project priorities or implementation tradeoffs through hidden heuristics; when local context allows multiple reasonable choices, surface the ambiguity or defer to project rules and implementers.
+
 ## Profile Schema
 
 Return a concise `execution_profile` with these fields:
@@ -81,6 +83,8 @@ Start from the task class, then raise or lower individual fields based on comple
 Use the lowest tier and effort that can responsibly handle the assessed risk. Do not raise `model_tier` for token budget alone; raise it when reasoning difficulty, consequence, ambiguity, or verification risk justifies stronger judgment.
 
 ## Field Rules
+
+Apply field rules as coarse execution guidance. They are not a replacement for project-specific policies, accepted implementation plans, or owner judgment.
 
 ### model_tier
 

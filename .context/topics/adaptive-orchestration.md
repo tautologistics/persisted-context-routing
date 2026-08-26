@@ -25,6 +25,8 @@ Adaptive orchestration should own:
 - verification and independent review policy;
 - provider capability mappings.
 
+Adaptive orchestration should stay conservative in those areas. It should apply coarse, auditable predicates from the task descriptor and routed project context, then defer nuanced launch readiness, prioritization, and implementation tradeoffs to project-scoped rules and implementers.
+
 ## Integration Contract
 
 The `project-context` plugin now defines a narrow conceptual integration contract rather than coupling orchestration to `.context/` internals:
@@ -61,6 +63,7 @@ The AO-007 examples are sufficient to launch follow-on implementation sessions w
 - Do not make exact cost accounting mandatory for the MVP.
 - Do not store verbose execution transcripts as durable project context.
 - Do not assume every runtime can enforce model switching or subagent delegation.
+- Do not let adaptive orchestration become a project-specific planning engine that overrides local rules or implementer judgment.
 
 ## Related Context
 
