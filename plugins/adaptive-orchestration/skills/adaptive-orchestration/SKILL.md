@@ -30,12 +30,17 @@ Adaptive orchestration owns:
 ## Default Flow
 
 1. Build a concise task descriptor from the user request, scope, anchors, constraints, and intended output.
-2. Call `project-context` for the minimum durable context needed when project context may affect the task.
+2. Before assessment, resolve minimal durable context through the `project-context` handoff:
+   - call `project-context.resolve_context(task_descriptor)` when persisted project knowledge may affect execution;
+   - use the returned `context_manifest` summary, selected references, constraints, decisions, issues, non-goals, tasks, omitted areas, contradictions, and open questions as the context boundary for assessment;
+   - treat any file paths or headings in the manifest as routing references, not as a dependency on `.context/` topology.
 3. Read `references/policy.md` when task assessment, model tier selection, reasoning effort selection, or an `execution_profile` is needed.
-4. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-5. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-6. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+4. Read `references/project-context-handoff.md` when resolving or persisting durable project context through `project-context`.
+5. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+6. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+7. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
 - `references/policy.md`: task assessment dimensions, abstract `execution_profile` schema, default model tier and reasoning effort policy, delegation, context, verification, escalation, and persistence policy.
+- `references/project-context-handoff.md`: behavioral handoff with `project-context` for resolving minimal durable context and persisting durable updates without depending on `.context/` file topology.

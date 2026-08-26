@@ -4,27 +4,6 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-003 - Define Project-Context Handoff In Adaptive Orchestration
-
-Description: Document how adaptive orchestration consumes `project-context.resolve_context` and returns durable updates through `project-context.persist_updates`.
-
-Acceptance criteria:
-- The adaptive orchestration skill has a concrete pre-assessment step for resolving minimal context.
-- The handoff doc states that `.context/` file topology is not part of the orchestration contract.
-- The persistence step keeps only durable findings, decisions, issues, actions, non-goals, current-state changes, and open questions.
-
-Verification:
-- Cross-check with `plugins/project-context/skills/project-context/references/integration-contract.md`.
-- Run `git diff --check`.
-
-Dependencies: AO-001.
-
-Files likely touched:
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/SKILL.md`
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/project-context-handoff.md`
-
-Estimated scope: Small, 2 files.
-
 ### AO-004 - Add Reassessment And Escalation Rules
 
 Description: Add rules for when orchestration should adjust the execution profile or stop for human input.
