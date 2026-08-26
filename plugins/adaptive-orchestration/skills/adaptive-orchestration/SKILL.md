@@ -37,12 +37,14 @@ Adaptive orchestration owns:
 3. Read `references/policy.md` when task assessment, model tier selection, reasoning effort selection, or an `execution_profile` is needed.
 4. Read `references/reassessment.md` when new evidence may change the profile or when escalation may require human input, approval, review, or blocking.
 5. Read `references/project-context-handoff.md` when resolving or persisting durable project context through `project-context`.
-6. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-7. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-8. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+6. Read `references/provider-mapping.md` only when adapting abstract execution profiles to a specific provider or runtime.
+7. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+8. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+9. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
 - `references/policy.md`: task assessment dimensions, abstract `execution_profile` schema, default model tier and reasoning effort policy, delegation, context, verification, escalation, and persistence policy.
 - `references/reassessment.md`: reassessment triggers, escalation outcomes, trigger-to-outcome guidance, and the boundary between orchestration policy recommendations and runtime enforcement.
 - `references/project-context-handoff.md`: behavioral handoff with `project-context` for resolving minimal durable context and persisting durable updates without depending on `.context/` file topology.
+- `references/provider-mapping.md`: optional adapter guidance for mapping abstract tiers and profile fields to provider-specific model names, runtime flags, or unsupported-capability fallbacks outside the shared skill core.

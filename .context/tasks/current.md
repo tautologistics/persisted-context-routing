@@ -4,26 +4,6 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-005 - Add Provider Mapping Placeholder
-
-Description: Add an optional adapter reference for provider/runtime mappings without putting exact model names in core policy.
-
-Acceptance criteria:
-- Provider mapping reference explains where exact model names or runtime flags may be configured.
-- Core `SKILL.md` and policy references continue to use abstract tiers.
-- The reference explicitly says missing runtime support should degrade to guidance, not failure.
-
-Verification:
-- Search the shared skill core for hard-coded provider model names.
-- Run `git diff --check`.
-
-Dependencies: AO-002.
-
-Files likely touched:
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/provider-mapping.md`
-
-Estimated scope: XS, 1 file.
-
 ### AO-006 - Add Marketplace Entries And Validate
 
 Description: Add adaptive orchestration to Codex and Claude Code marketplace manifests after source layout exists.

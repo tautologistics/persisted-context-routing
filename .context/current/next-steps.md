@@ -4,8 +4,8 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Launch AO-005 to add an optional provider/runtime mapping placeholder without provider-specific model names in shared core policy.
-- Keep marketplace manifest updates deferred to AO-006.
+- Launch AO-006 to add adaptive orchestration marketplace entries and validate manifest compatibility.
+- Keep AO-007 examples deferred until marketplace entries are in place.
 
 ## Later
 
