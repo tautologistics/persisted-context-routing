@@ -11,3 +11,4 @@ Record only recent changes that materially alter future reasoning. Fold stale en
 - Defined the adaptive orchestration MVP and split implementation into launchable AO-001 through AO-007 tasks.
 - Added adaptive orchestration reassessment and escalation rules while keeping enforcement runtime-specific.
 - Added compact adaptive orchestration assessment examples for implementation, review, and ambiguous high-consequence planning while keeping persistence limited to durable synthesized updates.
+- Added manual adaptive orchestration evaluation scenarios that cover the current example classes, failed-verification reassessment, and unsupported runtime capability fallback without provider-specific model names.

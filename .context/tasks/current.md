@@ -4,23 +4,6 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-008 - Add Manual Evaluation Scenarios
-
-Create a portable evaluation reference for the current instruction-only adaptive orchestration skill. Cover low-risk implementation, medium-risk review, ambiguous high-consequence work, failed verification reassessment, and unsupported runtime capability fallback. Expected outputs must use only abstract `execution_profile` values.
-
-Acceptance criteria:
-
-- Scenarios cover each current example class plus at least one reassessment case.
-- Expected profiles are checkable against `references/policy.md` and `references/examples.md`.
-- The evaluation reference works in both Codex and Claude Code without provider-specific model names.
-
-Verification:
-
-- Run `git diff --check`.
-- Manually compare each expected profile against policy and examples.
-
-Dependencies: AO-007.
-
 ### AO-009 - Define Runtime Adapter Contract
 
 Define the minimal portable contract for adapting an abstract `execution_profile` into runtime behavior. The result should distinguish directly applied, emulated, unsupported, and approval-required fields.
@@ -47,7 +30,7 @@ Dependencies: AO-009; AO-010 for a concrete runtime mapping.
 
 ## Checkpoints
 
-- After AO-008: use the evaluation scenarios as test targets before implementing runtime adapters.
+- During AO-009: use the AO-008 evaluation scenarios as test targets before implementing runtime adapters.
 - After AO-009: confirm the adapter contract preserves provider-neutral shared policy.
 - After AO-010 through AO-012: verify runtime-owned mappings and execution policies do not leak provider-specific values into shared `SKILL.md` or core policy references.
 

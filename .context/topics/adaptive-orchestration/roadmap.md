@@ -6,6 +6,8 @@ Use this file to launch implementation and evaluation sessions after the AO-001 
 
 The skill is currently a portable instruction and policy package. It can guide an agent to resolve routed project context, assess a task, produce an abstract `execution_profile`, recommend reassessment/escalation behavior, and persist only durable synthesized outcomes through `project-context`.
 
+Manual evaluation scenarios now exist for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback.
+
 It does not yet enforce runtime behavior. Model switching, subagent spawning, runtime adapters, provider-specific mappings, and cost accounting are follow-on capabilities.
 
 ## Roadmap
@@ -33,6 +35,8 @@ Add optional cost estimation or telemetry only after repeated profile outcomes j
 ## Launchable Tasks
 
 ### AO-008 - Add Manual Evaluation Scenarios
+
+Status: Completed. The portable scenarios live in `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/evaluation.md`.
 
 Description: Create a small, portable evaluation reference with task prompts, expected profile fields, and pass/fail criteria for low-risk implementation, medium-risk review, ambiguous high-consequence work, failed verification reassessment, and unsupported runtime capability fallback.
 
@@ -182,6 +186,6 @@ Files likely touched:
 
 Estimated scope: Medium.
 
-## Recommended First Test Target
+## Recommended Next Test Target
 
-Start with AO-008. It tests the current skill without requiring runtime enforcement and creates fixtures for evaluating later adapter, delegation, model-switching, and cost-accounting work.
+Start with AO-009. Use the AO-008 evaluation scenarios as fixtures for checking later adapter, delegation, model-switching, and cost-accounting work.

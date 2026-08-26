@@ -55,7 +55,9 @@ Read `adaptive-orchestration/roadmap.md` for follow-on tasks that turn the curre
 
 ## Launch Readiness
 
-The AO-007 examples are sufficient to launch follow-on implementation sessions without extra planning. They cover low-consequence implementation, medium-consequence review, and ambiguous high-consequence planning; each example includes a task descriptor, routed context manifest, complete `execution_profile`, and durable-only persistence behavior. Shared skill frontmatter and core policy remain provider-neutral; exact model names stay confined to optional runtime/provider mappings.
+The AO-007 examples are sufficient to launch follow-on implementation sessions without extra planning. They cover low-consequence implementation, medium-consequence review, and ambiguous high-consequence planning; each example includes a task descriptor, routed context manifest, complete `execution_profile`, and durable-only persistence behavior.
+
+AO-008 added portable manual evaluation scenarios for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback. Use those scenarios as test fixtures before implementing runtime adapters. Shared skill frontmatter and core policy remain provider-neutral; exact model names stay confined to optional runtime/provider mappings.
 
 ## Non-Goals
 

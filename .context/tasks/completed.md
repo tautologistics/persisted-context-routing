@@ -17,6 +17,7 @@ Remove entries that no longer affect future decisions. If this file grows large,
 - Completed AO-006 by adding adaptive orchestration entries to both Codex and Claude Code marketplace manifests pointing at `./plugins/adaptive-orchestration`.
 - Completed AO-007 by adding `references/examples.md` with compact implementation, review, and ambiguous high-consequence assessment examples. The examples use the AO-002 schema fields, abstract model tiers, and `durable_updates_only` persistence behavior without raw transcript logging.
 - Reviewed AO-007 examples as sufficient for launching follow-on implementation sessions without extra planning. No example edits were needed; the examples satisfy the MVP's implementation, review, and ambiguous/high-consequence coverage checkpoint while preserving provider-neutral shared policy.
+- Completed AO-008 by adding `references/evaluation.md` with portable manual scenarios for low-risk implementation, medium-risk review, ambiguous high-consequence planning, failed-verification reassessment, and unsupported runtime capability fallback. The expected profiles use only abstract `execution_profile` values.
 
 ## Cancelled
 
