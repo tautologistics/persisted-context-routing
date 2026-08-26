@@ -1,6 +1,6 @@
 # Persisted Context Routing
 
-Marketplace repository for the `project-context` plugin.
+Marketplace repository for portable agent plugins.
 
 ## Layout
 
@@ -9,13 +9,17 @@ Marketplace repository for the `project-context` plugin.
 |-- .agents/plugins/marketplace.json
 |-- .claude-plugin/marketplace.json
 `-- plugins/
+    |-- adaptive-orchestration/
+    |   |-- .codex-plugin/plugin.json
+    |   |-- .claude-plugin/plugin.json
+    |   `-- skills/adaptive-orchestration/SKILL.md
     `-- project-context/
         |-- .codex-plugin/plugin.json
         |-- .claude-plugin/plugin.json
         `-- skills/project-context/SKILL.md
 ```
 
-Both marketplace manifests point to `./plugins/project-context`.
+Both marketplace manifests point to `./plugins/project-context` and `./plugins/adaptive-orchestration`.
 
 ## Claude Code
 
@@ -24,6 +28,7 @@ Add the local marketplace from the repository root in the Claude Code CLI:
 ```bash
 claude plugin marketplace add .
 claude plugin install project-context@persisted-context-routing
+claude plugin install adaptive-orchestration@persisted-context-routing
 ```
 
 The Claude UI marketplace URL field does not accept absolute local filesystem paths such as `/Users/chris/projects/persisted-context-routing/`. For that field, publish this repository to a git host and enter the GitHub `owner/repo` shorthand or the hosted git URL.
@@ -61,4 +66,4 @@ This bootstrap check is not automatic on plugin install or update. Invoke the sk
 
 ## Codex
 
-Use `.agents/plugins/marketplace.json` as the repository marketplace manifest. The plugin source is `./plugins/project-context`.
+Use `.agents/plugins/marketplace.json` as the repository marketplace manifest. Plugin sources are under `./plugins/`.

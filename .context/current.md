@@ -6,7 +6,7 @@ Use this file as the stable hub for current project state. Keep a short preamble
 
 - The repository is a marketplace for the `project-context` plugin.
 - The current plugin source is visible under `plugins/project-context/`.
-- Adaptive orchestration source is visible under `plugins/adaptive-orchestration/`, but marketplace manifests do not reference it yet.
+- Adaptive orchestration source is visible under `plugins/adaptive-orchestration/`, and marketplace manifests reference it.
 - Marketplace manifests exist for Codex and Claude Code.
 - Project-level context bootstrap files now exist for Codex-style agents and Claude Code.
 

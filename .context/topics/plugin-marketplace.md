@@ -5,7 +5,7 @@
 - The repository is a marketplace for portable agent plugins.
 - Plugin source belongs under `plugins/<plugin-name>/`.
 - The current `project-context` plugin source lives under `plugins/project-context/`.
-- The adaptive orchestration plugin source lives under `plugins/adaptive-orchestration/`; marketplace entries are intentionally deferred until AO-006.
+- The adaptive orchestration plugin source lives under `plugins/adaptive-orchestration/`.
 - Codex marketplace metadata lives in `.agents/plugins/marketplace.json`.
 - Claude Code marketplace metadata lives in `.claude-plugin/marketplace.json`.
 - Each plugin can carry its own `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` when it targets both environments.

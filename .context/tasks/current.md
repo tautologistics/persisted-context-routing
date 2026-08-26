@@ -4,29 +4,6 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-006 - Add Marketplace Entries And Validate
-
-Description: Add adaptive orchestration to Codex and Claude Code marketplace manifests after source layout exists.
-
-Acceptance criteria:
-- `.agents/plugins/marketplace.json` includes adaptive orchestration pointing to `./plugins/adaptive-orchestration`.
-- `.claude-plugin/marketplace.json` includes adaptive orchestration pointing to `./plugins/adaptive-orchestration`.
-- Existing `project-context` marketplace entries remain unchanged except for formatting if validators require it.
-
-Verification:
-- Parse all changed JSON manifests.
-- Run Claude marketplace validation if available and appropriate for manifest/shared metadata changes.
-- Run `git diff --check`.
-
-Dependencies: AO-001.
-
-Files likely touched:
-- `.agents/plugins/marketplace.json`
-- `.claude-plugin/marketplace.json`
-- `README.md`
-
-Estimated scope: Small, 2-3 files.
-
 ### AO-007 - Add Minimal Assessment Examples
 
 Description: Add compact examples that demonstrate the MVP producing different profiles for low, medium, and high-consequence tasks.
@@ -52,7 +29,6 @@ Estimated scope: Small, 2 files.
 
 - After AO-001: review source layout before adding marketplace entries.
 - After AO-002 and AO-003: confirm the MVP can produce an `execution_profile` from a task descriptor plus `project-context` manifest.
-- After AO-006: validate marketplace compatibility for both Codex and Claude Code.
 - After AO-007: review whether examples are sufficient to launch implementation sessions without extra planning.
 
 ## In Progress
