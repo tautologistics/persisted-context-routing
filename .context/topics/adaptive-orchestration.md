@@ -42,6 +42,8 @@ Authoritative contract details live in `plugins/project-context/skills/project-c
 
 Read `adaptive-orchestration/mvp.md` for the MVP definition, prerequisite context contract, phased implementation plan, launchable task IDs, and verification checkpoints.
 
+Read `adaptive-orchestration/roadmap.md` for follow-on tasks that turn the current instruction-only skill into something testable and, later, runtime-adaptable.
+
 ## MVP Scope
 
 - Produce an abstract `execution_profile` from a task descriptor and a `project-context` manifest.
@@ -63,5 +65,6 @@ The AO-007 examples are sufficient to launch follow-on implementation sessions w
 ## Related Context
 
 - adaptive-orchestration/mvp.md
+- adaptive-orchestration/roadmap.md
 - decisions.md
 - tasks/current.md
