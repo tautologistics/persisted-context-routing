@@ -8,7 +8,7 @@ The skill is currently a portable instruction and policy package. It can guide a
 
 Manual evaluation scenarios now exist for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback.
 
-It does not yet enforce runtime behavior. The portable runtime adapter contract is defined, but model switching, subagent spawning, concrete provider-specific mappings, and cost accounting are follow-on capabilities.
+It does not yet enforce runtime behavior. The portable runtime adapter contract is defined, and the first runtime-owned mapping example exists; model switching, subagent spawning, delegation execution prototypes, and cost accounting are follow-on capabilities.
 
 ## Roadmap
 
@@ -90,6 +90,8 @@ Files likely touched:
 Estimated scope: Small to Medium.
 
 ### AO-010 - Add Provider Or Runtime Mapping Example
+
+Status: Completed.
 
 Description: Add the first runtime-owned mapping example for translating abstract tiers, reasoning effort, delegation, approval, and verification fields into a specific runtime's supported behavior.
 
@@ -190,4 +192,4 @@ Estimated scope: Medium.
 
 ## Recommended Next Test Target
 
-Start with AO-010. Use the AO-009 adapter contract and AO-008 evaluation scenarios as fixtures for checking later provider mapping, delegation, model-switching, and cost-accounting work.
+Start with AO-011. Use the runtime-owned mapping, AO-009 adapter contract, and AO-008 evaluation scenarios as fixtures for checking delegation execution behavior before model-switching and cost-accounting work.

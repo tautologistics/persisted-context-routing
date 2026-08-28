@@ -6,6 +6,8 @@ The shared adaptive orchestration skill core and `references/policy.md` must con
 
 Before adding runtime-specific values, read `references/runtime-adapter-contract.md`. Provider mappings should feed that contract's `runtime_capabilities` input and should return its `runtime_application_result` shape after applying an `execution_profile`.
 
+Runtime-owned mapping examples may live under `references/runtime-mappings/` or outside the shared skill package beside the adapter that consumes them. Each mapping file should be clearly labeled runtime-specific and should keep concrete values out of shared policy references.
+
 ## Where Runtime-Specific Values Belong
 
 Configure provider-specific values in one of these runtime-owned locations:

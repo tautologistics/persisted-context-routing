@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-010 by adding a runtime-owned provider or runtime mapping example that consumes the AO-009 adapter contract without leaking provider-specific values into shared policy.
+- Start AO-011 by prototyping delegation execution policy against the runtime mapping and the AO-009 adapter contract.
 
 ## Later
 

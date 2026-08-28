@@ -13,3 +13,4 @@ Record only recent changes that materially alter future reasoning. Fold stale en
 - Added compact adaptive orchestration assessment examples for implementation, review, and ambiguous high-consequence planning while keeping persistence limited to durable synthesized updates.
 - Added manual adaptive orchestration evaluation scenarios that cover the current example classes, failed-verification reassessment, and unsupported runtime capability fallback without provider-specific model names.
 - Defined the portable adaptive orchestration runtime adapter contract for applying, emulating, approval-gating, or declining abstract `execution_profile` fields while preserving provider-neutral shared policy.
+- Added the first runtime-owned adaptive orchestration mapping example under a separated runtime-mappings path, covering model tier, reasoning effort, delegation, approval, verification, and AO-008 fixture fallbacks without changing shared core policy.

@@ -19,6 +19,7 @@ Remove entries that no longer affect future decisions. If this file grows large,
 - Reviewed AO-007 examples as sufficient for launching follow-on implementation sessions without extra planning. No example edits were needed; the examples satisfy the MVP's implementation, review, and ambiguous/high-consequence coverage checkpoint while preserving provider-neutral shared policy.
 - Completed AO-008 by adding `references/evaluation.md` with portable manual scenarios for low-risk implementation, medium-risk review, ambiguous high-consequence planning, failed-verification reassessment, and unsupported runtime capability fallback. The expected profiles use only abstract `execution_profile` values.
 - Completed AO-009 by adding `references/runtime-adapter-contract.md` with a provider-neutral adapter input and result shape that distinguishes applied, emulated, unsupported, and approval-required profile fields. Unsupported capabilities degrade to explicit guidance, inline review, user approval, pause, or block according to reassessment policy.
+- Completed AO-010 by adding the first runtime-owned mapping example under `references/runtime-mappings/`. The mapping translates abstract profile fields into one concrete runtime's applied, emulated, unsupported, and approval-required behavior for model tier, reasoning effort, delegation, approval, verification, context, escalation, and persistence, with AO-008 fixture fallback expectations.
 
 ## Cancelled
 
