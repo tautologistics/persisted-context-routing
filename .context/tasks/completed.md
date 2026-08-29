@@ -25,6 +25,7 @@ Remove entries that no longer affect future decisions. If this file grows large,
 - Completed AO-013 by keeping cost accounting optional and adapter-owned. The runtime adapter contract now allows an optional `cost_observation` that must be labeled as an estimate unless measured by a runtime-owned meter; shared core policy keeps cost out of required `execution_profile` fields and does not select model tiers solely by token budget or provider pricing.
 - Reframed the post-AO-013 direction: adaptive orchestration must move next to launch-time enforcement, where parent agents or task launchers set model and reasoning controls before child task/session creation instead of merely documenting an assessment.
 - Completed AO-015 by adding the Codex-owned parent task-launch adapter to `runtime-mappings/codex-task-launch.md`. It validates abstract launch directives, sends mapped model and thinking controls in the pre-dispatch task-creation request, keeps child prompts provider-neutral, and records fallback or rejection status without claiming children can change their own launch controls.
+- Completed AO-016 by adding `scripts/verify-codex-launch-adapter.mjs` and a focused Codex launch-verification reference. The repeatable no-dispatch smoke check covers mapped launch metadata, abstract child prompts, launch-result identifiers, unavailable/rejected fallbacks, and shared-core boundary leakage; an optional low-risk live-dispatch observation remains authorization-gated.
 
 ## Cancelled
 

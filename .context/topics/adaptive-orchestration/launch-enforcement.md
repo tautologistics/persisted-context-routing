@@ -43,7 +43,7 @@ Completion: `runtime-mappings/codex-task-launch.md` now defines the Codex-owned 
 
 #### AO-016 - Add Codex Launch Verification Harness
 
-Status: Open
+Status: Completed
 
 Add a repeatable smoke check that proves a parent Codex task can generate a launch directive and dispatch a child task with the selected launch metadata.
 
@@ -53,6 +53,8 @@ Acceptance criteria:
 - Captures child task ID or queued client task ID as the launch result.
 - Confirms fallback behavior when launch metadata cannot be applied.
 - Does not require irreversible side effects or broad repository mutation.
+
+Completion: `references/codex-launch-verification.md` and `scripts/verify-codex-launch-adapter.mjs` provide a repeatable no-dispatch smoke check for the AO-015 request shape, portable-core leakage, launch-result identifiers, and truthful fallback handling. The reference also defines an opt-in low-risk live-dispatch observation that records a ready task ID or queued client ID only when a parent is authorized to create the child.
 
 #### AO-017 - Implement Claude Code CLI Launch Adapter
 

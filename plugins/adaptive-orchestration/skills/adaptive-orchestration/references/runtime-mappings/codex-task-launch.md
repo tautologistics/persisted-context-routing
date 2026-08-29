@@ -111,7 +111,7 @@ next_required_action: none | ask_user | request_approval | pause_for_review | bl
 
 If the parent capability check shows that either member of the requested model/thinking pair is unavailable, it keeps the abstract profile unchanged and marks that control `unavailable`. It may downgrade only to `recommendation_only` when the current parent-selected runtime is demonstrably adequate for the task's consequence, ambiguity, and verification policy; otherwise it records `not_launched` and uses the directive's `pause_for_review` or `block` action. A pending account, project, or side-effect gate is `approval_required`, not a prompt-based fallback. If the creation request rejects a mapped pair, record `rejected` and the same control gap; do not assume a running child can repair it after launch.
 
-This adapter intentionally leaves capability probing and repeatable dispatch verification to AO-019 and AO-016. It only consumes a directive, applies the current mapping before creation, and records the truthful launch outcome.
+This adapter intentionally leaves capability probing to AO-019. AO-016 supplies the focused repeatable source smoke check in `../codex-launch-verification.md`; it verifies the parent request carries mapped metadata and documents an opt-in, low-side-effect live-dispatch observation. The adapter only consumes a directive, applies the current mapping before creation, and records the truthful launch outcome.
 
 ## Child Prompt Additions
 

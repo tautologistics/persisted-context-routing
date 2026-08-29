@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-016 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add the Codex launch verification harness against the AO-015 parent-side adapter, then proceed through the Claude Code launcher tasks.
+- Start AO-017 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: implement the Claude Code CLI launcher adapter, then proceed to the task-chip control path.
 
 ## Later
 
