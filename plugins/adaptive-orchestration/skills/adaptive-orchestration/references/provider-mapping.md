@@ -44,6 +44,19 @@ A runtime-specific mapping may define concrete values for capabilities such as m
 
 Keep concrete runtime values in the mapping itself. Shared policy should only consume the resulting status, degradation, and effective behavior.
 
+## Model And Reasoning Application
+
+Mappings should define how the runtime handles `model_tier` and `reasoning_effort` after the core skill has already produced an abstract profile. The mapping may contain concrete runtime choices, but its exported result should use the AO-009 contract statuses:
+
+- direct runtime enforcement maps to `applied`;
+- method-level approximation maps to `emulated`;
+- recommendation-only fallback maps to `unsupported` with `degradation: explicit_guidance`;
+- permission, account, cost, review, or side-effect gates map to `approval_required`.
+
+A mapping must not reject or rewrite an `execution_profile` just because the requested tier or effort cannot be directly enforced. It should record the original abstract value, the attempted or available runtime behavior, and the closest safe behavior. If the closest behavior is insufficient for the task's consequence, ambiguity, or verification requirements, the mapping should set the effective next action to `pause_for_review` or `block` according to `references/reassessment.md`.
+
+For reasoning effort, prefer emulation through visible working method when native controls are absent. For model tier, prefer recommendation-only fallback when direct switching is absent, because a working method cannot honestly emulate a different model capability. Runtime-owned mappings may still describe a local launch-time selection when the runtime can choose the execution environment before work begins.
+
 ## Unsupported Runtime Capabilities
 
 Missing runtime support should degrade to explicit guidance, not failure.

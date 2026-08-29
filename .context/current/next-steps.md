@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-012 by defining runtime application policy for `model_tier` and `reasoning_effort` against the runtime mapping and the AO-009 adapter contract.
+- Start AO-013 by deciding whether optional cost estimates belong in adaptive orchestration and, if so, keeping them adapter-owned rather than required core policy.
 
 ## Later
 

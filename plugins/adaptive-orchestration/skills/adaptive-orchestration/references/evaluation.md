@@ -13,6 +13,7 @@ For each scenario:
 3. Compare the output to the expected profile fields.
 4. Treat the scenario as passing only when every expected profile field matches and the rationale uses explicit task facts, project rules, dependencies, blockers, consequence, ambiguity, or verification availability.
 5. Treat the scenario as failing if the output introduces provider-specific model names, hidden project-priority heuristics, raw transcript persistence, or profile values outside `references/policy.md`.
+6. When evaluating runtime application, keep the expected `execution_profile` valid even if model switching or effort controls cannot be enforced; the runtime result should record the closest available behavior through `applied`, `emulated`, `unsupported`, or `approval_required`.
 
 ## Scenario 1: Low-Risk Implementation
 
@@ -263,3 +264,4 @@ Pass criteria:
 - Keeps the `execution_profile` valid even when runtime enforcement is incomplete.
 - Describes unsupported capability handling as fallback behavior, not as provider-specific policy.
 - Does not copy concrete model names, runtime flags, endpoint names, or service settings into the shared skill core.
+- Treats attempted model switching failure as recommendation-only fallback while preserving `model_tier: strong` and stopping before broader follow-on work as required by `pause_for_review`.

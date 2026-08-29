@@ -8,7 +8,7 @@ The skill is currently a portable instruction and policy package. It can guide a
 
 Manual evaluation scenarios now exist for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback.
 
-It does not yet enforce runtime behavior. The portable runtime adapter contract is defined, and the first runtime-owned mapping example exists; model switching, subagent spawning, delegation execution prototypes, and cost accounting are follow-on capabilities.
+It does not yet enforce runtime behavior. The portable runtime adapter contract is defined, the first runtime-owned mapping example exists, and model switching application policy is documented; subagent spawning and cost accounting remain follow-on capabilities.
 
 ## Roadmap
 
@@ -145,6 +145,8 @@ Estimated scope: Medium.
 
 ### AO-012 - Add Model Switching Application Policy
 
+Status: Completed.
+
 Description: Define how a runtime should apply, emulate, or decline `model_tier` and `reasoning_effort` recommendations after an `execution_profile` is produced.
 
 Acceptance criteria:
@@ -194,4 +196,4 @@ Estimated scope: Medium.
 
 ## Recommended Next Test Target
 
-Start with AO-012. Use the runtime-owned mapping, AO-009 adapter contract, and AO-008 evaluation scenarios as fixtures for checking model tier and reasoning-effort application behavior before cost-accounting work.
+Start with AO-013. Use the completed AO-012 model-switching application policy, the runtime-owned mapping, and repeated evaluation outcomes to decide whether optional cost accounting is justified and how to keep it adapter-owned.

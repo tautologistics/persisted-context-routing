@@ -88,6 +88,23 @@ Unsupported capabilities degrade according to `references/reassessment.md` and t
 
 Do not treat unsupported runtime enforcement as a failed assessment. The `execution_profile` remains valid; the adapter result records how close the runtime came to applying it.
 
+## Model And Reasoning Application Policy
+
+After an `execution_profile` is produced, the runtime adapter applies `model_tier` and `reasoning_effort` as runtime-control fields. The adapter must preserve the original profile and record effective behavior separately.
+
+Classify each field with the lowest truthful status:
+
+- `applied`: the runtime can directly enforce the abstract value through a native selection, setting, launch profile, or execution control.
+- `emulated`: the runtime cannot directly enforce the value, but the agent or wrapper can visibly approximate the intended behavior through work sequencing, deeper analysis, tighter self-review, or verification discipline.
+- `unsupported`: the runtime cannot directly enforce or safely emulate the value. Record the abstract recommendation, the capability gap, and the closest available safe behavior.
+- `approval_required`: applying the value depends on a user, reviewer, owner, permission, account, cost, or side-effect gate.
+
+For `model_tier`, direct enforcement means the runtime can run the task under a capability level that corresponds to the abstract tier. If direct model switching is unavailable or an attempted switch fails, keep the profile valid, classify the field as `unsupported` with `degradation: explicit_guidance`, and record the closest available behavior. Continue only when the current runtime is adequate for the assessed complexity, consequence, ambiguity, and verification policy; otherwise set `next_required_action` to `pause_for_review` or `block`.
+
+For `reasoning_effort`, direct enforcement means the runtime can set an effort level that corresponds to the abstract value. If no direct setting exists, prefer `emulated` when the agent can approximate the value through visible working method: direct execution for `low`, comparison and focused verification for `medium`, and explicit tradeoff analysis, failure-mode checks, and second-pass review for `high`. Use `unsupported` only when the runtime cannot support the necessary work discipline, context access, or verification posture.
+
+Model switching or effort-setting failures are runtime application failures, not profile-selection failures. They should not trigger reassessment by themselves unless the fallback changes task risk, verification availability, ambiguity, or ability to continue safely. The `runtime_application_result.effective_behavior.summary` should state the closest available behavior in provider-neutral terms.
+
 ## Evaluation Compatibility
 
 Use `references/evaluation.md` as the portable fixture set for adapter design:

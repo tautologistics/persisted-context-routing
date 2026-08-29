@@ -4,16 +4,16 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-012 - Add Model Switching Application Policy
+### AO-013 - Explore Optional Cost Accounting
 
-Define how a runtime should apply, emulate, or decline `model_tier` and `reasoning_effort` recommendations after an `execution_profile` is produced.
+Decide whether optional cost estimates belong in adaptive orchestration and, if so, define a provider-adapter-only shape that does not make exact cost accounting mandatory for the core skill.
 
-Dependencies: AO-009; AO-010 for a concrete runtime mapping.
+Dependencies: AO-010 and enough repeated evaluation data to justify the extra policy surface.
 
 ## Checkpoints
 
-- During AO-012: use the runtime-owned mapping, AO-009 adapter contract, and AO-008 evaluation scenarios as test targets for model tier and reasoning-effort application behavior.
-- After AO-012: verify runtime-owned execution policies do not leak provider-specific values into shared `SKILL.md` or core policy references.
+- During AO-013: keep cost accounting optional and adapter-owned; do not let core profile selection depend on token budget or exact price.
+- After AO-013: verify shared core policy does not require cost fields or provider-specific price data.
 
 ## In Progress
 

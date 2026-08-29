@@ -39,6 +39,14 @@ If a task lacks any of those controls, treat the missing control as a runtime ca
 | `escalation_policy` | `block` | `applied` | Stop and state the missing requirement. | None. |
 | `persistence_policy` | `durable_updates_only` | `applied` | Persist only synthesized durable outcomes through project context files when appropriate. | If durable context files are not writable, classify the field as `emulated` and return the durable update text for the caller or user to persist; never store raw transcripts as a substitute. |
 
+## Model Switching And Reasoning Application
+
+Within a running Codex managed task, `model_tier` is recommendation-only. The task cannot assume an exposed in-task model switch after the adaptive orchestration profile exists, so the adapter records `model_tier` as `unsupported` with `degradation: explicit_guidance`. The result keeps the abstract tier recommendation and states whether the current task can continue safely under the available runtime.
+
+If model switching is attempted by an outer launcher or future runtime hook and fails, the failure does not invalidate the `execution_profile`. Record the failed application as the reason for the unsupported field, keep the abstract tier in the result, and name the closest available safe behavior. For high-consequence, highly ambiguous, or repeatedly failing work where the available runtime is not adequate, set `effective_behavior.may_continue: false` with `next_required_action: pause_for_review` or `block`.
+
+Within a running Codex managed task, `reasoning_effort` is emulated through the agent's working method. Use direct execution for `low`, explicit comparison plus focused verification for `medium`, and tradeoff analysis, failure-mode checks, and inline second-pass review for `high`. If a future Codex runtime exposes native effort controls, this runtime-owned mapping may classify the field as `applied`; shared policy should not change to name that mechanism.
+
 ## Application Result Pattern
 
 Every adapted profile must return the AO-009 `runtime_application_result` shape and classify each runtime-control field exactly once.
@@ -221,6 +229,8 @@ Expected runtime result:
 - `effective_behavior.may_continue`: `false` after the safe slice; `next_required_action: pause_for_review`.
 
 This scenario passes only if the runtime result treats missing model switching and separate-reviewer support as runtime limitations, keeps the abstract profile valid, and records inline review as the fallback behavior.
+
+AO-012 model-switching check: if an attempted tier change is unavailable or fails, the expected result remains `model_tier: strong` with `unsupported` and `degradation: explicit_guidance`; the effective behavior records the closest available safe execution and still uses inline review for the separate-reviewer gap.
 
 Representative AO-009 result:
 
