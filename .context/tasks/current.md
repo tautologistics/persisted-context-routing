@@ -4,11 +4,11 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-017 - Implement Claude Code CLI Launch Adapter
+### AO-018 - Define Claude Code Task-Chip Control Path
 
-Implement the next P0 launcher adapter after the completed Codex launch verification harness.
+Define the next P0 launch-control path after the completed Claude Code CLI adapter.
 
-Dependencies: AO-016.
+Dependencies: AO-017.
 
 Priority: P0. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 

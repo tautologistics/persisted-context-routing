@@ -58,7 +58,7 @@ Completion: `references/codex-launch-verification.md` and `scripts/verify-codex-
 
 #### AO-017 - Implement Claude Code CLI Launch Adapter
 
-Status: Open
+Status: Completed
 
 Implement or document the smallest Claude Code launcher path that maps abstract tiers and reasoning effort to Claude Code session/task creation controls.
 
@@ -69,6 +69,8 @@ Acceptance criteria:
 - Maps `low`, `medium`, and `high` reasoning effort through the runtime effort control.
 - Falls back to recommendation-only prompt guidance only when launch controls are unavailable.
 - Refreshes the mapping against current Claude Code docs before relying on version-sensitive flags or aliases.
+
+Completion: `runtime-mappings/claude-code-task-launch.md` now defines the Claude Code-owned parent CLI adapter. It validates a launch directive, sends mapped `--model` and `--effort` controls with the abstract child prompt in one pre-launch command, preserves truthful unavailable, recommendation-only, approval-required, or rejected outcomes, and does not claim a running child can repair launch controls. `references/claude-code-launch-verification.md` and `scripts/verify-claude-code-launch-adapter.mjs` provide a repeatable no-dispatch check plus an authorization-gated local CLI observation. AO-018 is now the next P0 task.
 
 #### AO-018 - Define Claude Code Task-Chip Control Path
 

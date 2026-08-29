@@ -204,10 +204,10 @@ Estimated scope: Medium.
 
 ### AO-014 Through AO-031 - Launch-Time Enforcement Backlog
 
-Status: AO-014 through AO-016 completed; AO-017 through AO-031 open.
+Status: AO-014 through AO-017 completed; AO-018 through AO-031 open.
 
-Detailed prioritized tasks now live in `launch-enforcement.md`. AO-014 supplies abstract launch-directive fixtures plus runtime-owned Codex and Claude Code projections, AO-015 provides the Codex parent-launch adapter, and AO-016 verifies its parent-side metadata path without automatic dispatch. Start next with AO-017, then continue through the Claude Code launcher adapters before broadening to probes, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
+Detailed prioritized tasks now live in `launch-enforcement.md`. AO-014 supplies abstract launch-directive fixtures plus runtime-owned Codex and Claude Code projections, AO-015 provides the Codex parent-launch adapter, AO-016 verifies its parent-side metadata path without automatic dispatch, and AO-017 provides the Claude Code CLI adapter with a no-dispatch source check. Start next with AO-018, then continue through the Claude Code launcher adapters before broadening to probes, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
 
 ## Recommended Next Test Target
 
-Start with AO-017 in `launch-enforcement.md`. The next high-level goal is implementing launch-time enforcement for Claude Code task/session creation, followed by task-chip or agents-view control discovery.
+Start with AO-018 in `launch-enforcement.md`. The next high-level goal is defining the Claude Code task-chip control path after the CLI launch adapter.

@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-017 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: implement the Claude Code CLI launcher adapter, then proceed to the task-chip control path.
+- Start AO-018 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the Claude Code task-chip control path after the completed CLI launcher adapter.
 
 ## Later
 

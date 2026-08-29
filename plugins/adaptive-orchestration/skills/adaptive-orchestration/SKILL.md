@@ -45,9 +45,10 @@ Adaptive orchestration owns:
 10. Read `references/launch-contract.md` when a parent agent, CLI, UI task chip, or launcher can create a new task/session and may set model, reasoning effort, delegation, context, or approval controls before launch.
 11. Read `references/launch-directive-fixtures.md` when implementing or validating parent-launcher directives; pair its abstract fixtures with the selected runtime-owned mapping.
 12. Read `references/codex-launch-verification.md` when validating the Codex parent-side launch mapping; run its focused no-dispatch smoke check before any authorized live observation.
-13. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-14. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-15. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+13. Read `references/claude-code-launch-verification.md` when validating the Claude Code parent-side CLI mapping; run its focused no-dispatch smoke check before any authorized local observation.
+14. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+15. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+16. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
@@ -61,3 +62,4 @@ Adaptive orchestration owns:
 - `references/launch-contract.md`: parent-launcher contract for turning an abstract profile into task/session creation settings before a child agent starts.
 - `references/launch-directive-fixtures.md`: abstract launch-directive fixtures and child-prompt checks; combine these with a runtime-owned mapping before dispatch.
 - `references/codex-launch-verification.md`: focused source smoke check and authorization-gated live-observation record for the Codex parent-side mapping.
+- `references/claude-code-launch-verification.md`: focused source smoke check and authorization-gated local-observation record for the Claude Code parent-side CLI mapping.
