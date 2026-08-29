@@ -24,6 +24,7 @@ Remove entries that no longer affect future decisions. If this file grows large,
 - Completed AO-012 by adding model switching and reasoning-effort application policy. The adapter contract now distinguishes direct enforcement, emulation, recommendation-only fallback, approval gates, and closest available behavior; the runtime-owned Codex managed task mapping records model tier as recommendation-only and reasoning effort as method-level emulation while preserving the AO-008 unsupported-runtime fixture.
 - Completed AO-013 by keeping cost accounting optional and adapter-owned. The runtime adapter contract now allows an optional `cost_observation` that must be labeled as an estimate unless measured by a runtime-owned meter; shared core policy keeps cost out of required `execution_profile` fields and does not select model tiers solely by token budget or provider pricing.
 - Reframed the post-AO-013 direction: adaptive orchestration must move next to launch-time enforcement, where parent agents or task launchers set model and reasoning controls before child task/session creation instead of merely documenting an assessment.
+- Completed AO-015 by adding the Codex-owned parent task-launch adapter to `runtime-mappings/codex-task-launch.md`. It validates abstract launch directives, sends mapped model and thinking controls in the pre-dispatch task-creation request, keeps child prompts provider-neutral, and records fallback or rejection status without claiming children can change their own launch controls.
 
 ## Cancelled
 

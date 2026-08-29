@@ -27,7 +27,7 @@ Completion: `references/launch-directive-fixtures.md` provides abstract small, s
 
 #### AO-015 - Implement Codex Task Launch Adapter
 
-Status: Open
+Status: Completed
 
 Implement or document the smallest Codex parent-launcher path that consumes a launch directive and calls Codex task creation with concrete `model` and `thinking` values.
 
@@ -38,6 +38,8 @@ Acceptance criteria:
 - Maps `low`, `medium`, and `high` reasoning effort to supported thinking values.
 - Includes the abstract profile and durable context expectations in the child prompt.
 - Records fallback status when a requested model/thinking pair is unavailable.
+
+Completion: `runtime-mappings/codex-task-launch.md` now defines the Codex-owned parent adapter: it validates a launch directive, sends mapped `model` and `thinking` in the same pre-dispatch task-creation request, keeps the child prompt abstract, and records mapped, unavailable, recommendation-only, approval-required, or rejected outcomes without claiming that a running child can repair its own launch controls.
 
 #### AO-016 - Add Codex Launch Verification Harness
 

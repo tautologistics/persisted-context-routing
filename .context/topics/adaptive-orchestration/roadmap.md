@@ -204,10 +204,10 @@ Estimated scope: Medium.
 
 ### AO-014 Through AO-031 - Launch-Time Enforcement Backlog
 
-Status: AO-014 completed; AO-015 through AO-031 open.
+Status: AO-014 and AO-015 completed; AO-016 through AO-031 open.
 
-Detailed prioritized tasks now live in `launch-enforcement.md`. AO-014 supplies abstract launch-directive fixtures plus runtime-owned Codex and Claude Code projections. Start next with AO-015, the P0 Codex launcher adapter, then continue through its verification and the Claude Code launcher adapters before broadening to probes, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
+Detailed prioritized tasks now live in `launch-enforcement.md`. AO-014 supplies abstract launch-directive fixtures plus runtime-owned Codex and Claude Code projections, and AO-015 provides the Codex parent-launch adapter. Start next with AO-016, its P0 launch verification harness, then continue through the Claude Code launcher adapters before broadening to probes, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
 
 ## Recommended Next Test Target
 
-Start with AO-015 in `launch-enforcement.md`. The next high-level goal is moving adaptive orchestration from assessment-only behavior to launch-time enforcement for parent agents, Codex task creation, and Claude Code task-chip or agents-view creation.
+Start with AO-016 in `launch-enforcement.md`. The next high-level goal is proving the Codex parent adapter sends launch controls before dispatch, then continuing launch-time enforcement for Claude Code task-chip or agents-view creation.

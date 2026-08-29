@@ -43,6 +43,76 @@ If a requested launch value is unavailable:
 - launch only if the fallback is adequate for the task's consequence, ambiguity, and verification policy;
 - otherwise set `effective_launch.may_launch: false` with `next_required_action: pause_for_review` or `block`.
 
+## Parent-Side Task Launch Adapter
+
+This is the executable parent-side adapter surface for a launcher that has already produced a valid abstract `launch_directive`. It is intentionally located in this Codex-owned mapping because it names the Codex task-creation control. It does not change a child task's model or thinking after creation.
+
+### Inputs And Preconditions
+
+The parent supplies:
+
+- the `launch_directive` from `references/launch-contract.md`;
+- a Codex project target resolved by the parent through the task-creation surface; and
+- an optional title.
+
+Before dispatch, the parent must:
+
+1. Confirm that `effective_launch.may_launch` is `true`.
+2. Confirm that the requested tier and effort have entries in the table above and that both controls have status `mapped`.
+3. Confirm that `child_task_prompt` contains the portable sections required by `references/launch-directive-fixtures.md`: Objective, Scope, Routed context boundary, Selected execution profile, Verification, Escalation, and Durable persistence.
+4. Keep concrete launch values out of that prompt. They are task-creation metadata, not child instructions.
+
+When the parent is creating repository work in a worktree, omit `startingState` unless the user explicitly selected a different ref. That starts the child from the saved project's default branch. The caller must first resolve a project target that is a Git repository; use a projectless target only for non-repository work.
+
+### Mapped Launch Invocation
+
+After the checks pass, the parent creates the child with both mapped controls in the *same* task-creation request:
+
+```javascript
+const mappedModel = directive.launch_controls.model_tier.runtime_value;
+const mappedThinking = directive.launch_controls.reasoning_effort.runtime_value;
+
+const child = await tools.codex_app__create_thread({
+  title,
+  model: mappedModel,
+  thinking: mappedThinking,
+  prompt: directive.child_task_prompt,
+  target: {
+    type: "project",
+    projectId,
+    environment: { type: "worktree" },
+  },
+});
+```
+
+The launch result is either a ready child `threadId` or a queued `clientThreadId`. The parent records whichever identifier was returned; a queued client identifier is not treated as a ready child task. This adapter does not send a follow-up message to set model or thinking, because those are launch-time controls.
+
+### Fallback And Result Record
+
+The parent records a compact runtime-owned result after every launch decision:
+
+```yaml
+runtime_target: codex_task_creation
+requested:
+  model_tier: <abstract requested tier>
+  reasoning_effort: <abstract requested effort>
+mapped_controls:
+  model: <concrete mapped value or omitted>
+  thinking: <concrete mapped value or omitted>
+control_status:
+  model_tier: mapped | recommendation_only | approval_required | unavailable
+  reasoning_effort: mapped | recommendation_only | approval_required | unavailable
+fallback_status: none | recommendation_only | unavailable | approval_required
+launch_result:
+  child_task_id: <threadId or clientThreadId when created>
+  state: created | queued | not_launched | rejected
+next_required_action: none | ask_user | request_approval | pause_for_review | block
+```
+
+If the parent capability check shows that either member of the requested model/thinking pair is unavailable, it keeps the abstract profile unchanged and marks that control `unavailable`. It may downgrade only to `recommendation_only` when the current parent-selected runtime is demonstrably adequate for the task's consequence, ambiguity, and verification policy; otherwise it records `not_launched` and uses the directive's `pause_for_review` or `block` action. A pending account, project, or side-effect gate is `approval_required`, not a prompt-based fallback. If the creation request rejects a mapped pair, record `rejected` and the same control gap; do not assume a running child can repair it after launch.
+
+This adapter intentionally leaves capability probing and repeatable dispatch verification to AO-019 and AO-016. It only consumes a directive, applies the current mapping before creation, and records the truthful launch outcome.
+
 ## Child Prompt Additions
 
 The child prompt should include the abstract `execution_profile`, routed context boundary, verification requirements, escalation boundaries, and durable context expectations. The concrete Codex `model` and `thinking` values should be sent through launch metadata when available, not embedded as shared policy.
