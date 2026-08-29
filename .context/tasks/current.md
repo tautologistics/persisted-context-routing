@@ -6,9 +6,11 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ### AO-014 - Add Launch-Time Enforcement Contract
 
-Define and implement the parent-launcher path that turns an abstract `execution_profile` into concrete task/session launch settings before a child agent starts.
+Finalize executable launch directive fixtures for the parent-launcher path that turns an abstract `execution_profile` into concrete task/session launch settings before a child agent starts.
 
 Dependencies: AO-009 through AO-013.
+
+Priority: P0. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 
 ## Checkpoints
 

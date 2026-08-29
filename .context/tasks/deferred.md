@@ -5,6 +5,7 @@ Use this file for valid work that is deliberately postponed.
 ## Deferred
 
 - Add adaptive orchestration telemetry, learned policy, or policy optimizer behavior.
+- AO-031: add a policy feedback loop from compact launch outcomes only after launch enforcement and drift checks exist.
 
 ## Reconsider When
 

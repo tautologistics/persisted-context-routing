@@ -1,6 +1,6 @@
 # Adaptive Orchestration Roadmap
 
-Use this file to launch implementation and evaluation sessions after the AO-001 through AO-007 portable-policy MVP.
+Use this file to track major phases after the AO-001 through AO-007 portable-policy MVP. The detailed launch-enforcement backlog now lives in `launch-enforcement.md`.
 
 ## Current Capability Baseline
 
@@ -8,7 +8,7 @@ The skill is currently a portable instruction and policy package. It can guide a
 
 Manual evaluation scenarios now exist for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback.
 
-It does not yet implement a packaged launcher, but launch-time enforcement is now the primary next target. The portable runtime adapter contract is defined, the first runtime-owned mapping example exists, model switching application policy is documented, optional cost observations are bounded to runtime adapters, and the next slice must let parent agents or task launchers apply model and reasoning controls before child task creation.
+It does not yet implement a packaged launcher, but launch-time enforcement is now the primary next target. The portable runtime adapter contract is defined, the first runtime-owned mapping example exists, model switching application policy is documented, optional cost observations are bounded to runtime adapters, and the next slices must let parent agents or task launchers apply model and reasoning controls before child task creation. The prioritized implementation backlog is in `launch-enforcement.md`.
 
 ## Roadmap
 
@@ -23,6 +23,8 @@ Define a small adapter contract that can consume an `execution_profile` and repo
 ### Phase 2B: Launch-Time Enforcement
 
 Define and implement parent-launcher contracts that consume an `execution_profile` before task creation, map abstract `model_tier` and `reasoning_effort` into runtime task/session controls, and include the profile and verification policy in the child task prompt.
+
+Detailed tasks: `launch-enforcement.md`.
 
 ### Phase 3: Runtime-Specific Mappings
 
@@ -200,36 +202,12 @@ Files likely touched:
 
 Estimated scope: Medium.
 
-### AO-014 - Add Launch-Time Enforcement Contract
+### AO-014 Through AO-031 - Launch-Time Enforcement Backlog
 
 Status: Open.
 
-Description: Define and implement the parent-launcher path that turns an abstract `execution_profile` into concrete task/session launch settings before a child agent starts.
-
-Acceptance criteria:
-
-- Adaptive orchestration can return a launch directive for a parent agent, CLI, UI task chip, scheduler, or wrapper that creates child tasks.
-- Model tier and reasoning effort are mapped before child task creation when the launcher has controls and authority.
-- Child prompts include the abstract profile, routed context boundary, verification requirements, escalation boundaries, and durable persistence expectations.
-- Codex and Claude Code launch mappings are runtime-owned and contain any concrete model names, thinking values, effort flags, or task-chip details.
-- If launch controls are unavailable, the launcher records recommendation-only or unavailable status and blocks or pauses when the fallback is inadequate for task risk.
-
-Verification:
-
-- Run `git diff --check`.
-- Search shared core files for leaked concrete model names, runtime flags, endpoint names, account settings, and provider-specific values.
-- Manually compare launch behavior with AO-009 runtime adapter status handling, AO-011 delegation policy, AO-012 model switching policy, AO-013 cost boundary, provider-mapping, and Claude Code current model/effort documentation.
-
-Dependencies: AO-009 through AO-013.
-
-Files likely touched:
-
-- `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/launch-contract.md`
-- runtime launch mappings under `plugins/adaptive-orchestration/skills/adaptive-orchestration/references/runtime-mappings/`
-- `.context/tasks/current.md`
-
-Estimated scope: Medium.
+Detailed prioritized tasks now live in `launch-enforcement.md`. Start with AO-014 launch directive fixtures, then continue through the P0 Codex and Claude Code launcher adapters before broadening to probes, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
 
 ## Recommended Next Test Target
 
-Start with AO-014. The next high-level goal is moving adaptive orchestration from assessment-only behavior to launch-time enforcement for parent agents, Codex task creation, and Claude Code task-chip or agents-view creation.
+Start with AO-014 in `launch-enforcement.md`. The next high-level goal is moving adaptive orchestration from assessment-only behavior to launch-time enforcement for parent agents, Codex task creation, and Claude Code task-chip or agents-view creation.

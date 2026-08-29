@@ -1,0 +1,253 @@
+# Launch Enforcement Backlog
+
+Use this file for prioritized work that turns adaptive orchestration from assessment guidance into task/session launch control. The shared policy stays abstract; concrete model names, effort flags, task-chip controls, and provider values stay in runtime-owned mappings.
+
+## Goal
+
+Adaptive orchestration should be able to run in a parent agent or launcher, assess the next task, map `model_tier` and `reasoning_effort` to actual runtime controls, and create or prepare the child task/session so the requested model and reasoning level are actually used.
+
+## Priority Order
+
+### P0 - Make Launch Control Executable
+
+#### AO-014 - Finalize Launch Directive Fixtures
+
+Status: Open
+
+Define executable examples for `launch_directive` outputs across low, standard, strong, and frontier profiles.
+
+Acceptance criteria:
+
+- Fixtures cover Codex task creation and Claude Code task/session creation.
+- Each fixture includes `execution_profile`, mapped launch controls, child prompt, prelaunch checks, fallback behavior, and expected launch result.
+- Fixtures distinguish mapped, recommendation-only, approval-required, and unavailable controls.
+- Shared fixtures use abstract values; runtime-specific fixtures keep concrete model and effort values in runtime mapping files.
+
+#### AO-015 - Implement Codex Task Launch Adapter
+
+Status: Open
+
+Implement or document the smallest Codex parent-launcher path that consumes a launch directive and calls Codex task creation with concrete `model` and `thinking` values.
+
+Acceptance criteria:
+
+- Uses the Codex task creation surface to set `model` and `thinking` before child task creation.
+- Maps `small`, `standard`, `strong`, and `frontier` through `runtime-mappings/codex-task-launch.md`.
+- Maps `low`, `medium`, and `high` reasoning effort to supported thinking values.
+- Includes the abstract profile and durable context expectations in the child prompt.
+- Records fallback status when a requested model/thinking pair is unavailable.
+
+#### AO-016 - Add Codex Launch Verification Harness
+
+Status: Open
+
+Add a repeatable smoke check that proves a parent Codex task can generate a launch directive and dispatch a child task with the selected launch metadata.
+
+Acceptance criteria:
+
+- Verifies model/thinking metadata is sent through launch controls, not only prompt text.
+- Captures child task ID or queued client task ID as the launch result.
+- Confirms fallback behavior when launch metadata cannot be applied.
+- Does not require irreversible side effects or broad repository mutation.
+
+#### AO-017 - Implement Claude Code CLI Launch Adapter
+
+Status: Open
+
+Implement or document the smallest Claude Code launcher path that maps abstract tiers and reasoning effort to Claude Code session/task creation controls.
+
+Acceptance criteria:
+
+- Uses current Claude Code `--model` and `--effort` or agents-view equivalent controls when available.
+- Maps `small`, `standard`, `strong`, and `frontier` through `runtime-mappings/claude-code-task-launch.md`.
+- Maps `low`, `medium`, and `high` reasoning effort through the runtime effort control.
+- Falls back to recommendation-only prompt guidance only when launch controls are unavailable.
+- Refreshes the mapping against current Claude Code docs before relying on version-sensitive flags or aliases.
+
+#### AO-018 - Define Claude Code Task-Chip Control Path
+
+Status: Open
+
+Define how adaptive orchestration should drive Claude Code UI task-chip creation when model and effort controls exist outside the CLI path.
+
+Acceptance criteria:
+
+- Documents the task-chip fields or UI controls that correspond to model and effort selection.
+- Defines how a parent agent should set those controls before dispatch.
+- Specifies how to report unavailable or manually required controls.
+- Keeps UI-specific labels in runtime-owned mapping docs.
+
+### P1 - Make Mappings Reliable Across Agents
+
+#### AO-019 - Add Runtime Capability Probe Contract
+
+Status: Open
+
+Define how a launcher discovers available models, reasoning levels, delegation support, approval controls, and task creation capabilities before mapping a profile.
+
+Acceptance criteria:
+
+- Capability probe output is provider-neutral.
+- Runtime-specific probes can include concrete values but normalize them before shared policy consumes them.
+- Probe results include supported, unavailable, approval-required, and unknown states.
+- Stale or missing probe data forces recommendation-only fallback or pause for review on high-risk work.
+
+#### AO-020 - Add Versioned Runtime Mapping Schema
+
+Status: Open
+
+Define a small schema for runtime-owned model/effort mappings so Codex, Claude Code, and later agents can share validation rules without sharing provider values.
+
+Acceptance criteria:
+
+- Schema validates abstract tier coverage, effort coverage, fallback rules, and refresh metadata.
+- Concrete model names and flags remain in runtime mapping files.
+- Missing required mappings fail validation before launch.
+- Schema supports host/account-specific overrides without changing shared policy.
+
+#### AO-021 - Add Child Prompt Compiler
+
+Status: Open
+
+Create a reusable prompt template or compiler that turns a launch directive into a child task prompt.
+
+Acceptance criteria:
+
+- Prompt includes objective, scope, routed context boundary, selected profile, verification, escalation, and durable persistence instructions.
+- Prompt does not duplicate concrete model or effort metadata when those are sent through launch controls.
+- Prompt includes fallback disclosure when launch controls are unavailable.
+- Prompt is portable across Codex and Claude Code.
+
+#### AO-022 - Add Launch Result And Audit Record
+
+Status: Open
+
+Define the durable, compact record produced after launch so the parent can verify what was requested, mapped, launched, or blocked.
+
+Acceptance criteria:
+
+- Records requested abstract profile, mapped runtime controls, fallback status, child task identifier, and next action.
+- Omits raw transcripts and provider telemetry unless synthesized into durable context.
+- Flags mismatches between requested and launched model/effort controls.
+- Supports post-launch reassessment if the child reports a launch-control gap.
+
+#### AO-023 - Add Launch Approval Gates
+
+Status: Open
+
+Define approval behavior before launching high-cost, frontier, irreversible, public, credentialed, destructive, or otherwise high-consequence child tasks.
+
+Acceptance criteria:
+
+- Approval gates happen before child task creation.
+- Approval requirements integrate with `human_gate`, `request_approval`, and `pause_for_review`.
+- Runtime-specific approval mechanics stay in mappings or adapters.
+- Denied or unavailable approval blocks launch when the fallback would be unsafe.
+
+### P1 - Delegation And Multi-Task Launch
+
+#### AO-024 - Implement Parallel Context Scan Launch Strategy
+
+Status: Open
+
+Map `delegation: parallel_context_scan` into multiple child tasks or runtime-supported parallel reads when a parent launcher can coordinate them.
+
+Acceptance criteria:
+
+- Splits only independent read-only context scans.
+- Gives each child a bounded context manifest and expected output shape.
+- Reconciles child outputs before any write or conclusion.
+- Falls back to sequential scan when only latency is lost.
+
+#### AO-025 - Implement Implementation-Plus-Review Launch Strategy
+
+Status: Open
+
+Map `delegation: implementation_plus_review` into an implementer child task plus a separate reviewer child task when the runtime supports it.
+
+Acceptance criteria:
+
+- Review task is launched with its own profile and prompt, not treated as the implementer's self-review.
+- Parent coordinates handoff from implementation output to review input.
+- Inline review fallback remains explicit when separate reviewer launch is unavailable.
+- Commit/merge/push gates can require review completion for high-risk tasks.
+
+#### AO-026 - Define Human-Gate Launch Strategy
+
+Status: Open
+
+Define how parent launchers prepare, pause, and request approval before launching tasks that require `delegation: human_gate`.
+
+Acceptance criteria:
+
+- Parent gathers enough context to explain the gated action.
+- No child task is launched past the gated action until approval is granted.
+- Approval request identifies side-effect category and fallback.
+- Durable context records only the approved decision or open blocker, not raw approval transcript.
+
+### P2 - Harden And Expand
+
+#### AO-027 - Add Cross-Agent Mapping Registry
+
+Status: Open
+
+Create a registry that routes launch directives to runtime mappings for Codex, Claude Code, and future agent environments.
+
+Acceptance criteria:
+
+- Registry is provider-neutral at the shared layer.
+- Runtime-specific entries live under runtime-owned files or adapter packages.
+- Unknown agents fall back to recommendation-only launch directives.
+- Registry can be extended without editing core policy.
+
+#### AO-028 - Add Mapping Drift Checks
+
+Status: Open
+
+Add validation that reminds maintainers to refresh model aliases, effort levels, task-chip controls, and launch APIs before using a runtime mapping.
+
+Acceptance criteria:
+
+- Checks flag stale refresh metadata or missing source references.
+- Runtime-specific docs refresh steps are recorded near each mapping.
+- Drift does not break shared policy validation.
+- High-risk launches pause when mapping freshness is unknown.
+
+#### AO-029 - Add End-To-End Launch Scenarios
+
+Status: Open
+
+Create manual or automated scenarios that launch real or dry-run child tasks for Codex and Claude Code paths.
+
+Acceptance criteria:
+
+- Covers low, standard, strong, and frontier profiles.
+- Covers mapped launch, recommendation-only fallback, approval-required launch, and unavailable launch controls.
+- Verifies child prompts include profile, context, verification, escalation, and persistence instructions.
+- Verifies concrete model/effort values remain runtime-owned.
+
+#### AO-030 - Package The Launcher Surface
+
+Status: Open
+
+Expose the launch-time behavior through the plugin shape that users actually invoke.
+
+Acceptance criteria:
+
+- Documents the command, skill flow, script, MCP tool, or UI integration that performs launch preparation.
+- Provides Codex and Claude Code usage examples.
+- States which parts are automatic and which remain manual for each runtime.
+- Includes validation instructions for marketplace installation.
+
+#### AO-031 - Add Policy Feedback Loop
+
+Status: Deferred
+
+Use repeated launch outcomes to improve mapping recommendations without making cost, provider pricing, or hidden heuristics part of core profile selection.
+
+Acceptance criteria:
+
+- Consumes compact launch results and verification outcomes.
+- Keeps learned behavior advisory until enough evidence supports a policy change.
+- Preserves AO-013: cost observations remain optional and adapter-owned.
+- Records durable findings through `project-context` only when they change future reasoning.

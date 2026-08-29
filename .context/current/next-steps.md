@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-014 by implementing launch-time enforcement: a parent launcher should consume the abstract profile before child task creation and set model/reasoning controls for Codex task creation or Claude Code task chips/agents when available.
+- Start AO-014 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: finalize executable launch directive fixtures, then proceed through the P0 Codex and Claude Code launcher tasks.
 
 ## Later
 

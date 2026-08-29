@@ -47,6 +47,8 @@ Read `adaptive-orchestration/mvp.md` for the MVP definition, prerequisite contex
 
 Read `adaptive-orchestration/roadmap.md` for follow-on tasks that turn the current instruction-only skill into something testable and, later, runtime-adaptable.
 
+Read `adaptive-orchestration/launch-enforcement.md` for the prioritized backlog that turns abstract profiles into actual parent-launcher model and reasoning controls for Codex, Claude Code, and future agent runtimes.
+
 ## MVP Scope
 
 - Produce an abstract `execution_profile` from a task descriptor and a `project-context` manifest.
@@ -72,5 +74,6 @@ AO-008 added portable manual evaluation scenarios for the current example classe
 
 - adaptive-orchestration/mvp.md
 - adaptive-orchestration/roadmap.md
+- adaptive-orchestration/launch-enforcement.md
 - decisions.md
 - tasks/current.md
