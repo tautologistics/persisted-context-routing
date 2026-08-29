@@ -24,6 +24,8 @@ escalation_policy: continue | ask_clarifying_question | request_approval | pause
 persistence_policy: durable_updates_only
 ```
 
+Do not add cost, pricing, or usage-accounting fields to the core `execution_profile`. Cost accounting, when useful, is an optional runtime-adapter observation recorded after a profile exists.
+
 Include a short rationale when the selected profile is not the default for the task class or when any dimension is `high`, `irreversible`, `unknown`, or `blocked`.
 
 ## Assessment Dimensions
@@ -80,7 +82,7 @@ Start from the task class, then raise or lower individual fields based on comple
 | Irreversible consequence, high ambiguity with high consequence, safety-critical work, or repeated failed verification after reassessment | `frontier` | `high` | `human_gate` | `full_rehydrate_with_justification` | `independent_review` | `request_approval` |
 | Context gaps or contradictions make the task impossible to execute safely | `strong` | `high` | `human_gate` | `routed_files` | `independent_review` | `ask_clarifying_question` or `block` |
 
-Use the lowest tier and effort that can responsibly handle the assessed risk. Do not raise `model_tier` for token budget alone; raise it when reasoning difficulty, consequence, ambiguity, or verification risk justifies stronger judgment.
+Use the lowest tier and effort that can responsibly handle the assessed risk. Do not raise or lower `model_tier` for token budget, estimated cost, or provider pricing alone; select it when reasoning difficulty, consequence, ambiguity, or verification risk justifies the capability level.
 
 ## Field Rules
 

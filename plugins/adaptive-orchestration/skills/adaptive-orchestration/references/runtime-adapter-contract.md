@@ -52,6 +52,13 @@ effective_behavior:
   summary: concise provider-neutral execution behavior after adaptation
   may_continue: true | false
   next_required_action: none | ask_user | request_approval | pause_for_review | block
+cost_observation: optional adapter-owned cost record; omit when unavailable
+  measurement_type: estimate | measured
+  label: estimate | measured
+  amount: optional numeric value if the adapter can state one responsibly
+  currency_or_unit: optional currency code or provider-neutral usage unit
+  basis: runtime_meter | adapter_estimator | operator_supplied | unavailable
+  notes: concise provider-neutral caveat or measurement source
 rationale: concise explanation tied to explicit task facts, project rules, blockers, consequence, ambiguity, or verification availability
 ```
 
@@ -66,6 +73,8 @@ Rules:
 - When `delegation: human_gate` is selected, the adapter must stop before irreversible, destructive, credentialed, external, high-cost, public, or otherwise high-consequence side effects until the needed approval is granted.
 - Cite `profile_facts` in `rationale` when they affect application.
 - `effective_behavior.may_continue` must be `false` when the required degradation is `user_approval`, `pause`, or `block` and the required approval or review has not happened.
+- `cost_observation` is optional and adapter-owned. Omit it when the runtime has no safe estimate or measurement. When present, label every amount or usage statement as `estimate` unless the runtime adapter measured it from a runtime-owned meter.
+- Cost observations must not mutate, reject, or re-rank the original `execution_profile`. They may inform approval gates for high-cost side effects, but the core profile still selects capability from complexity, consequence, ambiguity, and verification risk.
 
 ## Degradation Policy
 
@@ -104,6 +113,14 @@ For `model_tier`, direct enforcement means the runtime can run the task under a 
 For `reasoning_effort`, direct enforcement means the runtime can set an effort level that corresponds to the abstract value. If no direct setting exists, prefer `emulated` when the agent can approximate the value through visible working method: direct execution for `low`, comparison and focused verification for `medium`, and explicit tradeoff analysis, failure-mode checks, and second-pass review for `high`. Use `unsupported` only when the runtime cannot support the necessary work discipline, context access, or verification posture.
 
 Model switching or effort-setting failures are runtime application failures, not profile-selection failures. They should not trigger reassessment by themselves unless the fallback changes task risk, verification availability, ambiguity, or ability to continue safely. The `runtime_application_result.effective_behavior.summary` should state the closest available behavior in provider-neutral terms.
+
+## Optional Cost Observation
+
+Cost accounting belongs to runtime adapters, provider mappings, or outer launchers that can see runtime-owned pricing, usage, or metering data. The shared skill core does not require exact cost accounting, price tables, token accounting, or provider-specific billing fields.
+
+An adapter may append `cost_observation` to the runtime application result only when doing so is useful for the operator. Use `measurement_type: measured` only for values captured from a runtime-owned meter or authoritative usage report. Use `measurement_type: estimate` for projected, configured, or operator-supplied values, and make the estimate label visible in any user-facing output.
+
+Missing cost data is not an adapter failure. Omit `cost_observation` rather than fabricating precision, and continue to apply, emulate, approval-gate, or decline profile fields through the AO-009 result classifications.
 
 ## Evaluation Compatibility
 

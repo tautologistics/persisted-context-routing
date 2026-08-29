@@ -47,6 +47,14 @@ If model switching is attempted by an outer launcher or future runtime hook and 
 
 Within a running Codex managed task, `reasoning_effort` is emulated through the agent's working method. Use direct execution for `low`, explicit comparison plus focused verification for `medium`, and tradeoff analysis, failure-mode checks, and inline second-pass review for `high`. If a future Codex runtime exposes native effort controls, this runtime-owned mapping may classify the field as `applied`; shared policy should not change to name that mechanism.
 
+## Optional Cost Accounting
+
+Within a running Codex managed task, this mapping does not assume an exposed measured cost meter. Unless an outer launcher or future adapter supplies a runtime-owned measurement, omit `cost_observation` from the `runtime_application_result`.
+
+If an outer adapter provides measured usage or billing data, it may append `cost_observation` with `measurement_type: measured`. If a local wrapper projects cost from configured rules, it must use `measurement_type: estimate` and make the estimate label visible. Do not place concrete provider price data, billing units, account settings, or provider-specific cost labels in shared adaptive-orchestration policy files.
+
+Cost observations are advisory after the `execution_profile` exists. They do not change `model_tier` or `reasoning_effort` selection, and they do not replace the existing approval requirement for high-cost, external, public, irreversible, destructive, credentialed, or otherwise high-consequence side effects.
+
 ## Application Result Pattern
 
 Every adapted profile must return the AO-009 `runtime_application_result` shape and classify each runtime-control field exactly once.

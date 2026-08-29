@@ -44,6 +44,14 @@ A runtime-specific mapping may define concrete values for capabilities such as m
 
 Keep concrete runtime values in the mapping itself. Shared policy should only consume the resulting status, degradation, and effective behavior.
 
+## Optional Cost Accounting
+
+Cost accounting belongs in runtime-owned mappings or adapters, not in shared profile selection policy. A mapping may include provider-specific price data, usage meters, billing units, or local estimating rules only in the runtime-owned location that consumes them.
+
+If the adapter reports cost, it should append the optional `cost_observation` from `references/runtime-adapter-contract.md`. Label projected, configured, or operator-supplied values as estimates. Use measured labeling only when the adapter reads a runtime-owned meter or authoritative usage report. If no responsible estimate or measurement is available, omit the observation.
+
+Cost observations are advisory. They must not rewrite the abstract `execution_profile`, select model tiers solely by price or token budget, or move provider-specific price data into shared `SKILL.md`, `references/policy.md`, `references/reassessment.md`, or `references/project-context-handoff.md`.
+
 ## Model And Reasoning Application
 
 Mappings should define how the runtime handles `model_tier` and `reasoning_effort` after the core skill has already produced an abstract profile. The mapping may contain concrete runtime choices, but its exported result should use the AO-009 contract statuses:

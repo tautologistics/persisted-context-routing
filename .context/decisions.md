@@ -97,3 +97,28 @@ Project-specific context and implementer judgment will usually be better than a 
 
 - topics/adaptive-orchestration.md
 - topics/adaptive-orchestration/mvp.md
+
+## DEC-005 - Keep Cost Accounting Adapter-Owned
+
+Status: active
+Date: 2026-08-29
+
+### Decision
+
+Adaptive orchestration may expose optional runtime cost observations, but exact cost accounting is not part of the core `execution_profile` and must remain owned by runtime adapters, provider mappings, or outer launchers.
+
+### Rationale
+
+Provider pricing, billing units, metering availability, and account-specific behavior change outside the portable skill core. The core policy should select capability from task complexity, consequence, ambiguity, and verification risk, not from token budget or projected price alone.
+
+### Consequences
+
+- Shared policy files must not require cost fields, price tables, billing units, or provider-specific cost labels.
+- Runtime adapters may report `cost_observation` only as an optional result field and must label projected values as estimates unless measured by a runtime-owned meter.
+- High-cost side effects still use approval gates, but cost observations do not mutate or re-rank the original abstract profile.
+
+### Related Context
+
+- topics/adaptive-orchestration.md
+- topics/adaptive-orchestration/roadmap.md
+- plugins/adaptive-orchestration/skills/adaptive-orchestration/references/runtime-adapter-contract.md

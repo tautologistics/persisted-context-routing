@@ -8,7 +8,7 @@ The skill is currently a portable instruction and policy package. It can guide a
 
 Manual evaluation scenarios now exist for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback.
 
-It does not yet enforce runtime behavior. The portable runtime adapter contract is defined, the first runtime-owned mapping example exists, and model switching application policy is documented; subagent spawning and cost accounting remain follow-on capabilities.
+It does not yet enforce runtime behavior. The portable runtime adapter contract is defined, the first runtime-owned mapping example exists, model switching application policy is documented, and optional cost observations are bounded to runtime adapters.
 
 ## Roadmap
 
@@ -30,7 +30,7 @@ Prototype runtime support for `parallel_context_scan`, `implementation_plus_revi
 
 ### Phase 5: Cost And Telemetry
 
-Add optional cost estimation or telemetry only after repeated profile outcomes justify it. Cost accounting must remain advisory unless a runtime adapter can measure it accurately.
+Add optional telemetry or learned policy behavior only after repeated profile outcomes justify it. Cost accounting is adapter-owned and advisory unless a runtime adapter can measure it accurately.
 
 ## Launchable Tasks
 
@@ -172,6 +172,8 @@ Estimated scope: Small to Medium.
 
 ### AO-013 - Explore Optional Cost Accounting
 
+Status: Completed.
+
 Description: Decide whether optional cost estimates belong in adaptive orchestration and, if so, define a provider-adapter-only shape that does not make exact cost accounting mandatory for the core skill.
 
 Acceptance criteria:
@@ -196,4 +198,4 @@ Estimated scope: Medium.
 
 ## Recommended Next Test Target
 
-Start with AO-013. Use the completed AO-012 model-switching application policy, the runtime-owned mapping, and repeated evaluation outcomes to decide whether optional cost accounting is justified and how to keep it adapter-owned.
+No immediate AO implementation task is queued. Revisit optional telemetry or learned policy behavior only after enough repeated profile outcomes justify that surface, and keep any provider-specific values in runtime-owned mappings.
