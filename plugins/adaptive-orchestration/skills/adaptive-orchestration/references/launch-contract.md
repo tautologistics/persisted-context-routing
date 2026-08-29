@@ -1,0 +1,90 @@
+# Launch-Time Enforcement Contract
+
+Use this reference when adaptive orchestration is running in a parent agent, CLI wrapper, UI task chip, scheduler, or other launcher that can create a new task or session.
+
+The launcher is the enforcement point for model tier and reasoning effort. A child task that has already started can follow guidance and report fallbacks, but it usually cannot honestly enforce that it was launched with a different model or effort setting.
+
+## Conceptual Operation
+
+```text
+adaptive-orchestration.prepare_launch(task_descriptor, context_manifest, launcher_capabilities) -> launch_directive
+```
+
+Inputs:
+
+- `task_descriptor`: the user-visible objective, scope, anchors, constraints, output intent, and context budget.
+- `context_manifest`: the minimum durable project context resolved through `project-context`.
+- `launcher_capabilities`: runtime-owned facts about which task/session creation controls exist before launch.
+
+The launcher first produces an abstract `execution_profile` from `references/policy.md`, then adapts it into concrete task/session creation settings through a runtime-owned mapping.
+
+## Launch Directive Schema
+
+Return a concise `launch_directive`:
+
+```yaml
+profile_id: optional stable identifier or summary for the profile
+execution_profile: copied abstract profile from references/policy.md
+launch_controls:
+  model_tier:
+    requested: small | standard | strong | frontier
+    status: mapped | recommendation_only | approval_required | unavailable
+    runtime_value: optional runtime-owned value
+    behavior: provider-neutral launch behavior or fallback
+  reasoning_effort:
+    requested: low | medium | high
+    status: mapped | recommendation_only | approval_required | unavailable
+    runtime_value: optional runtime-owned value
+    behavior: provider-neutral launch behavior or fallback
+  delegation:
+    requested: none | parallel_context_scan | implementation_plus_review | human_gate
+    status: mapped | recommendation_only | approval_required | unavailable
+    behavior: provider-neutral launch behavior or fallback
+child_task_prompt: concise prompt to send to the child task, including objective, routed context boundary, execution profile, verification expectations, escalation rules, and durable persistence expectations
+prelaunch_checks:
+  - check: provider-neutral check name
+    required: true | false
+    status: passed | pending | failed | unavailable
+effective_launch:
+  may_launch: true | false
+  next_required_action: none | ask_user | request_approval | pause_for_review | block
+rationale: concise explanation tied to task facts, project rules, consequence, ambiguity, verification availability, and launcher capability
+```
+
+Rules:
+
+- Produce the abstract `execution_profile` before mapping launch controls.
+- Keep shared launch policy abstract. Concrete model names, effort flags, task-chip controls, CLI arguments, account settings, and provider feature names belong in runtime-owned mappings.
+- Map `model_tier` and `reasoning_effort` before creating the child task whenever the launcher has authority and controls to do so.
+- Do not ask the child task to "switch" models after launch as a substitute for a launch control. If launch control is unavailable, record `recommendation_only` or `unavailable` and decide whether the task may still proceed.
+- For `frontier`, high-consequence, high-ambiguity, irreversible, or repeatedly failing work, do not launch automatically under weaker controls unless project rules or the user explicitly accept the fallback.
+- Include the abstract profile in the child task prompt even when launch controls are mapped successfully, so the child can verify the intended posture and report runtime gaps.
+- Preserve `persistence_policy: durable_updates_only`; child prompts should ask for synthesized durable findings, decisions, issues, actions, non-goals, current-state changes, or questions, not raw transcripts.
+
+## Provider Mapping Boundary
+
+Runtime mappings translate the directive into concrete launch controls. Examples include a Codex task creation API, a Claude Code agents view or task chip, a local CLI wrapper, or a scheduler that dispatches separate agents.
+
+Each mapping should state:
+
+- which abstract `model_tier` values map to concrete runtime model selections;
+- which abstract `reasoning_effort` values map to concrete effort, thinking, or reasoning controls;
+- whether delegation can be launched as parallel tasks, review tasks, task chips, or only prompt guidance;
+- which approval gates must happen before task creation;
+- what fallback is used when the requested model or effort is unavailable.
+
+If a runtime can only set model or effort at launch time, treat this contract as the primary enforcement path and use `references/runtime-adapter-contract.md` only for reporting what happened after the child task starts.
+
+## Child Prompt Requirements
+
+The child task prompt should include:
+
+- the objective and scoped files or project area;
+- the routed context boundary and any explicitly omitted context;
+- the selected abstract `execution_profile`;
+- concrete verification requirements;
+- escalation and approval boundaries;
+- instructions to report launch-control gaps if the runtime exposes them;
+- durable context update expectations.
+
+Do not put provider-specific values into the shared prompt template. A runtime-owned mapping may add concrete launch metadata beside the prompt when the destination runtime supports it.

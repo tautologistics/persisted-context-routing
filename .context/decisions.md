@@ -122,3 +122,29 @@ Provider pricing, billing units, metering availability, and account-specific beh
 - topics/adaptive-orchestration.md
 - topics/adaptive-orchestration/roadmap.md
 - plugins/adaptive-orchestration/skills/adaptive-orchestration/references/runtime-adapter-contract.md
+
+## DEC-006 - Enforce Model And Reasoning At Launch Time
+
+Status: active
+Date: 2026-08-29
+
+### Decision
+
+Adaptive orchestration must support parent-launcher directives that map abstract `model_tier` and `reasoning_effort` into concrete task/session creation controls before a child agent starts.
+
+### Rationale
+
+An already-running child task usually cannot truthfully change the model or reasoning effort it was launched with. The useful enforcement point is the parent agent, CLI, UI task chip, scheduler, or wrapper that creates the next session.
+
+### Consequences
+
+- Launch-time enforcement is the next implementation direction after AO-013.
+- Shared policy remains abstract; concrete Codex model names, Claude Code aliases, thinking values, effort flags, and task-chip controls belong in runtime-owned launch mappings.
+- Child task prompts should still carry the abstract profile so the child can follow verification/escalation policy and report launch-control gaps.
+- If the launcher cannot apply required controls, it should record the fallback and pause or block when the weaker launch would be inadequate for task risk.
+
+### Related Context
+
+- topics/adaptive-orchestration.md
+- topics/adaptive-orchestration/roadmap.md
+- plugins/adaptive-orchestration/skills/adaptive-orchestration/references/launch-contract.md

@@ -4,6 +4,8 @@ Use this reference when adapting an abstract `execution_profile` into behavior t
 
 The contract is provider-neutral. It describes the shape of the adapter input and result, not model names, flags, endpoints, account settings, environment variables, feature gates, or service-specific controls. Those values belong in runtime-owned mappings described by `references/provider-mapping.md`.
 
+If a parent runtime can create a new task or session, use `references/launch-contract.md` before child-task creation. This runtime adapter contract records what an already-running task can apply, emulate, approval-gate, or decline after launch; it is not a substitute for launch-time model or reasoning controls.
+
 ## Conceptual Operation
 
 ```text

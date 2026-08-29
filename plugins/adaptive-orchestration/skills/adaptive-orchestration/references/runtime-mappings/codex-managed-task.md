@@ -4,6 +4,8 @@ This runtime-owned mapping adapts abstract `execution_profile` fields to the Cod
 
 Use this as an example mapping, not shared policy. The shared skill core still produces abstract profile values from `references/policy.md`; this mapping only records what the Codex runtime can apply, emulate, approval-gate, or decline after a profile already exists.
 
+For parent tasks that can create a new Codex task before work starts, use `runtime-mappings/codex-task-launch.md`. Launch-time model and thinking controls are the enforcement point; this managed-task mapping only reports behavior once the task is already running.
+
 ## Runtime Scope
 
 This mapping assumes a Codex task running with:

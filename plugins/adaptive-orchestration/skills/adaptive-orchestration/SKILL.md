@@ -5,7 +5,7 @@ description: Assess tasks and choose adaptive execution policy while delegating 
 
 # Adaptive Orchestration
 
-Use this skill when a task needs explicit execution policy for model tier, reasoning effort, delegation, context use, verification, escalation, or durable persistence.
+Use this skill when a task needs explicit execution policy for model tier, reasoning effort, delegation, context use, verification, escalation, launch-time task settings, or durable persistence.
 
 Adaptive orchestration owns execution policy. It assesses the task, selects abstract execution guidance, and decides when to reassess, escalate, delegate, or verify. It must not hard-code provider-specific model names in shared policy or shared skill frontmatter.
 
@@ -18,6 +18,7 @@ Adaptive orchestration owns:
 - task assessment and execution profile guidance;
 - abstract model tier and reasoning-effort policy;
 - delegation, context-budget, escalation, and verification policy;
+- launch-time directives for parent runtimes that can create new tasks or sessions;
 - reassessment triggers and persistence policy.
 
 `project-context` owns:
@@ -41,9 +42,10 @@ Adaptive orchestration owns:
 7. Read `references/evaluation.md` when manually testing whether profile selection matches policy and examples.
 8. Read `references/runtime-adapter-contract.md` when adapting an abstract `execution_profile` into runtime-applied behavior.
 9. Read `references/provider-mapping.md` only when adding or using provider-specific or runtime-specific values for an adapter.
-10. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-11. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-12. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+10. Read `references/launch-contract.md` when a parent agent, CLI, UI task chip, or launcher can create a new task/session and may set model, reasoning effort, delegation, context, or approval controls before launch.
+11. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+12. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+13. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
@@ -54,3 +56,4 @@ Adaptive orchestration owns:
 - `references/evaluation.md`: manual evaluation scenarios and pass/fail criteria for checking profile selection, reassessment, and unsupported runtime fallbacks.
 - `references/runtime-adapter-contract.md`: portable adapter input and output contract for applying, emulating, approval-gating, or declining abstract profile fields.
 - `references/provider-mapping.md`: optional adapter guidance for mapping abstract tiers and profile fields to provider-specific values or unsupported-capability fallbacks outside the shared skill core.
+- `references/launch-contract.md`: parent-launcher contract for turning an abstract profile into task/session creation settings before a child agent starts.

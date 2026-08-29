@@ -8,6 +8,8 @@ Before adding runtime-specific values, read `references/runtime-adapter-contract
 
 Runtime-owned mapping examples may live under `references/runtime-mappings/` or outside the shared skill package beside the adapter that consumes them. Each mapping file should be clearly labeled runtime-specific and should keep concrete values out of shared policy references.
 
+When a parent runtime can create a new task or session, read `references/launch-contract.md` before mapping provider values. Launch-time model and reasoning controls are the preferred enforcement path; post-launch adapters should report what happened rather than pretending they can change a child task's launch settings after it starts.
+
 ## Where Runtime-Specific Values Belong
 
 Configure provider-specific values in one of these runtime-owned locations:

@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- No immediate adaptive orchestration implementation task is queued after AO-013.
+- Start AO-014 by implementing launch-time enforcement: a parent launcher should consume the abstract profile before child task creation and set model/reasoning controls for Codex task creation or Claude Code task chips/agents when available.
 
 ## Later
 

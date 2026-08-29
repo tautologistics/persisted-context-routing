@@ -2,7 +2,7 @@
 
 ## Current Direction
 
-Add an adaptive model/context orchestration capability as a sibling skill or plugin. Its purpose is to manage execution policy for tasks while using `project-context` as the durable project knowledge substrate.
+Add an adaptive model/context orchestration capability as a sibling skill or plugin. Its purpose is to manage execution policy for tasks while using `project-context` as the durable project knowledge substrate, including launch-time instructions for parent agents that can create child tasks or sessions with specific model and reasoning controls.
 
 The next implementation target is an MVP sibling plugin or skill that produces an abstract `execution_profile` for a task. The profile should guide model tier, reasoning effort, delegation, context use, verification, and escalation without hard-coding provider-specific model names into portable skill behavior.
 
@@ -23,7 +23,8 @@ Adaptive orchestration should own:
 - context-budget strategy;
 - escalation and de-escalation rules;
 - verification and independent review policy;
-- provider capability mappings.
+- provider capability mappings;
+- launcher directives for parent agents, CLIs, UI task chips, or schedulers that can set model and reasoning controls before a child task starts.
 
 Adaptive orchestration should stay conservative in those areas. It should apply coarse, auditable predicates from the task descriptor and routed project context, then defer nuanced launch readiness, prioritization, and implementation tradeoffs to project-scoped rules and implementers.
 
@@ -57,7 +58,7 @@ Read `adaptive-orchestration/roadmap.md` for follow-on tasks that turn the curre
 
 The AO-007 examples are sufficient to launch follow-on implementation sessions without extra planning. They cover low-consequence implementation, medium-consequence review, and ambiguous high-consequence planning; each example includes a task descriptor, routed context manifest, complete `execution_profile`, and durable-only persistence behavior.
 
-AO-008 added portable manual evaluation scenarios for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback. Use those scenarios as test fixtures before implementing runtime adapters. AO-011 documents a runtime-owned delegation execution prototype for `parallel_context_scan`, `implementation_plus_review`, and `human_gate`, including inline second-pass review when separate reviewer support is unavailable and approval gates before high-consequence side effects. AO-012 documents model switching and reasoning-effort application policy: unavailable or failed switching records closest available behavior without invalidating the abstract profile. AO-013 keeps cost accounting optional and adapter-owned: shared policy has no required cost fields or price data, and any adapter cost output is an estimate unless measured by a runtime-owned meter. Shared skill frontmatter and core policy remain provider-neutral; exact model names and provider cost data stay confined to optional runtime/provider mappings.
+AO-008 added portable manual evaluation scenarios for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback. Use those scenarios as test fixtures before implementing runtime adapters. AO-011 documents a runtime-owned delegation execution prototype for `parallel_context_scan`, `implementation_plus_review`, and `human_gate`, including inline second-pass review when separate reviewer support is unavailable and approval gates before high-consequence side effects. AO-012 documents model switching and reasoning-effort application policy: unavailable or failed switching records closest available behavior without invalidating the abstract profile. AO-013 keeps cost accounting optional and adapter-owned: shared policy has no required cost fields or price data, and any adapter cost output is an estimate unless measured by a runtime-owned meter. AO-014 is now the required next direction: parent launchers should consume an abstract profile before child task creation and set runtime-specific model/reasoning controls through launcher mappings when available. Shared skill frontmatter and core policy remain provider-neutral; exact model names and provider cost data stay confined to optional runtime/provider mappings.
 
 ## Non-Goals
 
