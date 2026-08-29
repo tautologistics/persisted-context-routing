@@ -46,7 +46,7 @@ unsupported:
 approval_required:
   - field: model_tier | reasoning_effort | delegation | context_policy | verification_policy | escalation_policy | persistence_policy
     value: abstract profile value
-    approval_for: irreversible | destructive | credentialed | external | high_cost | public | review | missing_permission | other
+    approval_for: irreversible | destructive | credentialed | external | high_cost | public | review | missing_permission | high_consequence | other
     status: pending | granted | denied | not_available
 effective_behavior:
   summary: concise provider-neutral execution behavior after adaptation
@@ -63,6 +63,7 @@ Rules:
 - Use `emulated` when direct enforcement is missing but the agent can safely approximate the intent through visible working method, instructions, sequencing, or manual checks.
 - Use `approval_required` when the field cannot be completed until a user, reviewer, owner, or permission boundary is satisfied.
 - Use `unsupported` when neither direct enforcement nor safe emulation is available. Every unsupported entry must include a degradation and effective behavior.
+- When `delegation: human_gate` is selected, the adapter must stop before irreversible, destructive, credentialed, external, high-cost, public, or otherwise high-consequence side effects until the needed approval is granted.
 - Cite `profile_facts` in `rationale` when they affect application.
 - `effective_behavior.may_continue` must be `false` when the required degradation is `user_approval`, `pause`, or `block` and the required approval or review has not happened.
 
@@ -76,7 +77,7 @@ Unsupported capabilities degrade according to `references/reassessment.md` and t
 | `reasoning_effort` cannot be enforced | Emulate through visible working method, tighter self-review, and verification discipline; mark unsupported only if the runtime cannot support the necessary work. |
 | `delegation: parallel_context_scan` cannot be enforced | Emulate with a sequential focused scan or degrade to explicit guidance if latency is the only loss. |
 | `delegation: implementation_plus_review` cannot be enforced | Emulate with an inline second-pass review before handoff; if independent review is materially required, degrade to `pause`. |
-| `delegation: human_gate` cannot be enforced | Degrade to `user_approval`; do not continue past the gated action until approval is granted. |
+| `delegation: human_gate` cannot be enforced | Degrade to `user_approval`; do not continue past irreversible, destructive, credentialed, external, high-cost, public, or otherwise high-consequence side effects until approval is granted. |
 | `context_policy` cannot be satisfied | Use the narrowest available context and state the limitation; degrade to `block` when required context is unavailable and no safe assumption exists. |
 | `verification_policy` cannot be satisfied | Run the closest available focused check and state the gap; degrade to `pause` or `block` when missing verification would make the result unsafe or unacceptable. |
 | `escalation_policy: ask_clarifying_question` cannot be enforced | Ask the user directly; if that is impossible, degrade to `block`. |

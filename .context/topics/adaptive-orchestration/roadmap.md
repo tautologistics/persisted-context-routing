@@ -118,12 +118,14 @@ Estimated scope: Medium.
 
 ### AO-011 - Prototype Delegation Execution Policy
 
+Status: Completed.
+
 Description: Test how `parallel_context_scan`, `implementation_plus_review`, and `human_gate` can be executed or emulated in the available runtime while preserving the existing enforcement boundary.
 
 Acceptance criteria:
 
-- The prototype documents which delegation modes are directly supported, emulated, or unsupported.
-- `human_gate` requires approval before irreversible, public, credentialed, or high-cost side effects.
+- The prototype documents which delegation modes are directly supported, emulated, unsupported, or approval-required.
+- `human_gate` requires approval before irreversible, destructive, credentialed, external, high-cost, public, or otherwise high-consequence side effects.
 - Runtimes without subagent support have a documented inline review fallback.
 
 Verification:
@@ -192,4 +194,4 @@ Estimated scope: Medium.
 
 ## Recommended Next Test Target
 
-Start with AO-011. Use the runtime-owned mapping, AO-009 adapter contract, and AO-008 evaluation scenarios as fixtures for checking delegation execution behavior before model-switching and cost-accounting work.
+Start with AO-012. Use the runtime-owned mapping, AO-009 adapter contract, and AO-008 evaluation scenarios as fixtures for checking model tier and reasoning-effort application behavior before cost-accounting work.

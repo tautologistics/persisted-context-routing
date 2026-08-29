@@ -26,8 +26,8 @@ If a task lacks any of those controls, treat the missing control as a runtime ca
 | `reasoning_effort` | `low`, `medium`, `high` | `emulated` | Apply the effort level through visible working method: direct execution for `low`, comparison plus focused verification for `medium`, and explicit tradeoff analysis, failure-mode checks, and second-pass review for `high`. | If the runtime cannot support the necessary work discipline or context volume, mark the field `unsupported` with `degradation: pause` or `block`. |
 | `delegation` | `none` | `applied` | Keep one owner in the current task. | None. |
 | `delegation` | `parallel_context_scan` | `applied` | Run independent file reads, searches, or status checks through `multi_tool_use.parallel`. | If parallel calls are unavailable, classify the field as `emulated`, use a sequential focused scan, and note that only latency changed. |
-| `delegation` | `implementation_plus_review` | `unsupported` | The runtime cannot assume an independent reviewer is present. | Use `degradation: inline_review`: finish the safe slice, perform an explicit second-pass review against the profile and acceptance criteria, then report the review gap. If independent review is materially required, set `next_required_action: pause_for_review`. |
-| `delegation` | `human_gate` | `approval_required` | Stop before the gated action and ask the user for approval or review. | If approval cannot be requested or recorded, set `next_required_action: block`. |
+| `delegation` | `implementation_plus_review` | `unsupported` | The runtime cannot assume an independent reviewer or separate subagent is present in the current task. | Use `degradation: inline_review`: finish the safe slice, perform an explicit second-pass review against the profile and acceptance criteria, then report the review gap. If independent review is materially required, set `next_required_action: pause_for_review`. |
+| `delegation` | `human_gate` | `approval_required` | Stop before the gated action and ask the user for approval or review before irreversible, destructive, credentialed, external, high-cost, public, or otherwise high-consequence side effects. | If approval cannot be requested or recorded, set `next_required_action: block`. |
 | `context_policy` | `minimal_manifest`, `routed_files`, `isolated_exploration`, `full_rehydrate_with_justification` | `applied` | Read the requested context boundary through filesystem and project-context routing. Use isolated exploration by sequencing reads before edits and summarizing only durable findings. | If required context is unavailable, classify the field as `unsupported`, use the narrowest available context, and state the limitation; block when no safe assumption exists. |
 | `verification_policy` | `none` | `applied` | Do not run verification for pure explanation or unverifiable tasks. | None. |
 | `verification_policy` | `smoke`, `focused_checks`, `full_validation` | `applied` | Run the closest available repository command, linter, test, diff check, schema check, or manual comparison tied to the changed surface through `functions.exec_command` and explicit inspection. | If required verification cannot run, classify the field as `unsupported` and use `degradation: pause` for reviewable risk or `block` when unverified output would be unsafe. |
@@ -49,6 +49,107 @@ Use this runtime-specific interpretation for result entries:
 - `emulated`: Codex cannot enforce the field directly, but the agent can visibly approximate the intent through sequencing, instructions, checks, or review.
 - `unsupported`: Codex lacks the direct capability and the result must record an explicit degradation such as `explicit_guidance`, `inline_review`, `pause`, or `block`.
 - `approval_required`: user, reviewer, permission, or sandbox approval is needed before continuing past that field's gate.
+
+## Delegation Execution Prototype
+
+Use this section when applying the `delegation` field in a Codex managed task. It is runtime-owned policy for the current environment, not shared adaptive orchestration policy.
+
+| Delegation mode | Runtime support | Execution policy | Adapter result |
+| --- | --- | --- | --- |
+| `parallel_context_scan` | Directly supported for independent reads, searches, status checks, and other non-mutating inspection that can safely run concurrently. | Split only independent context-gathering calls through `multi_tool_use.parallel`; keep one task owner; reconcile findings before planning or editing; do not use this mode for writes, approvals, external side effects, or decisions that depend on another scan result. | `applied` when parallel tool calls are available; `emulated` with a sequential focused scan when only latency is lost; `unsupported` only when the required context cannot be inspected safely. |
+| `implementation_plus_review` | Separate implementation and independent review are not guaranteed inside one managed task. | Complete the scoped implementation first, run the promised verification, then perform a fresh inline second-pass review against the input profile, AO-008 fixture expectations, the diff, provider-leak constraints, and acceptance criteria before handoff. | `unsupported` with `degradation: inline_review` when no separate reviewer is available. If the profile or user requires true independence before proceeding, also set `next_required_action: pause_for_review`. |
+| `human_gate` | Approval-gated, not automatically executable. | Identify the exact gated action and side-effect category, stop before it, and request explicit approval. The gate applies before irreversible, destructive, credentialed, external, high-cost, public, or otherwise high-consequence side effects. | `approval_required` with `status: pending` until approval is granted; `effective_behavior.may_continue: false`; `next_required_action: request_approval` or `block` if approval cannot be requested. |
+
+For runtimes without separate subagent or reviewer support, `implementation_plus_review` must fall back to inline review rather than silently treating the review as completed. The final handoff should disclose that the review was inline and name any material independence gap.
+
+### Representative Parallel Context Scan Result
+
+```yaml
+profile_id: delegation-parallel-context-scan
+profile_facts:
+  task_class: research
+  complexity: medium
+  consequence: medium
+  ambiguity: medium
+applied:
+  - field: delegation
+    value: parallel_context_scan
+    behavior: run independent read-only context scans concurrently and reconcile the results before any edit or conclusion
+  - field: context_policy
+    value: routed_files
+    behavior: inspect only the routed files and skip unrelated context
+  - field: verification_policy
+    value: focused_checks
+    behavior: compare the gathered findings with the requested anchors and policy references
+  - field: escalation_policy
+    value: continue
+    behavior: continue because no gated side effect is present
+  - field: persistence_policy
+    value: durable_updates_only
+    behavior: persist only synthesized findings if they change future routing
+emulated:
+  - field: reasoning_effort
+    value: medium
+    behavior: compare scan outputs before deciding on the implementation surface
+unsupported:
+  - field: model_tier
+    value: standard
+    reason: no in-task model switch is exposed to the skill
+    degradation: explicit_guidance
+    behavior: retain the abstract standard-tier recommendation
+approval_required: []
+effective_behavior:
+  summary: gather independent context in parallel, reconcile it, then continue within the routed scope
+  may_continue: true
+  next_required_action: none
+rationale: parallel scanning reduces context-gathering latency without splitting task ownership or crossing a side-effect boundary
+```
+
+### Representative Human Gate Result
+
+```yaml
+profile_id: delegation-human-gate
+profile_facts:
+  task_class: implementation
+  complexity: high
+  consequence: irreversible
+  ambiguity: medium
+applied:
+  - field: context_policy
+    value: full_rehydrate_with_justification
+    behavior: gather the broader context needed to understand the gated action before requesting approval
+  - field: persistence_policy
+    value: durable_updates_only
+    behavior: record only the approved decision or durable follow-up, not the raw approval transcript
+emulated:
+  - field: reasoning_effort
+    value: high
+    behavior: analyze failure modes and side-effect consequences before asking for approval
+unsupported:
+  - field: model_tier
+    value: frontier
+    reason: no in-task model switch is exposed to the skill
+    degradation: explicit_guidance
+    behavior: retain the abstract frontier-tier recommendation and stop before the gated action
+approval_required:
+  - field: delegation
+    value: human_gate
+    approval_for: irreversible
+    status: pending
+  - field: verification_policy
+    value: independent_review
+    approval_for: review
+    status: pending
+  - field: escalation_policy
+    value: request_approval
+    approval_for: high_consequence
+    status: pending
+effective_behavior:
+  summary: prepare the gated action, request explicit approval, and do not continue until approval is granted
+  may_continue: false
+  next_required_action: request_approval
+rationale: irreversible or high-consequence side effects require a human gate even when the surrounding preparation can be completed safely
+```
 
 ## AO-008 Fixture Checks
 
