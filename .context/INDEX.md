@@ -4,6 +4,12 @@ This index routes agents to the minimum project context required for a task. Rea
 
 Top-level context files may act as hubs. If a hub links to breakout files, read only the breakouts relevant to the task.
 
+## Standing Handoff Rule
+
+Meaning of "launch next", "start next", and equivalent short requests after completing a task.
+
+-> launch-next.md
+
 ## Goals
 
 Current project objectives, success criteria, compatibility requirements, and non-goals.
