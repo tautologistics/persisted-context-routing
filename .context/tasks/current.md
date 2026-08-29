@@ -4,19 +4,19 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-014 - Add Launch-Time Enforcement Contract
+### AO-015 - Implement Codex Task Launch Adapter
 
-Finalize executable launch directive fixtures for the parent-launcher path that turns an abstract `execution_profile` into concrete task/session launch settings before a child agent starts.
+Implement the smallest Codex parent-launcher path that consumes the AO-014 launch directive fixtures and creates a child task with runtime-mapped `model` and `thinking` controls before the child starts.
 
-Dependencies: AO-009 through AO-013.
+Dependencies: AO-014.
 
 Priority: P0. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 
 ## Checkpoints
 
-- During AO-014: model tier and reasoning effort must be applied before child task creation when the launcher supports those controls.
-- During AO-014: concrete Codex model names, Claude Code aliases, thinking values, effort flags, task-chip controls, and provider-specific values must stay in runtime-owned mappings.
-- After AO-014: verify shared core policy still uses only abstract `execution_profile` values and that child prompts carry verification, escalation, and durable persistence expectations.
+- During AO-015: apply model tier and reasoning effort before Codex child task creation when the parent launcher supports those controls.
+- During AO-015: preserve the AO-014 fixture boundary: concrete Codex values stay in `runtime-mappings/codex-task-launch.md`, while shared fixtures and child prompts remain abstract.
+- After AO-015: prove launch metadata is sent through Codex task creation rather than only included in child-prompt text.
 
 ## In Progress
 

@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-014 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: finalize executable launch directive fixtures, then proceed through the P0 Codex and Claude Code launcher tasks.
+- Start AO-015 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: implement the Codex task launch adapter against AO-014's fixtures, then proceed through the P0 verification and Claude Code launcher tasks.
 
 ## Later
 

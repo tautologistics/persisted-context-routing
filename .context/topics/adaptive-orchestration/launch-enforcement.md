@@ -12,7 +12,7 @@ Adaptive orchestration should be able to run in a parent agent or launcher, asse
 
 #### AO-014 - Finalize Launch Directive Fixtures
 
-Status: Open
+Status: Completed
 
 Define executable examples for `launch_directive` outputs across low, standard, strong, and frontier profiles.
 
@@ -22,6 +22,8 @@ Acceptance criteria:
 - Each fixture includes `execution_profile`, mapped launch controls, child prompt, prelaunch checks, fallback behavior, and expected launch result.
 - Fixtures distinguish mapped, recommendation-only, approval-required, and unavailable controls.
 - Shared fixtures use abstract values; runtime-specific fixtures keep concrete model and effort values in runtime mapping files.
+
+Completion: `references/launch-directive-fixtures.md` provides abstract small, standard, strong, and frontier fixtures with child-prompt, prelaunch, fallback, and expected-result checks. Codex and Claude Code concrete projections remain in their respective runtime mappings. AO-015 is now the next P0 task.
 
 #### AO-015 - Implement Codex Task Launch Adapter
 

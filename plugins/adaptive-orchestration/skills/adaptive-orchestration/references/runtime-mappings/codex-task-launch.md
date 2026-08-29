@@ -46,3 +46,15 @@ If a requested launch value is unavailable:
 ## Child Prompt Additions
 
 The child prompt should include the abstract `execution_profile`, routed context boundary, verification requirements, escalation boundaries, and durable context expectations. The concrete Codex `model` and `thinking` values should be sent through launch metadata when available, not embedded as shared policy.
+
+## AO-014 Fixture Projections
+
+Use `../launch-directive-fixtures.md` as the abstract source; this section supplies the concrete Codex values and result statuses that the parent launcher must apply before task creation.
+
+| Fixture | `model_tier` control | `reasoning_effort` control | Other launch-control outcome | Expected result |
+| --- | --- | --- | --- | --- |
+| `codex-small-task-creation` | `small` -> `gpt-5.4-mini` (`mapped`) | `low` -> `low` (`mapped`) | `delegation: none` is `mapped` | Create the child task with both values in launch metadata. |
+| `strong-inline-review-fallback` | `strong` -> `gpt-5.5` (`mapped`) | `high` -> `high` (`mapped`) | `implementation_plus_review` is `recommendation_only` unless a separate task-launch path exists | Create the bounded child task; require its inline review and review pause. |
+| `frontier-approval-or-unavailable` | `frontier` -> `gpt-5.6-sol` (`approval_required` when account, project, or side-effect approval is pending; otherwise `mapped`) | `high` -> `high` (`mapped`) | `human_gate` is `approval_required` | Do not create a child before approval. If the model is absent, mark it `unavailable` and block rather than silently weakening the launch. |
+
+When a host rejects either concrete launch value, return the original abstract request with that control marked `unavailable` (or `recommendation_only` only when the current runtime is demonstrably adequate for the fixture's risk). The child prompt remains abstract and must report the launch-control gap.

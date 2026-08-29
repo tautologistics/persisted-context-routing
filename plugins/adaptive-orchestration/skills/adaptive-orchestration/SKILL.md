@@ -43,9 +43,10 @@ Adaptive orchestration owns:
 8. Read `references/runtime-adapter-contract.md` when adapting an abstract `execution_profile` into runtime-applied behavior.
 9. Read `references/provider-mapping.md` only when adding or using provider-specific or runtime-specific values for an adapter.
 10. Read `references/launch-contract.md` when a parent agent, CLI, UI task chip, or launcher can create a new task/session and may set model, reasoning effort, delegation, context, or approval controls before launch.
-11. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-12. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-13. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+11. Read `references/launch-directive-fixtures.md` when implementing or validating parent-launcher directives; pair its abstract fixtures with the selected runtime-owned mapping.
+12. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+13. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+14. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
@@ -57,3 +58,4 @@ Adaptive orchestration owns:
 - `references/runtime-adapter-contract.md`: portable adapter input and output contract for applying, emulating, approval-gating, or declining abstract profile fields.
 - `references/provider-mapping.md`: optional adapter guidance for mapping abstract tiers and profile fields to provider-specific values or unsupported-capability fallbacks outside the shared skill core.
 - `references/launch-contract.md`: parent-launcher contract for turning an abstract profile into task/session creation settings before a child agent starts.
+- `references/launch-directive-fixtures.md`: abstract launch-directive fixtures and child-prompt checks; combine these with a runtime-owned mapping before dispatch.
