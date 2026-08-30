@@ -28,6 +28,14 @@ node scripts/verify-claude-code-task-chip-path.mjs
 
 This source check verifies the documented agent-view dispatch-default path, the conservative desktop task-chip fallback, the abstract child prompt boundary, and the compact UI result record. It fails if the mapping claims undocumented task-chip model or effort fields as confirmed controls, or if Claude Code-specific aliases, flags, task-chip labels, or command names leak into shared core policy files.
 
+For AO-033 skill, forked-skill, subagent, background-agent, and in-session correction mapping changes, run:
+
+```sh
+node scripts/verify-claude-code-skill-subagent-controls.mjs
+```
+
+This source check verifies the Claude Code-owned mapping covers skill frontmatter `model` and `effort`, forked-skill `context: fork` routing, `agent` and `background` behavior, subagent frontmatter controls, Agent/Task model-only invocation, parent-visible background identifiers, current model and effort observation, hook and Bash environment boundaries, `/model` and `/effort` correction timing, rejected-switch behavior, and conservative task-chip model and effort fallback. It also scans shared core references for Claude Code-specific aliases, commands, environment variables, hook names, and tool labels.
+
 ## Optional Local CLI Observation
 
 Run this only when the parent is authorized to start a small, no-side-effect Claude Code session and has verified the installed CLI version. Start from the low-risk shape in `launch-directive-fixtures.md`; the objective must remain read-only or documentation-only.

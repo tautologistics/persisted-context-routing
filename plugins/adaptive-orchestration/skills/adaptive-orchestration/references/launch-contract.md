@@ -68,7 +68,7 @@ Runtime mappings translate the directive into concrete launch controls. Examples
 Each mapping should state:
 
 - which abstract `model_tier` values map to concrete runtime model selections;
-- which abstract `reasoning_effort` values map to concrete effort, thinking, or reasoning controls;
+- which abstract `reasoning_effort` values map to concrete runtime reasoning controls;
 - whether delegation can be launched as parallel tasks, review tasks, task chips, or only prompt guidance;
 - which approval gates must happen before task creation;
 - what fallback is used when the requested model or effort is unavailable.

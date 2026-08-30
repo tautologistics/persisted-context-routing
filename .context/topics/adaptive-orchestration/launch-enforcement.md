@@ -127,7 +127,7 @@ Completion: `references/control-reconciliation.md` now defines the provider-neut
 
 #### AO-033 - Map Claude Code Skill And Subagent Controls
 
-Status: Open
+Status: Completed
 
 Extend the Claude Code runtime-owned mapping to cover model and effort controls for skills, forked skills, subagents, background agents, and in-session correction.
 
@@ -139,6 +139,8 @@ Acceptance criteria:
 - Documents how Claude Code can observe current model and effort, including which values are visible to the model, hooks, or shell commands.
 - Documents when in-session `/model` or `/effort` changes apply immediately, apply to the next request, require confirmation, or preserve the existing model after a rejected switch.
 - Keeps task-chip behavior conservative: no per-chip model or effort metadata unless the target GUI exposes and verifies it.
+
+Completion: `runtime-mappings/claude-code-task-launch.md` now maps Claude Code skill `model` and `effort` as turn-scoped controls; documents `context: fork`, `agent`, and `background` forked-skill behavior; covers subagent frontmatter model and effort; records Agent/Task model support without overclaiming an effort field; documents background-agent identifiers, status-line and telemetry observation paths, hooks and Bash environment boundaries, and `/model` or `/effort` correction timing. `scripts/verify-claude-code-skill-subagent-controls.mjs` provides the focused no-dispatch source check. AO-034 is now the next P1 task.
 
 #### AO-034 - Map Codex Session, Subagent, And Fork Controls
 

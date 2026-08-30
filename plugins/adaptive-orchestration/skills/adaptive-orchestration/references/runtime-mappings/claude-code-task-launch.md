@@ -2,18 +2,24 @@
 
 This runtime-owned mapping adapts a launch directive into Claude Code task or session creation controls. Concrete Claude Code model aliases, effort flags, and task-chip controls are intentionally confined to this file.
 
-Refresh this mapping against current Claude Code documentation and the user's installed version before using it, because model aliases, effort levels, and UI task controls can change. This mapping was refreshed on 2026-08-29 against the Claude Code CLI reference, model configuration, agent-view documentation, and desktop task-chip documentation. The documented CLI exposes `--model` for a session and `--effort` for a single session; `claude agents` exposes `--model` and `--effort` as dispatch defaults for sessions launched from agent view; agent view also documents `/model <name>` in the dispatch input for subsequent sessions. Desktop documentation says a task chip starts a new session with its own worktree, but it does not document per-chip model or effort fields. The local `claude` executable was not available during this refresh, so a launcher must still check its target installation before dispatch.
+Refresh this mapping against current Claude Code documentation and the user's installed version before using it, because model aliases, effort levels, skill frontmatter, subagent schemas, hook fields, and UI task controls can change. This mapping was refreshed on 2026-08-30 against the Claude Code CLI reference, model configuration, interactive mode, skills, subagents, hooks, status line, monitoring, permissions, Agent SDK tool schema, agent-view documentation, and desktop task-chip documentation. The documented CLI exposes `--model` for a session and `--effort` for a single session; `claude agents` exposes `--model` and `--effort` as dispatch defaults for sessions launched from agent view; agent view also documents `/model <name>` in the dispatch input for subsequent sessions. Desktop documentation says a task chip starts a new session with its own worktree, but it does not document per-chip model or effort fields. A local Claude Code 2.1.236 check on 2026-08-30 confirmed `--model`, `--effort`, `--agent`, `--bg`/`--background`, `--worktree`, `--fork-session`, and `claude agents --model/--effort/--agent` help output without dispatching a session; that local help listed `low`, `medium`, `high`, `xhigh`, and `max` effort values, so launchers must still check the target installation before using newer documented values.
 
 ## Runtime Scope
 
 Claude Code launch surfaces can expose model and effort selection before a child session starts. Current documentation describes:
 
-- model aliases such as `haiku`, `sonnet`, and `opus`;
+- model aliases such as `haiku`, `sonnet`, `opus`, and `fable`;
 - `--model` for CLI/session starts and agent-view dispatch defaults;
 - `--effort` for CLI/session starts and agent-view dispatch defaults;
 - `/model <name>` in the agent-view dispatch input for subsequent sessions;
 - `/effort`, the effort slider in `/model`, and the top-level `--effort` flag for reasoning effort;
 - a model picker that can expose effort choices for supported models;
+- skill frontmatter `model` and `effort` fields that apply while the skill is active;
+- skill `context: fork`, `agent`, and `background` fields that turn a skill invocation into a forked subagent launch;
+- subagent frontmatter `model` and `effort` fields;
+- Agent tool input `model`, background, and isolation fields, with the previous Task name retained as an alias in SDK-visible schemas;
+- status-line and subagent-status-line JSON fields that can expose current or child model and effort values;
+- hooks that can observe or gate model switches, plus Bash environment fields that can persist session environment but do not themselves prove model or effort;
 - desktop task chips that start a new session with its own worktree, with no documented per-chip model or effort selector.
 
 If a UI task chip exposes equivalent controls in a specific installed runtime, the adapter should set the task chip's model and effort before dispatching the child task and record that the controls were runtime-observed rather than documentation-confirmed. If only CLI or agent-view controls are documented, the adapter should launch through those controls instead.
@@ -32,7 +38,7 @@ Portable default mapping:
 | `reasoning_effort` | `medium` | `medium` | `mapped` | Balanced effort. |
 | `reasoning_effort` | `high` | `high` | `mapped` | Deep reasoning. |
 
-Some Claude Code versions expose additional effort values such as `xhigh` or `max` for specific models. A mapping may use them only as runtime-owned refinements when the selected model supports them and the profile's consequence, ambiguity, repeated failure, or explicit user instruction justifies exceeding the shared `high` abstraction.
+Some Claude Code versions expose additional effort values such as `xhigh`, `max`, or `ultracode` for specific models or session modes. A mapping may use them only as runtime-owned refinements when the selected model supports them and the profile's consequence, ambiguity, repeated failure, or explicit user instruction justifies exceeding the shared `high` abstraction.
 
 ## Creation Policy
 
@@ -45,6 +51,86 @@ If the desired task-chip, model, or effort control is unavailable:
 - include the abstract tier and effort in the child prompt;
 - launch only when the fallback remains adequate for the task's consequence, ambiguity, and verification policy;
 - otherwise pause for review, ask for approval, or block.
+
+## Skill, Forked-Skill, And Subagent Controls
+
+AO-033 extends this Claude Code-owned mapping beyond top-level session launch. These controls must still feed only normalized facts into `../runtime-capability-probe.md`, `../control-reconciliation.md`, and `../runtime-adapter-contract.md`; do not copy the concrete fields in this section into shared policy.
+
+### Skill Frontmatter Controls
+
+Claude Code-only skill frontmatter may set:
+
+| Frontmatter field | Runtime-owned behavior | AO normalized fact |
+| --- | --- | --- |
+| `model` | Selects the model while the skill is active. Without `context: fork`, the override applies for the rest of the current turn and the session model resumes on the next prompt. `inherit` keeps the active model. If the value is excluded by the target account or organization, Claude Code keeps the current model. | `in_session_controls.model_tier.status: supported` for the current turn only when the runtime accepts the value; otherwise `unavailable` or `approval_required` according to the rejection. |
+| `effort` | Selects the effort level while the skill is active. It overrides the session effort for the active skill turn and defaults to inheriting the session value. Available levels depend on the selected model. | `in_session_controls.reasoning_effort.status: supported` with `effect_timing: current_turn` when accepted; if the model clamps or rejects the value, record the effective fallback rather than the requested value. |
+| `context: fork` | Runs the skill in a forked subagent context instead of the main conversation context. The fork inherits the parent conversation rather than starting from an empty subagent context. | `subagent_controls.forked_skill_or_session.status: supported` when the target version supports forked skill execution. |
+| `agent` | Selects which subagent type runs the forked skill when `context: fork` is set. | Treat as child-launch routing metadata, not a shared profile field. |
+| `background` | Applies only with `context: fork`. The default background behavior is asynchronous; `false` waits for the forked subagent result in the invoking turn when the target version supports it. | `child_identifiers.forked_skill_or_session` is `returned`, `correlatable`, or `not_returned` based on observed output from that invocation, not from the frontmatter alone. |
+
+For `context: fork`, the skill `model` value sets the forked subagent's model rather than changing the main session model. Treat the skill `effort` value as a forked-skill effort request only when the target runtime documents or observes that the child run receives it; otherwise record `reasoning_effort` for the child as `unknown` and use the fallback rules from AO-019 and AO-032. Do not infer child effort from the parent session effort.
+
+Skill `model` and `effort` are turn-scoped controls. They are valid direct enforcement for the active skill invocation only after the runtime accepts them, and they are not a durable session-default change unless the operator also uses a documented persistent setting outside the skill.
+
+### Subagent Definition Controls
+
+Claude Code subagent definitions may set model, effort, tools, permissions, MCP servers, hooks, foreground/background preference, memory, and related execution metadata. For adaptive orchestration:
+
+| Subagent surface | Runtime-owned behavior | AO normalized fact |
+| --- | --- | --- |
+| Subagent frontmatter `model` | Selects the model for that subagent run, unless an invocation override, environment override, model allowlist, or host setting takes precedence. | `subagent_controls.child_task.status: supported` for model tier when accepted; `current_session_observation.active_model` for the parent is unchanged. |
+| Subagent frontmatter `effort` | Selects configured effort for the subagent when supported by the target version and model. Subagent status-line input can report the configured effort for visible child rows, but the docs warn this may differ from the effort actually applied when the model does not support the configured value. | Record effort support only when documentation or observed schema exposes it. Use `observation: observable` only for the configured child value unless a request telemetry path verifies the applied value. |
+| `--agent` or `agent` setting | Starts the main session using a subagent's system prompt, tool restrictions, and model. The choice persists on resume when the agent still exists. | Treat as a session launch control, not a child subagent launch. |
+| Subagent hooks | Run for that subagent lifecycle and tool calls when the folder trust rules allow them. | Useful for enforcement or audit around child behavior, but not proof of model or effort unless the hook input includes the needed fields. |
+
+Claude Code also exposes `CLAUDE_CODE_SUBAGENT_MODEL`, which forces the model used by subagents, agent teams, and workflow agents and overrides the per-invocation `model` parameter and subagent definition `model` frontmatter. Set to `inherit` to return to ordinary resolution. A runtime probe must record this as a concrete Claude Code override and normalize the result as the effective child model source; shared policy should see only whether the requested abstract tier was supported, unavailable, approval-required, or unknown.
+
+### Agent Or Task Tool Controls
+
+The SDK-visible built-in tool schema names `Agent`; the previous `Task` name is still accepted as an alias and can appear in backward-compatible tool lists. The input schema currently documents these AO-relevant fields:
+
+| Tool input field | Runtime-owned behavior | AO normalized fact |
+| --- | --- | --- |
+| `model` | Per-invocation model override for the spawned agent. Accepted values include Claude Code aliases and recognized model names. | `subagent_controls.child_task.model_tier.status: supported` only after the runtime accepts and resolves the model. |
+| `run_in_background` | Requests asynchronous background execution. Agents run in the background by default; `false` requests synchronous execution. Runtime fork-mode and background-task settings can override or reject this. | `subagent_controls.background_agent.status` and `child_identifiers.background_agent` depend on the actual output variant. |
+| `name` | Assigns a name to the spawned agent for correlation and mention routing when supported. | `child_identifiers.child_task.parent_visibility: correlatable` when the parent can use the name to track the child. |
+| `isolation` | Requests worktree or remote isolation for the agent's changes. | Delegation isolation metadata; keep it runtime-owned until AO-035 defines cross-runtime GUI/manual handoff semantics. |
+
+The current documented Agent/Task input schema does not include an `effort` field. Do not claim per-invocation Agent tool effort control unless a target runtime exposes a newer schema or an observed tool call with an effort field. Effort may still be set by subagent definition frontmatter, skill frontmatter for forked skills, session launch flags, settings, environment, or runtime defaults. Record those paths separately so AO-019 can distinguish child model support from child effort support.
+
+Agent tool outputs can expose child identifiers and model observations:
+
+- `completed` output returns `agentId`, `agentType`, result content, `resolvedModel`, optional `modelsUsed`, token and duration summaries, and retained worktree path or branch when applicable.
+- `async_launched` output returns an `agentId`, asynchronous status, prompt, output file, and backgrounding-time `resolvedModel` when supported.
+- `remote_launched` output returns a remote `taskId` and `sessionUrl`.
+
+Use those fields as runtime-owned evidence for `child_identifiers.*` and `current_session_observation` of the child boundary. A `resolvedModel` proves the model the child started on or reached by the documented transition; it does not prove parent effort unless an effort field or request telemetry also exists.
+
+## Current-Session Observation And In-Session Correction
+
+Claude Code can expose current and child controls through several runtime-owned observation paths. Normalize each observation through AO-019 before AO-032 uses it.
+
+| Observation path | Visible facts | AO use |
+| --- | --- | --- |
+| `/status` | Shows settings and active settings sources; it is useful for configuration diagnostics, but current documentation does not make it the primary machine-readable source for live model and effort. | Use as user-visible confirmation or troubleshooting evidence, not as a structured probe result unless the operator records the exact visible model or effort. |
+| Status line JSON | `model.id`, `model.display_name`, `effort.level`, `thinking.enabled`, session ID, transcript path, version, workspace, and agent/worktree facts. `effort.level` is absent when the current model does not support effort. | Preferred structured current-session observation for active model and live effort when a status line or equivalent script can read it fresh. |
+| Subagent status line JSON | Per-visible-child `id`, `name`, `type`, `status`, `model`, `effort`, context window, token count, and cwd. The child `effort` reports the configured value and may differ from what the model applies if unsupported. | Use for parent-visible child row observation; treat configured effort as weaker than request telemetry unless separately verified. |
+| Monitoring or OpenTelemetry request events | API request and token events can include model, query source, speed, effort, agent, skill, plugin, marketplace, MCP server, and MCP tool attribution. | Strong evidence for applied model or effort on a request when available and fresh, but adapter-owned and optional. |
+| Agent tool result | `resolvedModel`, `modelsUsed`, and child identifiers for completed or backgrounded agents. | Evidence for child model resolution and identifier visibility. |
+| Hooks | `PreModelSwitch` and `PostModelSwitch` receive switch source and model fields; command hooks receive JSON on stdin. | Evidence for switch attempts and outcomes, not a general effort observation path. |
+| Bash environment | Skill commands can see `CLAUDE_SESSION_ID`, `CLAUDE_EFFORT`, `CLAUDE_SKILL_DIR`, and `CLAUDE_PROJECT_DIR`. Hooks may use `CLAUDE_ENV_FILE` to persist environment variables for later Bash commands. | Useful for shell-level correlation and active skill effort adaptation. Environment values are not enough to prove model tier, and persisted Bash variables are not runtime control enforcement. |
+
+Do not assume the model itself can introspect the active model or effort. The current model can be made model-visible only through ordinary prompt/context mechanisms, such as a status-line-derived instruction, a `PostModelSwitch` hook that emits guidance, or skill content that explicitly injects the needed observation. Shell-visible values such as `CLAUDE_EFFORT` are available to the invoked shell command, not automatically to the model, unless the command output is added to context.
+
+In-session `/model` and `/effort` behavior:
+
+- `/model <alias-or-name>` or the model picker changes the session model after any required cache, usage-credit, hook, account, or policy confirmation. In interactive sessions, a confirmed change applies to the next request Claude Code makes in the current turn. If the request is blocked by a `PreModelSwitch` hook, rejected as an unrecognized model, denied by policy, or dismissed at a required consent prompt, preserve the existing model and record `switch_attempt.model_tier.status: rejected` or `approval_required` with `effective_controls.model_tier: observed`.
+- `/effort <level>`, the effort slider in `/model`, and `/effort auto` change the session effort after any required cache warning confirmation. In interactive sessions, a confirmed change applies to the next request Claude Code makes in the current turn. If the selected level is unsupported by the active model, Claude Code may fall back to the highest supported level at or below the requested level; record the effective effort if observable rather than the requested effort.
+- The `--model` and `--effort` flags apply only to the launched session. They are launch controls, not current-session correction controls for an already-running child.
+- `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_MODEL`, model-family environment overrides, `CLAUDE_CODE_EFFORT_LEVEL`, and settings keys can affect future launches or the current process according to Claude Code's precedence rules. Keep these as concrete runtime mapping details and normalize only the observed effective control.
+- Prompt instructions such as asking for deeper thinking are not model or effort enforcement. The documented `ultrathink` keyword is prompt-level guidance for a turn; it does not change the effort value sent to the API, so AO should classify it as `prompt_guidance_only` rather than direct reasoning-effort enforcement.
+
+If AO-032 requires stronger controls before substantive work, prefer a fresh status-line or telemetry observation. If that is unavailable, ask the user or relaunch through known launch controls. Continue with recommendation-only guidance only when the fallback is adequate for the task consequence, ambiguity, and verification policy.
 
 ## Parent-Side CLI Launch Adapter
 
@@ -80,7 +166,7 @@ claude \
 
 `--name` is optional. An interactive session uses the same `--model` and `--effort` controls without `--print`; the parent supplies the abstract child prompt through the normal session input. The launcher records the session name or runtime-emitted session identifier when the runtime makes one available. It does not treat a command that only prints a response as proof of a separately managed background task.
 
-The current mapping applies `small -> haiku`, `standard -> sonnet`, and `strong -> opus`; `frontier` resolves to the highest available `opus`-class selection after its required account, policy, and side-effect approvals. It applies the shared `low`, `medium`, and `high` effort values directly. Newer runtime-only levels such as `xhigh` and `max` remain refinements, never replacements for the shared `high` value.
+The current mapping applies `small -> haiku`, `standard -> sonnet`, and `strong -> opus`; `frontier` resolves to the highest available adequate selection after its required account, policy, and side-effect approvals. It applies the shared `low`, `medium`, and `high` effort values directly. Newer runtime-only levels such as `xhigh`, `max`, and `ultracode` remain refinements, never replacements for the shared `high` value.
 
 ### Fallback And Result Record
 

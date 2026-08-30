@@ -39,9 +39,9 @@ const requireMatch = (description, text, pattern) => {
 const adapter = readRepositoryFile(adapterPath);
 
 requireMatch(
-  "the mapping does not state the 2026-08-29 documentation refresh scope",
+  "the mapping does not state the current documentation refresh scope",
   adapter,
-  /refreshed on 2026-08-29[\s\S]*?agent-view documentation[\s\S]*?desktop task-chip documentation/,
+  /refreshed on 2026-08-30[\s\S]*?agent-view documentation[\s\S]*?desktop task-chip documentation/,
 );
 requireMatch(
   "the mapping does not distinguish undocumented desktop task-chip model or effort controls",

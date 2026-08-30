@@ -4,9 +4,9 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-033 - Map Claude Code Skill And Subagent Controls
+### AO-034 - Map Codex Session, Subagent, And Fork Controls
 
-Extend the Claude Code runtime-owned mapping to cover model and effort controls for skills, forked skills, subagents, background agents, and in-session correction. Keep concrete runtime values in the Claude Code mapping while feeding shared AO-019 probe and AO-032 reconciliation contracts with normalized facts.
+Extend the Codex runtime-owned mappings to cover in-session model/effort switching, current-control observation, subagent workflows, forked sessions, and parent-created GUI tasks. Keep concrete runtime values in Codex mappings while feeding shared AO-019 probe and AO-032 reconciliation contracts with normalized facts.
 
 Dependencies: AO-019 and AO-032.
 

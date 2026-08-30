@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-033 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: map Claude Code skill, subagent, background-agent, forked-skill, and in-session correction controls using the AO-019 probe and AO-032 reconciliation boundaries.
+- Start AO-034 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: map Codex session, subagent, fork, current-control observation, and in-session correction behavior using the AO-019 probe and AO-032 reconciliation boundaries.
 
 ## Later
 
