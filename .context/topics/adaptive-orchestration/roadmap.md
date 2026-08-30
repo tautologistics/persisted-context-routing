@@ -8,7 +8,7 @@ The skill is currently a portable instruction and policy package. It can guide a
 
 Manual evaluation scenarios now exist for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback.
 
-It does not yet implement a packaged launcher, but launch-time enforcement is now the primary next target. The portable runtime adapter contract is defined, the first runtime-owned mapping example exists, model switching application policy is documented, optional cost observations are bounded to runtime adapters, and parent-launch paths now cover Codex task creation plus Claude Code CLI, agent-view, and conservative task-chip handling. The next slice should define capability probing before launch mapping, including current-session observation, in-session switching, subagent controls, GUI/manual handoff, and parent-visible child identifiers. The prioritized implementation backlog is in `launch-enforcement.md`.
+It does not yet implement a packaged launcher, but launch-time enforcement is now the primary next target. The portable runtime adapter contract and capability probe contract are defined, the first runtime-owned mapping example exists, model switching application policy is documented, optional cost observations are bounded to runtime adapters, and parent-launch paths now cover Codex task creation plus Claude Code CLI, agent-view, and conservative task-chip handling. AO-019 establishes the required probe before mapping, including current-session observation, in-session switching, subagent controls, GUI/manual handoff, parent-visible child identifiers, confirmation, effect timing, and freshness fallback. The prioritized implementation backlog is in `launch-enforcement.md`.
 
 ## Roadmap
 
@@ -204,10 +204,10 @@ Estimated scope: Medium.
 
 ### AO-014 Through AO-035 - Launch-Time Enforcement Backlog
 
-Status: AO-014 through AO-018 completed; AO-019 through AO-035 open.
+Status: AO-014 through AO-019 completed; AO-020 through AO-035 open.
 
-Detailed prioritized tasks now live in `launch-enforcement.md`. AO-014 supplies abstract launch-directive fixtures plus runtime-owned Codex and Claude Code projections, AO-015 provides the Codex parent-launch adapter, AO-016 verifies its parent-side metadata path without automatic dispatch, AO-017 provides the Claude Code CLI adapter with a no-dispatch source check, and AO-018 defines the Claude Code agent-view and task-chip control path without overclaiming undocumented UI fields. Start next with AO-019, then continue through in-session control reconciliation, Claude Code skill/subagent mapping, Codex session/subagent mapping, GUI/manual parallel handoff semantics, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
+Detailed prioritized tasks now live in `launch-enforcement.md`. AO-014 supplies abstract launch-directive fixtures plus runtime-owned Codex and Claude Code projections, AO-015 provides the Codex parent-launch adapter, AO-016 verifies its parent-side metadata path without automatic dispatch, AO-017 provides the Claude Code CLI adapter with a no-dispatch source check, AO-018 defines the Claude Code agent-view and task-chip control path without overclaiming undocumented UI fields, and AO-019 defines the portable capability probe that those mappings must use before claiming enforced controls. Start next with AO-032, then continue through Claude Code skill/subagent mapping, Codex session/subagent mapping, GUI/manual parallel handoff semantics, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
 
 ## Recommended Next Test Target
 
-Start with AO-019 in `launch-enforcement.md`. The next high-level goal is defining how launchers discover available launch, in-session, subagent, GUI, and child-identifier controls before mapping a profile.
+Start with AO-032 in `launch-enforcement.md`. The next high-level goal is reconciling the requested profile with the active model and reasoning effort at the start of a running session using AO-019 probe results.

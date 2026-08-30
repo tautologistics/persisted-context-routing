@@ -42,13 +42,14 @@ Adaptive orchestration owns:
 7. Read `references/evaluation.md` when manually testing whether profile selection matches policy and examples.
 8. Read `references/runtime-adapter-contract.md` when adapting an abstract `execution_profile` into runtime-applied behavior.
 9. Read `references/provider-mapping.md` only when adding or using provider-specific or runtime-specific values for an adapter.
-10. Read `references/launch-contract.md` when a parent agent, CLI, UI task chip, or launcher can create a new task/session and may set model, reasoning effort, delegation, context, or approval controls before launch.
-11. Read `references/launch-directive-fixtures.md` when implementing or validating parent-launcher directives; pair its abstract fixtures with the selected runtime-owned mapping.
-12. Read `references/codex-launch-verification.md` when validating the Codex parent-side launch mapping; run its focused no-dispatch smoke check before any authorized live observation.
-13. Read `references/claude-code-launch-verification.md` when validating Claude Code parent-side launch mappings; run its focused no-dispatch smoke checks before any authorized local observation.
-14. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-15. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-16. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+10. Read `references/runtime-capability-probe.md` before mapping or claiming launch-time, current-session, in-session, subagent, GUI/manual-handoff, or child-identifier controls.
+11. Read `references/launch-contract.md` when a parent agent, CLI, UI task chip, or launcher can create a new task/session and may set model, reasoning effort, delegation, context, or approval controls before launch.
+12. Read `references/launch-directive-fixtures.md` when implementing or validating parent-launcher directives; pair its abstract fixtures with the selected runtime-owned mapping.
+13. Read `references/codex-launch-verification.md` when validating the Codex parent-side launch mapping; run its focused no-dispatch smoke check before any authorized live observation.
+14. Read `references/claude-code-launch-verification.md` when validating Claude Code parent-side launch mappings; run its focused no-dispatch smoke checks before any authorized local observation.
+15. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+16. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+17. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
@@ -59,6 +60,7 @@ Adaptive orchestration owns:
 - `references/evaluation.md`: manual evaluation scenarios and pass/fail criteria for checking profile selection, reassessment, and unsupported runtime fallbacks.
 - `references/runtime-adapter-contract.md`: portable adapter input and output contract for applying, emulating, approval-gating, or declining abstract profile fields.
 - `references/provider-mapping.md`: optional adapter guidance for mapping abstract tiers and profile fields to provider-specific values or unsupported-capability fallbacks outside the shared skill core.
+- `references/runtime-capability-probe.md`: provider-neutral pre-mapping capability result for launch, current-session observation, in-session control, subagent, GUI/manual handoff, freshness, and child identifiers.
 - `references/launch-contract.md`: parent-launcher contract for turning an abstract profile into task/session creation settings before a child agent starts.
 - `references/launch-directive-fixtures.md`: abstract launch-directive fixtures and child-prompt checks; combine these with a runtime-owned mapping before dispatch.
 - `references/codex-launch-verification.md`: focused source smoke check and authorization-gated live-observation record for the Codex parent-side mapping.

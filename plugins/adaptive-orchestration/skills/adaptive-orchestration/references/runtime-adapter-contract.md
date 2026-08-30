@@ -18,6 +18,8 @@ Inputs:
 - `runtime_capabilities`: the runtime-owned statement of which abstract fields can be enforced directly, emulated through agent behavior, routed through approval or pause controls, or not supported safely.
 - `execution_context`: the current task boundary, side-effect boundary, available verification commands or reviewers, user approval state, and any runtime limitation notes already known.
 
+When the adapter relies on launch or current-session controls, `runtime_capabilities` must come from a fresh `references/runtime-capability-probe.md` result. A stale, missing, or unknown probe result supports only the probe contract's fallback behavior; it does not justify `applied` enforcement.
+
 The adapter must not mutate the `execution_profile`. Runtime application records the effective behavior separately so later reassessment can compare the original policy recommendation with what actually happened.
 
 ## Result Schema

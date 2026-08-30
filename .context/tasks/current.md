@@ -4,11 +4,11 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-019 - Add Runtime Capability Probe Contract
+### AO-032 - Define In-Session Control Reconciliation
 
-Define how a launcher discovers available models, reasoning levels, delegation support, approval controls, current-session observation, in-session switching, child identifiers, and task creation capabilities before mapping a profile.
+Define the startup guard that compares the requested abstract model tier and reasoning effort with current-session observation from AO-019, records a switch attempt or user-action need, and pauses or relaunches when an unknown weaker state is inadequate.
 
-Dependencies: AO-018.
+Dependencies: AO-019.
 
 Priority: P1. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 

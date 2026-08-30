@@ -106,7 +106,7 @@ next_required_action: none | ask_user | request_approval | pause_for_review | bl
 
 If the parent capability check shows that either requested control is unavailable, or if the CLI rejects a mapped model/effort pair, it preserves the abstract profile and records that control as `unavailable` or `rejected`. It may downgrade to `recommendation_only` only when the current parent-selected runtime is demonstrably adequate for the task's consequence, ambiguity, and verification policy; otherwise it records `not_launched` and uses the directive's `pause_for_review` or `block` action. A pending account, project, or side-effect gate is `approval_required`, not a prompt-based fallback. Recommendation-only prompt guidance is never presented as a mapped launch control.
 
-Use `../claude-code-launch-verification.md` for the focused no-dispatch source check. Capability discovery, schemas, prompt compilation, audit storage, and end-to-end dispatch remain separate backlog work.
+Before applying this mapping, normalize fresh runtime evidence through `../runtime-capability-probe.md`; stale, missing, or unknown evidence cannot be reported as mapped enforcement. Use `../claude-code-launch-verification.md` for the focused no-dispatch source check. Schemas, prompt compilation, audit storage, and end-to-end dispatch remain separate backlog work.
 
 ## Parent-Side Agent View And Task-Chip Control Path
 

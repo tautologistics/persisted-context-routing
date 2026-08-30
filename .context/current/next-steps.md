@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-019 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the runtime capability probe contract for launch-time controls, in-session control observation/switching, subagent controls, GUI handoff, and child identifiers.
+- Start AO-032 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define in-session control reconciliation using the AO-019 runtime capability probe contract to observe current controls, record switch timing or user action, and decide whether to continue, pause, or relaunch.
 
 ## Later
 

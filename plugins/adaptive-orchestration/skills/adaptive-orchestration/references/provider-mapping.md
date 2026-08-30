@@ -4,7 +4,7 @@ Use this optional reference only when adapting an abstract `execution_profile` t
 
 The shared adaptive orchestration skill core and `references/policy.md` must continue to use abstract values such as `model_tier: small | standard | strong | frontier`, `reasoning_effort: low | medium | high`, delegation modes, context policies, verification policies, and escalation policies. Exact model names, runtime flags, endpoint names, account settings, environment variables, feature gates, and service-specific capability checks belong outside shared policy.
 
-Before adding runtime-specific values, read `references/runtime-adapter-contract.md`. Provider mappings should feed that contract's `runtime_capabilities` input and should return its `runtime_application_result` shape after applying an `execution_profile`.
+Before adding runtime-specific values, read `references/runtime-capability-probe.md` and `references/runtime-adapter-contract.md`. Provider mappings should normalize concrete discovery into the probe contract before a shared caller maps controls, feed the adapter contract's `runtime_capabilities` input after launch, and return its `runtime_application_result` shape after applying an `execution_profile`.
 
 Runtime-owned mapping examples may live under `references/runtime-mappings/` or outside the shared skill package beside the adapter that consumes them. Each mapping file should be clearly labeled runtime-specific and should keep concrete values out of shared policy references.
 

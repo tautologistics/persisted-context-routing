@@ -91,7 +91,7 @@ Completion: `runtime-mappings/claude-code-task-launch.md` now defines the Claude
 
 #### AO-019 - Add Runtime Capability Probe Contract
 
-Status: Open
+Status: Completed
 
 Define how a launcher discovers available models, reasoning levels, delegation support, approval controls, and task creation capabilities before mapping a profile.
 
@@ -105,6 +105,8 @@ Acceptance criteria:
 - Probe records whether a running session can change its own model or reasoning effort, whether user confirmation is required, and whether the change affects the current turn, next request, or only future sessions.
 - Probe records whether child tasks, background agents, forked skills, or GUI-created sessions return parent-visible identifiers.
 - Stale or missing probe data forces recommendation-only fallback or pause for review on high-risk work.
+
+Completion: `references/runtime-capability-probe.md` defines a portable probe request/result boundary before profile-to-runtime mapping. It normalizes launch, current-session observation, in-session switching, subagent, GUI/manual handoff, and parent-visible child-identifier facts; it also records confirmation, effect timing, freshness, and safe fallback for stale, missing, or unknown evidence. Runtime-specific discovery remains in runtime-owned mappings. `scripts/verify-runtime-capability-probe.mjs` checks the shared contract surface and concrete-runtime leak boundary.
 
 #### AO-032 - Define In-Session Control Reconciliation
 

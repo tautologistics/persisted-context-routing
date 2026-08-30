@@ -16,7 +16,7 @@ Inputs:
 - `context_manifest`: the minimum durable project context resolved through `project-context`.
 - `launcher_capabilities`: runtime-owned facts about which task/session creation controls exist before launch.
 
-The launcher first produces an abstract `execution_profile` from `references/policy.md`, then adapts it into concrete task/session creation settings through a runtime-owned mapping.
+The launcher first produces an abstract `execution_profile` from `references/policy.md`, then obtains a fresh normalized capability result through `references/runtime-capability-probe.md`, and finally adapts it into concrete task/session creation settings through a runtime-owned mapping. Stale, missing, or unknown probe evidence cannot be presented as mapped enforcement.
 
 ## Launch Directive Schema
 
