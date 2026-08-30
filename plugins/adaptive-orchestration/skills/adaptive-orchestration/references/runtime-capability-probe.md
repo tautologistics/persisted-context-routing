@@ -128,11 +128,12 @@ Before mapping a profile:
 3. For `unavailable`, retain the abstract request and use `recommendation_only` only when the available execution remains adequate for the task's consequence, ambiguity, and verification policy.
 4. For `stale`, `missing`, or `unknown` evidence, do not map the control as enforced. Use `recommendation_only` only for low-risk work with an adequate safe fallback; otherwise `pause_for_review` or `block` according to `references/reassessment.md`.
 
-The probe does not reconcile a specific running session with a requested profile, compile child prompts, persist launch audit records, execute approval gates, select a delegation strategy, or perform drift checks. Those are separate follow-on responsibilities.
+The probe does not reconcile a specific running session with a requested profile, compile child prompts, persist launch audit records, execute approval gates, select a delegation strategy, or perform drift checks. Use `references/control-reconciliation.md` to decide whether a running session may continue, must ask the user, should relaunch, or must pause or block after consuming the normalized current-session and in-session-control facts here. The other responsibilities remain separate follow-on work.
 
 ## Contract Boundaries
 
 - This contract precedes `references/launch-contract.md` and supplies its `launcher_capabilities` input in normalized form.
+- `references/control-reconciliation.md` consumes current-session observation and in-session-control probe facts when an already-running session may not match the requested profile.
 - `references/runtime-adapter-contract.md` consumes runtime capability facts when applying a profile after launch; it does not turn a stale or unknown probe into enforcement.
 - `references/provider-mapping.md` owns the boundary between normalized results here and concrete runtime discovery details.
 - `references/reassessment.md` determines whether an inadequate fallback pauses or blocks the task.

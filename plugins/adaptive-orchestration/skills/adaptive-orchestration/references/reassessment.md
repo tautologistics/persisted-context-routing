@@ -47,4 +47,6 @@ Adaptive orchestration recommends the profile and escalation policy. Enforcement
 - If the runtime does not support the outcome directly, state the recommended policy and use the closest available safe behavior.
 - If no safe behavior exists, set `escalation_policy: block` and stop with the missing requirement.
 
+When `references/control-reconciliation.md` determines that a running session cannot verify or enforce adequate current controls, `relaunch` is a runtime next action rather than a new core `escalation_policy` value. Use it only when an outer launcher can start a new task or session with known adequate controls; otherwise fall back to `pause_for_review` or `block`.
+
 Provider-specific model names, CLI flags, transport metadata, and approval mechanisms belong in runtime adapters or provider mapping references, not in this core reassessment policy.

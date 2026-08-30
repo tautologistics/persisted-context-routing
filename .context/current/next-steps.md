@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-032 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define in-session control reconciliation using the AO-019 runtime capability probe contract to observe current controls, record switch timing or user action, and decide whether to continue, pause, or relaunch.
+- Start AO-033 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: map Claude Code skill, subagent, background-agent, forked-skill, and in-session correction controls using the AO-019 probe and AO-032 reconciliation boundaries.
 
 ## Later
 

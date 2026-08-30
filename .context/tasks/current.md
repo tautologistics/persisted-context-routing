@@ -4,11 +4,11 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-032 - Define In-Session Control Reconciliation
+### AO-033 - Map Claude Code Skill And Subagent Controls
 
-Define the startup guard that compares the requested abstract model tier and reasoning effort with current-session observation from AO-019, records a switch attempt or user-action need, and pauses or relaunches when an unknown weaker state is inadequate.
+Extend the Claude Code runtime-owned mapping to cover model and effort controls for skills, forked skills, subagents, background agents, and in-session correction. Keep concrete runtime values in the Claude Code mapping while feeding shared AO-019 probe and AO-032 reconciliation contracts with normalized facts.
 
-Dependencies: AO-019.
+Dependencies: AO-019 and AO-032.
 
 Priority: P1. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 

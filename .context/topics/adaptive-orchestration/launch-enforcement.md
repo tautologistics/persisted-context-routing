@@ -110,7 +110,7 @@ Completion: `references/runtime-capability-probe.md` defines a portable probe re
 
 #### AO-032 - Define In-Session Control Reconciliation
 
-Status: Open
+Status: Completed
 
 Define the startup guard a running agent uses when its required abstract `model_tier` or `reasoning_effort` may not match the active runtime.
 
@@ -122,6 +122,8 @@ Acceptance criteria:
 - Defines fallback behavior when the runtime cannot query current model, cannot query current effort, or cannot verify a requested switch.
 - Requires pause or relaunch when a weaker unknown state would be inadequate for the task's consequence, ambiguity, or verification policy.
 - Keeps concrete slash commands, UI labels, environment variables, and hook fields in runtime-owned mappings.
+
+Completion: `references/control-reconciliation.md` now defines the provider-neutral `control_reconciliation` contract with requested profile, observed active controls, observation freshness, switch attempt status, confirmation or user-action needs, effect timing, accepted-switch verification, effective controls, fallback adequacy, and next action. It requires observation or a user question before substantive work when stronger controls may be necessary, treats prompt-only guidance as not runtime-enforced, and pauses, relaunches, or blocks when unknown weaker controls are inadequate. `scripts/verify-control-reconciliation.mjs` provides the focused source check.
 
 #### AO-033 - Map Claude Code Skill And Subagent Controls
 

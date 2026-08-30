@@ -18,7 +18,7 @@ Inputs:
 - `runtime_capabilities`: the runtime-owned statement of which abstract fields can be enforced directly, emulated through agent behavior, routed through approval or pause controls, or not supported safely.
 - `execution_context`: the current task boundary, side-effect boundary, available verification commands or reviewers, user approval state, and any runtime limitation notes already known.
 
-When the adapter relies on launch or current-session controls, `runtime_capabilities` must come from a fresh `references/runtime-capability-probe.md` result. A stale, missing, or unknown probe result supports only the probe contract's fallback behavior; it does not justify `applied` enforcement.
+When the adapter relies on launch or current-session controls, `runtime_capabilities` must come from a fresh `references/runtime-capability-probe.md` result. A stale, missing, or unknown probe result supports only the probe contract's fallback behavior; it does not justify `applied` enforcement. At the start of a running session, use `references/control-reconciliation.md` before substantive work when the requested model tier or reasoning effort may not match active controls.
 
 The adapter must not mutate the `execution_profile`. Runtime application records the effective behavior separately so later reassessment can compare the original policy recommendation with what actually happened.
 
@@ -74,6 +74,7 @@ Rules:
 - Use `emulated` when direct enforcement is missing but the agent can safely approximate the intent through visible working method, instructions, sequencing, or manual checks.
 - Use `approval_required` when the field cannot be completed until a user, reviewer, owner, or permission boundary is satisfied.
 - Use `unsupported` when neither direct enforcement nor safe emulation is available. Every unsupported entry must include a degradation and effective behavior.
+- Do not classify `model_tier` or `reasoning_effort` as `applied` from prompt guidance, stale observation, an unverified accepted switch, or a switch whose effect timing is inadequate for the current work.
 - When `delegation: human_gate` is selected, the adapter must stop before irreversible, destructive, credentialed, external, high-cost, public, or otherwise high-consequence side effects until the needed approval is granted.
 - Cite `profile_facts` in `rationale` when they affect application.
 - `effective_behavior.may_continue` must be `false` when the required degradation is `user_approval`, `pause`, or `block` and the required approval or review has not happened.
