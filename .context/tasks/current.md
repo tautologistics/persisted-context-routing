@@ -4,13 +4,13 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-018 - Define Claude Code Task-Chip Control Path
+### AO-019 - Add Runtime Capability Probe Contract
 
-Define the next P0 launch-control path after the completed Claude Code CLI adapter.
+Define how a launcher discovers available models, reasoning levels, delegation support, approval controls, and task creation capabilities before mapping a profile.
 
-Dependencies: AO-017.
+Dependencies: AO-018.
 
-Priority: P0. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
+Priority: P1. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 
 ## In Progress
 

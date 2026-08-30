@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-018 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the Claude Code task-chip control path after the completed CLI launcher adapter.
+- Start AO-019 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the runtime capability probe contract after the completed Claude Code task-chip and agent-view control path.
 
 ## Later
 

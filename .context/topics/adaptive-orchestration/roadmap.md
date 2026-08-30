@@ -8,7 +8,7 @@ The skill is currently a portable instruction and policy package. It can guide a
 
 Manual evaluation scenarios now exist for the current example classes, failed-verification reassessment, and unsupported runtime capability fallback.
 
-It does not yet implement a packaged launcher, but launch-time enforcement is now the primary next target. The portable runtime adapter contract is defined, the first runtime-owned mapping example exists, model switching application policy is documented, optional cost observations are bounded to runtime adapters, and the next slices must let parent agents or task launchers apply model and reasoning controls before child task creation. The prioritized implementation backlog is in `launch-enforcement.md`.
+It does not yet implement a packaged launcher, but launch-time enforcement is now the primary next target. The portable runtime adapter contract is defined, the first runtime-owned mapping example exists, model switching application policy is documented, optional cost observations are bounded to runtime adapters, and parent-launch paths now cover Codex task creation plus Claude Code CLI, agent-view, and conservative task-chip handling. The next slice should define capability probing before launch mapping. The prioritized implementation backlog is in `launch-enforcement.md`.
 
 ## Roadmap
 
@@ -204,10 +204,10 @@ Estimated scope: Medium.
 
 ### AO-014 Through AO-031 - Launch-Time Enforcement Backlog
 
-Status: AO-014 through AO-017 completed; AO-018 through AO-031 open.
+Status: AO-014 through AO-018 completed; AO-019 through AO-031 open.
 
-Detailed prioritized tasks now live in `launch-enforcement.md`. AO-014 supplies abstract launch-directive fixtures plus runtime-owned Codex and Claude Code projections, AO-015 provides the Codex parent-launch adapter, AO-016 verifies its parent-side metadata path without automatic dispatch, and AO-017 provides the Claude Code CLI adapter with a no-dispatch source check. Start next with AO-018, then continue through the Claude Code launcher adapters before broadening to probes, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
+Detailed prioritized tasks now live in `launch-enforcement.md`. AO-014 supplies abstract launch-directive fixtures plus runtime-owned Codex and Claude Code projections, AO-015 provides the Codex parent-launch adapter, AO-016 verifies its parent-side metadata path without automatic dispatch, AO-017 provides the Claude Code CLI adapter with a no-dispatch source check, and AO-018 defines the Claude Code agent-view and task-chip control path without overclaiming undocumented UI fields. Start next with AO-019, then continue through capability probes, schemas, child prompt compilation, launch audit records, approval gates, delegation launch, drift checks, end-to-end scenarios, packaging, and later policy feedback.
 
 ## Recommended Next Test Target
 
-Start with AO-018 in `launch-enforcement.md`. The next high-level goal is defining the Claude Code task-chip control path after the CLI launch adapter.
+Start with AO-019 in `launch-enforcement.md`. The next high-level goal is defining how launchers discover available controls before mapping a profile.

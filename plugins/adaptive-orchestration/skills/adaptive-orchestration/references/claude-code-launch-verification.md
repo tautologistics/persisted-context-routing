@@ -1,4 +1,4 @@
-# Claude Code CLI Launch Verification Harness
+# Claude Code Launch Verification Harness
 
 Use this focused AO-017 harness after changing the Claude Code parent-side CLI launch mapping. It verifies the narrow claim: a parent sends mapped model and effort values in the same Claude Code command before the child session starts, rather than recommending them only in the child prompt.
 
@@ -19,6 +19,14 @@ The check does not start Claude Code or modify the repository. It fails when the
 - distinguishes unavailable, recommendation-only, rejected, and not-launched fallback outcomes.
 
 It also scans the portable shared core for Claude Code aliases and CLI flags. Concrete values remain confined to the Claude Code mapping.
+
+For AO-018 task-chip or agent-view mapping changes, run:
+
+```sh
+node scripts/verify-claude-code-task-chip-path.mjs
+```
+
+This source check verifies the documented agent-view dispatch-default path, the conservative desktop task-chip fallback, the abstract child prompt boundary, and the compact UI result record. It fails if the mapping claims undocumented task-chip model or effort fields as confirmed controls, or if Claude Code-specific aliases, flags, task-chip labels, or command names leak into shared core policy files.
 
 ## Optional Local CLI Observation
 
@@ -50,4 +58,4 @@ launch_result:
 next_required_action: none | pause_for_review | block
 ```
 
-This harness does not add a capability probe, task-chip control path, mapping schema, prompt compiler, audit storage, or end-to-end scenario. Those remain separate backlog items.
+This harness does not add a capability probe, mapping schema, prompt compiler, audit storage, or end-to-end scenario. Those remain separate backlog items.

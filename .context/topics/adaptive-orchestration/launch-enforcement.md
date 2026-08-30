@@ -70,11 +70,11 @@ Acceptance criteria:
 - Falls back to recommendation-only prompt guidance only when launch controls are unavailable.
 - Refreshes the mapping against current Claude Code docs before relying on version-sensitive flags or aliases.
 
-Completion: `runtime-mappings/claude-code-task-launch.md` now defines the Claude Code-owned parent CLI adapter. It validates a launch directive, sends mapped `--model` and `--effort` controls with the abstract child prompt in one pre-launch command, preserves truthful unavailable, recommendation-only, approval-required, or rejected outcomes, and does not claim a running child can repair launch controls. `references/claude-code-launch-verification.md` and `scripts/verify-claude-code-launch-adapter.mjs` provide a repeatable no-dispatch check plus an authorization-gated local CLI observation. AO-018 is now the next P0 task.
+Completion: `runtime-mappings/claude-code-task-launch.md` now defines the Claude Code-owned parent CLI adapter. It validates a launch directive, sends mapped `--model` and `--effort` controls with the abstract child prompt in one pre-launch command, preserves truthful unavailable, recommendation-only, approval-required, or rejected outcomes, and does not claim a running child can repair launch controls. `references/claude-code-launch-verification.md` and `scripts/verify-claude-code-launch-adapter.mjs` provide a repeatable no-dispatch check plus an authorization-gated local CLI observation.
 
 #### AO-018 - Define Claude Code Task-Chip Control Path
 
-Status: Open
+Status: Completed
 
 Define how adaptive orchestration should drive Claude Code UI task-chip creation when model and effort controls exist outside the CLI path.
 
@@ -84,6 +84,8 @@ Acceptance criteria:
 - Defines how a parent agent should set those controls before dispatch.
 - Specifies how to report unavailable or manually required controls.
 - Keeps UI-specific labels in runtime-owned mapping docs.
+
+Completion: `runtime-mappings/claude-code-task-launch.md` now defines the Claude Code-owned agent-view and task-chip path. Agent view is the documented UI-oriented dispatch path and applies mapped model and effort defaults before the child prompt is submitted. Desktop task chips are documented as creating a new session with a worktree but not as exposing per-chip model or effort fields, so the mapping treats them as session-creation UI only unless a target runtime directly observes those controls. `scripts/verify-claude-code-task-chip-path.mjs` provides the focused no-dispatch source check.
 
 ### P1 - Make Mappings Reliable Across Agents
 
