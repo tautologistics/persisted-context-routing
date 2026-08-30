@@ -99,8 +99,72 @@ Acceptance criteria:
 
 - Capability probe output is provider-neutral.
 - Runtime-specific probes can include concrete values but normalize them before shared policy consumes them.
-- Probe results include supported, unavailable, approval-required, and unknown states.
+- Probe results include supported, unavailable, approval-required, user-action-required, and unknown states.
+- Probe distinguishes launch-time controls, in-session controls, current-session observation, subagent controls, and GUI/manual handoff controls.
+- Probe records whether the runtime can report the active model and reasoning effort before substantive work begins.
+- Probe records whether a running session can change its own model or reasoning effort, whether user confirmation is required, and whether the change affects the current turn, next request, or only future sessions.
+- Probe records whether child tasks, background agents, forked skills, or GUI-created sessions return parent-visible identifiers.
 - Stale or missing probe data forces recommendation-only fallback or pause for review on high-risk work.
+
+#### AO-032 - Define In-Session Control Reconciliation
+
+Status: Open
+
+Define the startup guard a running agent uses when its required abstract `model_tier` or `reasoning_effort` may not match the active runtime.
+
+Acceptance criteria:
+
+- Defines a provider-neutral `control_reconciliation` result with requested profile, observed current controls, switch attempt status, user-action requirement, and next action.
+- Requires the agent to check or ask about active model and effort before substantive tool work when the initial prompt requires stronger controls than the current session may have.
+- Distinguishes runtime-enforced switching from prompt-only guidance.
+- Defines fallback behavior when the runtime cannot query current model, cannot query current effort, or cannot verify a requested switch.
+- Requires pause or relaunch when a weaker unknown state would be inadequate for the task's consequence, ambiguity, or verification policy.
+- Keeps concrete slash commands, UI labels, environment variables, and hook fields in runtime-owned mappings.
+
+#### AO-033 - Map Claude Code Skill And Subagent Controls
+
+Status: Open
+
+Extend the Claude Code runtime-owned mapping to cover model and effort controls for skills, forked skills, subagents, background agents, and in-session correction.
+
+Acceptance criteria:
+
+- Refreshes current Claude Code documentation for `/model`, `/effort`, `/status`, skill frontmatter, subagent frontmatter, Agent/Task tool fields, hooks, Bash environment fields, background agents, and task chips.
+- Maps skill frontmatter `model` and `effort` as turn-scoped controls and explains how `context: fork`, `agent`, and `background` affect the launched subagent.
+- Maps subagent and Agent/Task model controls, and records effort support only where the current documented or observed schema supports it.
+- Documents how Claude Code can observe current model and effort, including which values are visible to the model, hooks, or shell commands.
+- Documents when in-session `/model` or `/effort` changes apply immediately, apply to the next request, require confirmation, or preserve the existing model after a rejected switch.
+- Keeps task-chip behavior conservative: no per-chip model or effort metadata unless the target GUI exposes and verifies it.
+
+#### AO-034 - Map Codex Session, Subagent, And Fork Controls
+
+Status: Open
+
+Extend the Codex runtime-owned mappings to cover in-session model/effort switching, current-control observation, subagent workflows, forked sessions, and parent-created GUI tasks.
+
+Acceptance criteria:
+
+- Refreshes current official Codex documentation for `/model`, `/status`, model picker behavior, reasoning effort controls, subagents, hooks, app-server session IDs, SDK thread creation, and GUI task creation.
+- Distinguishes what a running Codex session can change itself from what only a parent launcher or GUI control plane can set at task creation.
+- Documents whether current model and current reasoning effort are visible to the agent, hooks, CLI status, app-server metadata, or only to the user interface.
+- Maps Codex subagent workflows and records whether child work exposes independent model/thinking controls or inherits the parent session.
+- Records the parent-visible identifier behavior for created tasks, forked tasks, queued client tasks, subagents, and hooks.
+- Defines pause/relaunch fallback when Codex cannot verify that the active model or reasoning effort matches the required profile.
+
+#### AO-035 - Define Parallel GUI And Manual Handoff Semantics
+
+Status: Open
+
+Define the cross-runtime behavior for launching parallel GUI-visible work when some runtimes expose programmable task creation and others expose human-clicked task chips or agent-view rows.
+
+Acceptance criteria:
+
+- Compares Codex app task creation, Codex subagent workflows, Claude Code agent view, Claude Code forked skills/background agents, and Claude Code desktop task chips.
+- Defines which surfaces support programmatic dispatch, manual dispatch, parent-visible child identifiers, progress observation, cancellation, and result collection.
+- Requires concrete model and effort metadata to be applied through pre-dispatch controls when available, not through child prompt text.
+- Defines the manual handoff prompt shape when a human must click a task chip or choose UI controls before launch.
+- Requires launch results to distinguish created, queued, manually-required, started-with-unknown-controls, not-launched, and rejected states.
+- Leaves schemas, audit persistence, approval gates, and end-to-end launch scenarios to their existing follow-on tasks unless this task exposes a necessary contract gap.
 
 #### AO-020 - Add Versioned Runtime Mapping Schema
 

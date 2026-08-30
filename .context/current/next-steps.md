@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-019 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the runtime capability probe contract after the completed Claude Code task-chip and agent-view control path.
+- Start AO-019 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the runtime capability probe contract for launch-time controls, in-session control observation/switching, subagent controls, GUI handoff, and child identifiers.
 
 ## Later
 
