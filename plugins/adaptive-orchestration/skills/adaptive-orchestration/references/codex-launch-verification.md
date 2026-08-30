@@ -20,6 +20,14 @@ The check does not create a task or modify the repository. It fails when the Cod
 
 It also scans the portable shared core for runtime-owned launch tokens. Concrete values remain confined to the Codex mapping.
 
+For AO-034 session, subagent, fork, current-control observation, and GUI/app-server/SDK mapping changes, run:
+
+```sh
+node scripts/verify-codex-session-subagent-controls.mjs
+```
+
+This source check verifies that the Codex-owned mapping covers current-session `/model`, `/reasoning`, and `/status` semantics; hook model visibility and reasoning-effort absence; app-server `thread.sessionId` and fork correlation; parent-created task and follow-up controls; SDK thread creation; subagent inheritance; fork and queued-handle identifier behavior; AO-032 pause/relaunch fallback; and shared-core leakage boundaries.
+
 ## Optional Live Dispatch Observation
 
 Run this only when a parent is authorized to create a small, no-side-effect child task. Start from the low-risk `codex-small-task-creation` fixture in `launch-directive-fixtures.md`; its objective must remain read-only or documentation-only.

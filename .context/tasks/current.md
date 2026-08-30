@@ -4,11 +4,11 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-034 - Map Codex Session, Subagent, And Fork Controls
+### AO-035 - Define Parallel GUI And Manual Handoff Semantics
 
-Extend the Codex runtime-owned mappings to cover in-session model/effort switching, current-control observation, subagent workflows, forked sessions, and parent-created GUI tasks. Keep concrete runtime values in Codex mappings while feeding shared AO-019 probe and AO-032 reconciliation contracts with normalized facts.
+Define the cross-runtime behavior for launching parallel GUI-visible work when some runtimes expose programmable task creation and others expose human-clicked task chips or agent-view rows. Compare Codex app task creation, Codex subagent workflows, Claude Code agent view, Claude Code forked skills/background agents, and Claude Code desktop task chips while preserving launch-time control enforcement and truthful launch-result states.
 
-Dependencies: AO-019 and AO-032.
+Dependencies: AO-018, AO-019, AO-032, AO-033, and AO-034.
 
 Priority: P1. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 

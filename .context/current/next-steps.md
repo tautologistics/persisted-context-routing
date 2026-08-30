@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-034 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: map Codex session, subagent, fork, current-control observation, and in-session correction behavior using the AO-019 probe and AO-032 reconciliation boundaries.
+- Start AO-035 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define parallel GUI and manual handoff semantics across Codex app task creation, Codex subagent workflows, Claude Code agent view, Claude Code forked skills/background agents, and Claude Code desktop task chips.
 
 ## Later
 

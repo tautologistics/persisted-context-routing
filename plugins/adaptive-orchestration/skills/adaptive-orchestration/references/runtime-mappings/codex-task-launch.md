@@ -4,6 +4,8 @@ This runtime-owned mapping adapts a launch directive into Codex task creation co
 
 Refresh this mapping against the current Codex host before using it, because available models and supported reasoning efforts can change by host and account.
 
+This mapping was refreshed on 2026-08-30 against official Codex documentation for developer slash commands, app-server, SDK thread creation, subagents, hooks, and changelog model-switching notes, plus the active Codex app task-control schema exposed to this session.
+
 ## Runtime Scope
 
 This mapping assumes a parent Codex task can create a new Codex task with:
@@ -112,6 +114,21 @@ next_required_action: none | ask_user | request_approval | pause_for_review | bl
 If the parent capability check shows that either member of the requested model/thinking pair is unavailable, it keeps the abstract profile unchanged and marks that control `unavailable`. It may downgrade only to `recommendation_only` when the current parent-selected runtime is demonstrably adequate for the task's consequence, ambiguity, and verification policy; otherwise it records `not_launched` and uses the directive's `pause_for_review` or `block` action. A pending account, project, or side-effect gate is `approval_required`, not a prompt-based fallback. If the creation request rejects a mapped pair, record `rejected` and the same control gap; do not assume a running child can repair it after launch.
 
 Before applying this mapping, normalize fresh runtime evidence through `../runtime-capability-probe.md`; stale, missing, or unknown evidence cannot be reported as mapped enforcement. AO-016 supplies the focused repeatable source smoke check in `../codex-launch-verification.md`; it verifies the parent request carries mapped metadata and documents an opt-in, low-side-effect live-dispatch observation. The adapter only consumes a directive, applies the current mapping before creation, and records the truthful launch outcome.
+
+## GUI, App-Server, SDK, And Fork Launch Boundaries
+
+Codex has several parent or control-plane surfaces that can create or branch sessions. They all use the same AO boundary: apply model and thinking controls before the child run begins, then record the returned identifier state truthfully.
+
+| Surface | Runtime-owned launch behavior | Identifier behavior |
+| --- | --- | --- |
+| Codex app task creation | The active app schema exposes `create_thread` for separate tasks with optional `model` and `thinking` overrides. Repository work should use a project target and default to a worktree for Git projects unless the user explicitly requested local execution. Omit `startingState` to start from the saved project's default branch. | A ready task returns `threadId` and `hostId`; a worktree setup may return `clientThreadId`. A queued client handle is not a ready child and must not be used where a `threadId` is required. |
+| Codex app follow-up | The active app schema exposes `send_message_to_thread` with optional `model` and `thinking` overrides for Codex threads. Use this only for an existing ready `threadId`. | No new child identifier is created; the parent must correlate the follow-up with the existing thread and verify effect timing before treating a control as active. |
+| Codex app fork | The active app schema exposes `fork_thread`; same-directory forks return a child `threadId`, while worktree forks may return a queued `clientThreadId`. Forks copy completed history only. | Record `threadId` as ready or `clientThreadId` as queued. Do not send follow-up work to a queued handle. |
+| App-server thread start/resume/fork | Official app-server docs describe `thread/start`, `thread/resume`, and `thread/fork`, including `thread.sessionId` as the live session tree root and `forkedFromId` on forked threads. Resuming with a different model emits a warning and applies a one-time model-switch instruction on the next turn. | Use returned `thread.id`, `thread.sessionId`, and `forkedFromId` for correlation. Thread status and session identity do not by themselves verify active model or effort. |
+| Codex SDK | Official TypeScript docs show `startThread()` and `resumeThread(threadId)`. Official Python docs expose `thread_start(model=..., config={model_reasoning_effort: ...})`, plus lifecycle examples for resume and fork. | Treat the SDK-returned thread id as parent-visible only after the SDK call succeeds. Runtime controls are enforced only when supplied before the run or verified by the SDK/runtime for the next turn. |
+| GUI model picker and slash commands | Official docs expose `/model` and `/reasoning` for the current chat, and model picker behavior in Codex app or IDE composer. These are user-visible controls, not shared-policy fields. | If a human must choose a model or effort in the GUI, return `user_action_required` until the action is confirmed and current-session observation or user confirmation is fresh. |
+
+Forking or resuming a task is not a substitute for launch controls. If a fork or resume path cannot set or verify the requested abstract model tier or reasoning effort before the relevant turn, use AO-032 reconciliation: relaunch when a parent can create a new task with known adequate controls, ask the user when the GUI can establish the setting, or pause/block when unknown weaker controls are inadequate.
 
 ## Child Prompt Additions
 

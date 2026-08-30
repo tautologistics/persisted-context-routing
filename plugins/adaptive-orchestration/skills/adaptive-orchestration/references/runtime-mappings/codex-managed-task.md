@@ -6,6 +6,8 @@ Use this as an example mapping, not shared policy. The shared skill core still p
 
 For parent tasks that can create a new Codex task before work starts, use `runtime-mappings/codex-task-launch.md`. Launch-time model and thinking controls are the enforcement point; this managed-task mapping only reports behavior once the task is already running.
 
+Refresh this mapping against current official Codex documentation and the active Codex app host before using it, because slash commands, app-server metadata, SDK thread controls, hooks, subagents, fork behavior, and model/thinking availability can change. This mapping was refreshed on 2026-08-30 against official Codex documentation for developer slash commands, hooks, subagents, app-server, SDK thread creation, and changelog model-switching notes, plus the active Codex app task-control schema exposed to this session.
+
 ## Runtime Scope
 
 This mapping assumes a Codex task running with:
@@ -43,11 +45,90 @@ If a task lacks any of those controls, treat the missing control as a runtime ca
 
 ## Model Switching And Reasoning Application
 
-Within a running Codex managed task, `model_tier` is recommendation-only. The task cannot assume an exposed in-task model switch after the adaptive orchestration profile exists, so the adapter records `model_tier` as `unsupported` with `degradation: explicit_guidance`. The result keeps the abstract tier recommendation and states whether the current task can continue safely under the available runtime.
+Within a running Codex managed task, `model_tier` is recommendation-only unless the user or a parent control plane changes the session through a documented runtime control. Official Codex documentation exposes `/model` as the composer command to choose the model for the current chat, and the changelog documents using `/model` during a session. The current Codex app connector also exposes parent-side follow-up overrides for an existing thread. These are user or parent control-plane actions, not something the running agent can silently apply to itself through shared adaptive-orchestration policy. If the agent cannot verify the current session after such a change, record `model_tier` as `unsupported` with `degradation: explicit_guidance` and use AO-032 reconciliation fallback.
 
 If model switching is attempted by an outer launcher or future runtime hook and fails, the failure does not invalidate the `execution_profile`. Record the failed application as the reason for the unsupported field, keep the abstract tier in the result, and name the closest available safe behavior. For high-consequence, highly ambiguous, or repeatedly failing work where the available runtime is not adequate, set `effective_behavior.may_continue: false` with `next_required_action: pause_for_review` or `block`.
 
-Within a running Codex managed task, `reasoning_effort` is emulated through the agent's working method. Use direct execution for `low`, explicit comparison plus focused verification for `medium`, and tradeoff analysis, failure-mode checks, and inline second-pass review for `high`. If a future Codex runtime exposes native effort controls, this runtime-owned mapping may classify the field as `applied`; shared policy should not change to name that mechanism.
+Within a running Codex managed task, `reasoning_effort` is emulated through the agent's working method unless the user or parent control plane changes the session through a documented runtime control. Official Codex documentation exposes `/reasoning` as the composer command to choose reasoning effort for the current chat, and `/model` can expose model-picker reasoning controls. The active Codex app connector also exposes a parent-side `thinking` override for new tasks and follow-up messages. These controls are runtime-owned; shared policy only sees whether a fresh probe or user confirmation can normalize the result. Use direct execution for `low`, explicit comparison plus focused verification for `medium`, and tradeoff analysis, failure-mode checks, and inline second-pass review for `high`. If a future Codex runtime exposes native effort controls to the running agent and a fresh probe verifies effect timing, this runtime-owned mapping may classify the field as `applied`; shared policy should not change to name that mechanism.
+
+## Current-Session Observation And Correction
+
+Use this section to feed `../runtime-capability-probe.md` and `../control-reconciliation.md` before substantive work when the requested abstract controls may not match the active Codex session.
+
+| Codex surface | Runtime-owned facts | Normalized use |
+| --- | --- | --- |
+| `/model` | User-visible composer command for choosing the model for the current chat. The agent may ask the user to run it, but the agent should not claim it applied the switch itself unless a parent/control-plane result or later observation verifies it. | `in_session_controls.model_tier.status: user_action_required` when user interaction is needed; `effect_timing: unknown` until confirmed for the current boundary. |
+| `/reasoning` | User-visible composer command for choosing reasoning effort for the current chat. It is the documented session correction path for effort, but current mapped evidence does not expose a model-visible effort field. | `in_session_controls.reasoning_effort.status: user_action_required`; verify by user confirmation or a future runtime-owned observation before treating as enforced. |
+| `/status` | Official docs describe it as showing chat ID, context usage, and rate limits. It is useful for session identity and diagnostics, but it is not documented as a machine-readable active model or active reasoning-effort source. | `current_session_observation.active_model` and `active_reasoning_effort` remain `unknown` or `unavailable` unless the operator records visible model/effort evidence from another current UI/control-plane surface. |
+| Hooks | Command hook input includes `session_id`, `transcript_path`, `cwd`, `hook_event_name`, and Codex-specific `model`; subagent hooks use the parent session id. The same common hook fields do not list a reasoning-effort field. | Hooks can feed `active_model` as `observable` when fresh for the current session; hooks must report `active_reasoning_effort` as `unavailable` or `unknown` unless a newer hook schema exposes it. |
+| App-server `thread/read` and `thread/list` | Returned thread objects include runtime `status`; list filters expose source kinds including CLI, IDE, app-server, and subagent variants. Current docs do not document returned active model or reasoning effort in thread metadata. `thread.sessionId` identifies the live session tree root and forked threads keep the root session id. | Use app-server metadata for thread/session identity, status, source kind, and fork/session correlation; do not infer active model or effort from it. |
+| Parent follow-up control | The active Codex app schema exposes `send_message_to_thread` with optional `model` and `thinking` overrides for Codex threads. This is a parent control-plane action for a follow-up request, not an in-agent self-switch. | Treat as `in_session_controls` only for an outer parent that can send the follow-up and later verify the new turn. If the current agent cannot verify effect timing, AO-032 should relaunch, ask, pause, or block according to risk. |
+
+Do not infer active controls from the task prompt, remembered launch metadata, a model name in the UI title, or a previous mapping table. A prior launch record explains intent; it is current-session verification only when the runtime correlates it to the active session and the freshness boundary is still valid.
+
+If the requested profile requires stronger controls and current model or reasoning effort cannot be verified, apply the AO-032 fallback:
+
+- ask the user to confirm or change the active model/effort when that can establish the current session;
+- use a parent relaunch or follow-up control when available and the requested control must be enforced before further work;
+- continue only when the unknown or recommendation-only state is adequate for the task's consequence, ambiguity, and verification policy;
+- otherwise set the next action to `relaunch`, `pause_for_review`, or `block`.
+
+## Codex Subagents, Forks, And Parent-Visible Identifiers
+
+Codex supports subagent workflows by spawning specialized agents in parallel and collecting their results in one response. Current official subagent docs state that if a subagent model or `model_reasoning_effort` is not configured, the subagent inherits the parent agent's model and reasoning effort; if a spawn request or `[agents]` default selects a model without an explicit or configured effort, the subagent uses that model's default effort. Codex also surfaces agent threads for supported clients to inspect progress or results.
+
+| Child or parallel-work surface | Runtime-owned facts | Probe and identifier mapping |
+| --- | --- | --- |
+| Parent-created Codex task | `create_thread` accepts `model` and `thinking` at task creation for Codex threads. A ready task returns `threadId` and `hostId`; worktree setup may return only `clientThreadId`, which is a queued handle and must not be treated as a ready child task. | `subagent_controls.child_task.status: supported` for launch-time model/effort when the target host accepts them; `child_identifiers.child_task.parent_visibility: returned`, `identifier_state: ready` for `threadId`, or `identifier_state: queued` for `clientThreadId`. |
+| Parent follow-up to existing task | `send_message_to_thread` can carry optional `model` and `thinking` overrides for Codex threads. It requires a real `threadId`; a queued `clientThreadId` is not valid input. | Treat as parent-controlled next-turn correction. It is not proof that the already-running current turn used the requested controls. |
+| Forked Codex task through app connector | `fork_thread` forks the calling or named thread. Same-directory forks return a child `threadId` immediately; worktree forks can return a `clientThreadId` while setup creates the child. Forks copy completed history only; an active unfinished response is not copied. | `subagent_controls.forked_skill_or_session.status: supported` for session branching; identifiers are `returned` and `ready` for same-directory `threadId`, or `returned` and `queued` for worktree `clientThreadId`. |
+| App-server fork | Official app-server docs say `thread/fork` creates a new thread id, emits `thread/started`, can include `forkedFromId`, and root/fork session identity is tracked through `thread.sessionId`. Ephemeral forks can be in-memory and may require experimental fields for paginated histories. | Use `thread.id`, `thread.sessionId`, and `forkedFromId` for correlation. Fork identity does not by itself prove model or effort controls. |
+| SDK thread creation and fork | Official SDK docs show TypeScript `startThread()` and `resumeThread(threadId)`, and Python `thread_start(model=..., config={model_reasoning_effort: ...})`, `thread_resume`, and `thread_fork`. | Treat SDK-created threads as parent-created tasks when the SDK call sets controls before the run. Store the returned thread id as parent-visible only after creation succeeds. |
+| Codex subagent workflow | Official docs describe subagent workflows and agent threads; current docs do not expose a parent prompt-level guarantee that every child has an independent parent-visible task id in the same shape as `create_thread`. Hooks for `SubagentStart` and `SubagentStop` use the parent `session_id`. | Record subagent child model/effort as inherited unless explicitly configured through `[agents]`, custom agent file, or spawn request and observed. Identifier visibility is `correlatable` only when the client exposes agent threads or app-server source-kind filters; otherwise `unknown`. Hooks provide parent session correlation, not independent child ids. |
+
+When applying `delegation: implementation_plus_review`, Codex subagents may be a direct runtime path only when the current client/account/runtime can spawn and observe separate agent work with adequate controls. If that cannot be established, retain the existing inline-review fallback from the delegation prototype. Do not treat a subagent result as an independent review if the parent cannot verify that a distinct child ran or if the requested model/effort posture was required and remains unknown.
+
+## Normalized Probe Facts For AO-034
+
+A Codex runtime probe can normalize the current evidence as follows; concrete names and fields stay in this file or the adapter that produced them:
+
+```yaml
+capabilities:
+  current_session_observation:
+    active_model:
+      status: supported
+      observation: observable
+      evidence_source: hooks_model_field_or_user_visible_control
+    active_reasoning_effort:
+      status: unknown
+      observation: unknown
+      evidence_source: no_current_documented_model_visible_effort_field
+  in_session_controls:
+    model_tier:
+      status: user_action_required
+      confirmation_required: user
+      effect_timing: unknown
+    reasoning_effort:
+      status: user_action_required
+      confirmation_required: user
+      effect_timing: unknown
+  subagent_controls:
+    child_task:
+      status: supported
+      effect_timing: launch_only
+    forked_skill_or_session:
+      status: supported
+      effect_timing: launch_only
+  child_identifiers:
+    child_task:
+      parent_visibility: returned
+      identifier_state: ready_or_queued
+    forked_skill_or_session:
+      parent_visibility: returned_or_correlatable
+      identifier_state: ready_or_queued_or_unknown
+```
+
+If a target host supplies fresher docs, hook schemas, or app-server metadata that expose active reasoning effort, update only this runtime-owned mapping and the corresponding source check. Shared policy should continue to consume the normalized `active_reasoning_effort` status rather than any concrete Codex field name.
 
 ## Optional Cost Accounting
 

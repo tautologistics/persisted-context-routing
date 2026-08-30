@@ -144,7 +144,7 @@ Completion: `runtime-mappings/claude-code-task-launch.md` now maps Claude Code s
 
 #### AO-034 - Map Codex Session, Subagent, And Fork Controls
 
-Status: Open
+Status: Completed
 
 Extend the Codex runtime-owned mappings to cover in-session model/effort switching, current-control observation, subagent workflows, forked sessions, and parent-created GUI tasks.
 
@@ -156,6 +156,8 @@ Acceptance criteria:
 - Maps Codex subagent workflows and records whether child work exposes independent model/thinking controls or inherits the parent session.
 - Records the parent-visible identifier behavior for created tasks, forked tasks, queued client tasks, subagents, and hooks.
 - Defines pause/relaunch fallback when Codex cannot verify that the active model or reasoning effort matches the required profile.
+
+Completion: `runtime-mappings/codex-managed-task.md` now maps Codex current-session `/model`, `/reasoning`, and `/status` behavior; hook model visibility and reasoning-effort absence; app-server `thread.sessionId`, thread status, source kind, and fork correlation; parent-created task, follow-up, fork, SDK, and GUI/control-plane launch boundaries; subagent inheritance and explicit child model/effort configuration; `threadId` versus `clientThreadId` ready/queued identifier states; and AO-032 ask/relaunch/pause/block fallback when active controls cannot be verified. `runtime-mappings/codex-task-launch.md` now documents the same GUI, app-server, SDK, follow-up, and fork launch-boundary behavior. `scripts/verify-codex-session-subagent-controls.mjs` provides the focused no-dispatch source check. AO-035 is now the next P1 task.
 
 #### AO-035 - Define Parallel GUI And Manual Handoff Semantics
 
