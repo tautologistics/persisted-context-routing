@@ -186,7 +186,7 @@ control_status:
 fallback_status: none | recommendation_only | unavailable | approval_required
 launch_result:
   child_session_id: <runtime-emitted identifier or optional session name when available>
-  state: started | completed | not_launched | rejected
+  state: created | queued | manually_required | started_with_unknown_controls | not_launched | rejected
 next_required_action: none | ask_user | request_approval | pause_for_review | block
 ```
 
@@ -268,7 +268,7 @@ control_status:
 fallback_status: none | recommendation_only | unavailable | approval_required
 launch_result:
   child_session_id: <runtime-emitted identifier or row/session name when available>
-  state: started | completed | not_launched | rejected
+  state: created | queued | manually_required | started_with_unknown_controls | not_launched | rejected
 next_required_action: none | ask_user | request_approval | pause_for_review | block
 evidence:
   documented_controls:
@@ -294,3 +294,17 @@ Use `../launch-directive-fixtures.md` as the abstract source; this section suppl
 | `frontier-approval-or-unavailable` | strongest available `opus`-class selection (`approval_required` while account, policy, or side-effect approval is pending) | `high` -> `high` (`mapped`) | `human_gate` is `approval_required` | Do not dispatch before approval. If the task-chip or CLI has no adequate model control, mark it `unavailable` and block rather than silently weakening the launch. |
 
 If a task chip lacks documented or runtime-observed model or effort fields but the CLI/session or agent-view path exposes them, use the CLI/session or agent-view path and record that the task-chip control was unavailable. If no path can apply the needed control, retain the abstract request in the child prompt and classify the result as `recommendation_only` only when its fallback is adequate; otherwise do not launch.
+
+## AO-035 Parallel GUI And Manual Handoff Projection
+
+Use `../parallel-gui-manual-handoff.md` when Claude Code is one surface in a cross-runtime parallel launch plan. This runtime-owned mapping projects Claude Code-specific surfaces into the portable result shape as follows:
+
+| Claude Code surface | Programmatic dispatch | Manual dispatch | Parent-visible child identifier | Progress observation | Cancellation | Result collection |
+| --- | --- | --- | --- | --- | --- | --- |
+| Agent-view row | Supported when the parent can open agent view with mapped dispatch defaults and submit each child prompt before the row starts. | Required when a human must select dispatch defaults, confirm permissions, or submit the row. | Returned or correlatable only when the row/session id, name, or status output is visible to the parent. | Supported when the row status or child status line is visible or queryable; otherwise manual. | Supported only when the row exposes a stop control; otherwise manual or unknown. | Supported when the row output can be read by the parent; otherwise manual transfer is required. |
+| Forked skill | Supported when skill frontmatter and invocation start a forked child with accepted model and effort controls. | Required when the human must select the skill, approve isolation, or confirm child controls. | Returned, correlatable, or unknown based on invocation output and visible child rows. | Supported when forked-child status is visible; unknown when only final parent text appears. | Supported only with an exposed child stop control. | Supported when the parent receives the forked result or can read the child output; otherwise manual. |
+| Background agent | Supported when the Agent surface launches an asynchronous child and returns a child or remote task id. | Required when the human must approve backgrounding, isolation, remote execution, or model controls. | Returned when the output includes an agent or task id; correlatable when only a name or output path is available. | Supported when status rows, output files, or telemetry can be inspected; otherwise manual. | Supported only when a child stop or cancel path exists. | Supported when the parent can await, read output, or inspect the retained worktree; otherwise manual. |
+| Desktop task chip | Not treated as programmatic dispatch unless a parent tool can click it under the user's authority and verify controls. | Supported as a prepared handoff when the human must click the chip. Because per-chip model and effort controls are not documented here, use another launch path when enforcement is required. | Pending user action until clicked; afterward returned, correlatable, or unknown based on the created session. | Manual by default unless the created session can be observed. | Manual by default unless the created session exposes cancellation. | Manual by default unless the created session is correlated and readable. |
+| CLI/session launch | Supported for a top-level child session when the parent launches the process with mapped controls before the child prompt. | Manual when the parent can only give the user command instructions or needs user approval before execution. | Returned or correlatable only when the runtime emits a session id, task id, row, output path, or chosen name. | Supported when the parent can monitor the process or associated child record. | Supported when the parent owns the process or runtime stop path; otherwise manual. | Supported for process output or a recorded child result; otherwise manual. |
+
+Claude Code should return `manually_required` when the parent prepares a task chip, agent-view row, forked skill, or background-agent instruction but the human still must click, choose controls, or approve. It should return `started_with_unknown_controls` when a child exists but the parent cannot verify whether requested model or effort controls were accepted, including cases where a configured child effort may differ from the applied effort. It should return `not_launched` when the available surface cannot apply required controls and the profile does not permit recommendation-only fallback.

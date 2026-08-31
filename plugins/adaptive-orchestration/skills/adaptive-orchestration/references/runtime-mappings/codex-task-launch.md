@@ -107,7 +107,7 @@ control_status:
 fallback_status: none | recommendation_only | unavailable | approval_required
 launch_result:
   child_task_id: <threadId or clientThreadId when created>
-  state: created | queued | not_launched | rejected
+  state: created | queued | manually_required | started_with_unknown_controls | not_launched | rejected
 next_required_action: none | ask_user | request_approval | pause_for_review | block
 ```
 
@@ -129,6 +129,20 @@ Codex has several parent or control-plane surfaces that can create or branch ses
 | GUI model picker and slash commands | Official docs expose `/model` and `/reasoning` for the current chat, and model picker behavior in Codex app or IDE composer. These are user-visible controls, not shared-policy fields. | If a human must choose a model or effort in the GUI, return `user_action_required` until the action is confirmed and current-session observation or user confirmation is fresh. |
 
 Forking or resuming a task is not a substitute for launch controls. If a fork or resume path cannot set or verify the requested abstract model tier or reasoning effort before the relevant turn, use AO-032 reconciliation: relaunch when a parent can create a new task with known adequate controls, ask the user when the GUI can establish the setting, or pause/block when unknown weaker controls are inadequate.
+
+## AO-035 Parallel GUI And Manual Handoff Projection
+
+Use `../parallel-gui-manual-handoff.md` when Codex is one surface in a cross-runtime parallel launch plan. This runtime-owned mapping projects Codex-specific surfaces into the portable result shape as follows:
+
+| Codex surface | Programmatic dispatch | Manual dispatch | Parent-visible child identifier | Progress observation | Cancellation | Result collection |
+| --- | --- | --- | --- | --- | --- | --- |
+| Codex app task creation | Supported when the parent can call the task-creation control with mapped model and thinking metadata before creation. | Required when the user must choose project, worktree, model, thinking, or approval controls in the app before launch. | Returned as ready for `threadId` and queued for `clientThreadId`; a queued handle is not valid for follow-up. | Supported after a ready `threadId`; queued handles require materialization first. | Supported only when the app control plane exposes stop or archive behavior for the ready task; otherwise manual or unknown. | Supported when the parent can read the ready task's output by `threadId`; otherwise manual. |
+| Codex subagent workflow | Supported for in-process parallel child work only when the runtime can spawn the subagent and apply or inherit adequate controls. | Not normally required unless a user must choose model/thinking or approve the spawn. | Correlatable only when the client exposes agent threads or source-kind filters; otherwise unknown. | Supported only when the client exposes child progress; otherwise the parent sees the merged result. | Unknown unless a per-child stop control exists. | Supported when the parent receives a distinct subagent result; otherwise treat it as inline review or merged guidance. |
+| Codex forked task | Supported when the parent can fork a ready task and, if needed, send mapped controls before the relevant follow-up turn. | Required when a human must choose GUI fork controls or approve isolation. | Returned as ready for same-directory forks and queued for worktree forks. | Supported only after a ready child id is available. | Supported only when the control plane exposes cancellation for the forked child. | Supported when the forked child output is readable by id. |
+| Codex SDK or app-server thread creation | Supported when the caller supplies model and effort-equivalent configuration before the run begins. | Manual only when the human must operate the host or confirm controls outside the caller. | Returned after successful thread creation; session identity may be correlatable but does not prove controls. | Supported when thread status/read APIs are available; otherwise unknown. | Supported only when the caller exposes a stop action for the child. | Supported when the caller can read the thread or run output. |
+| GUI model picker or composer handoff | Not programmatic from shared policy. | Required when the human must select controls before launch or correction. | Pending user action until the human creates or confirms the child. | Manual unless a ready child id is later reported. | Manual unless the created child exposes control-plane cancellation. | Manual unless the created child becomes readable to the parent. |
+
+Codex should return `manually_required` when the parent can only prepare instructions for a human to choose GUI controls or create the task. It should return `started_with_unknown_controls` when a child exists but the parent cannot verify whether model or thinking controls were accepted, and that uncertainty was explicitly allowed by the fallback policy. It should return `not_launched` when required controls are unavailable and the task's risk does not permit recommendation-only launch.
 
 ## Child Prompt Additions
 

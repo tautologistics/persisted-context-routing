@@ -10,6 +10,8 @@ Runtime-owned mapping examples may live under `references/runtime-mappings/` or 
 
 When a parent runtime can create a new task or session, read `references/launch-contract.md` before mapping provider values. Launch-time model and reasoning controls are the preferred enforcement path; post-launch adapters should report what happened rather than pretending they can change a child task's launch settings after it starts.
 
+When a runtime mapping covers GUI-visible parallel work, manual task chips, agent rows, subagents, forks, or background children, also read `references/parallel-gui-manual-handoff.md`. Keep concrete surface names, UI instructions, flags, aliases, fields, and identifiers in the runtime-owned mapping, then export only the normalized dispatch mode, control status, launch state, identifier visibility, progress observation, cancellation, result collection, and next action.
+
 ## Where Runtime-Specific Values Belong
 
 Configure provider-specific values in one of these runtime-owned locations:

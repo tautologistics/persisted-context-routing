@@ -75,6 +75,8 @@ Each mapping should state:
 
 If a runtime can only set model or effort at launch time, treat this contract as the primary enforcement path and use `references/runtime-adapter-contract.md` only for reporting what happened after the child task starts.
 
+When a launch directive is one child in a parallel GUI-visible or manual handoff plan, use `references/parallel-gui-manual-handoff.md` after this contract. That reference defines how the parent records programmatic dispatch, manual dispatch, parent-visible child identifiers, progress observation, cancellation, result collection, and normalized launch states across heterogeneous child surfaces.
+
 ## Child Prompt Requirements
 
 The child task prompt should include:
@@ -88,3 +90,16 @@ The child task prompt should include:
 - durable context update expectations.
 
 Do not put provider-specific values into the shared prompt template. A runtime-owned mapping may add concrete launch metadata beside the prompt when the destination runtime supports it.
+
+## Launch Result State Boundary
+
+Runtime-owned launch results must distinguish these normalized states when reporting child creation or prepared handoff back to shared orchestration:
+
+- `created`: a child was launched and is ready or correlatable under an accepted fallback.
+- `queued`: the runtime accepted launch but returned only a pending setup handle.
+- `manually_required`: a human must choose controls, click, confirm, approve, or otherwise dispatch before the child exists.
+- `started_with_unknown_controls`: a child appears to have started, but required model or effort control acceptance cannot be verified.
+- `not_launched`: prelaunch checks, fallback policy, missing authority, or unavailable controls prevented launch.
+- `rejected`: the runtime refused the dispatch request or selected controls.
+
+Use `references/parallel-gui-manual-handoff.md` for the full result shape. Schemas, audit persistence, approval gates, launch strategies, drift checks, and end-to-end scenarios remain separate follow-on responsibilities.

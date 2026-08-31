@@ -117,6 +117,8 @@ Report child task, background agent, forked skill or session, and GUI-created se
 
 For every child kind, the identifier entry records whether the parent receives a usable identifier immediately (`returned`), can later correlate one through a documented or observed path (`correlatable`), receives none (`not_returned`), or cannot establish the result (`unknown`). A queued or pending handle is not a ready child identifier.
 
+Use `references/parallel-gui-manual-handoff.md` when these facts must be turned into a parallel launch or manual handoff result. In particular, a pending human click or control choice is `manually_required`, not `queued`; a queued runtime setup handle is not a ready child; and a child that appears to have started without verified control acceptance must be reported separately from a fully created child.
+
 ## Freshness And Fallback
 
 Treat `fresh` evidence as scoped, not permanent. A probe becomes stale when its declared invalidator occurs, including a target, session, runtime-version, user-setting, or relevant elapsed-time change. A result with `missing` or `unknown` freshness cannot be upgraded by assumption.
@@ -133,6 +135,7 @@ The probe does not reconcile a specific running session with a requested profile
 ## Contract Boundaries
 
 - This contract precedes `references/launch-contract.md` and supplies its `launcher_capabilities` input in normalized form.
+- `references/parallel-gui-manual-handoff.md` consumes GUI/manual handoff, subagent, child-identifier, progress, cancellation, and result-collection facts when coordinating parallel child work.
 - `references/control-reconciliation.md` consumes current-session observation and in-session-control probe facts when an already-running session may not match the requested profile.
 - `references/runtime-adapter-contract.md` consumes runtime capability facts when applying a profile after launch; it does not turn a stale or unknown probe into enforcement.
 - `references/provider-mapping.md` owns the boundary between normalized results here and concrete runtime discovery details.

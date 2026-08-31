@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-035 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define parallel GUI and manual handoff semantics across Codex app task creation, Codex subagent workflows, Claude Code agent view, Claude Code forked skills/background agents, and Claude Code desktop task chips.
+- Start AO-020 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add a versioned runtime mapping schema that validates abstract tier coverage, effort coverage, fallback rules, refresh metadata, and host/account-specific overrides while keeping concrete runtime values outside shared policy.
 
 ## Later
 

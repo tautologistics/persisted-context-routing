@@ -161,7 +161,7 @@ Completion: `runtime-mappings/codex-managed-task.md` now maps Codex current-sess
 
 #### AO-035 - Define Parallel GUI And Manual Handoff Semantics
 
-Status: Open
+Status: Completed
 
 Define the cross-runtime behavior for launching parallel GUI-visible work when some runtimes expose programmable task creation and others expose human-clicked task chips or agent-view rows.
 
@@ -173,6 +173,8 @@ Acceptance criteria:
 - Defines the manual handoff prompt shape when a human must click a task chip or choose UI controls before launch.
 - Requires launch results to distinguish created, queued, manually-required, started-with-unknown-controls, not-launched, and rejected states.
 - Leaves schemas, audit persistence, approval gates, and end-to-end launch scenarios to their existing follow-on tasks unless this task exposes a necessary contract gap.
+
+Completion: `references/parallel-gui-manual-handoff.md` now defines portable parallel GUI/manual handoff semantics, including surface comparison dimensions, manual handoff prompt shape, normalized `created`, `queued`, `manually_required`, `started_with_unknown_controls`, `not_launched`, and `rejected` launch states, and separate progress observation, cancellation, result collection, and child-identifier reporting. Codex and Claude Code runtime-owned mappings project their concrete task creation, subagent, forked/background, agent-view, and task-chip surfaces into that normalized shape. `scripts/verify-parallel-gui-manual-handoff.mjs` provides the focused no-dispatch source check. AO-020 is now the next P1 task.
 
 #### AO-020 - Add Versioned Runtime Mapping Schema
 

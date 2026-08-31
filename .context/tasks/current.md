@@ -4,11 +4,11 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-035 - Define Parallel GUI And Manual Handoff Semantics
+### AO-020 - Add Versioned Runtime Mapping Schema
 
-Define the cross-runtime behavior for launching parallel GUI-visible work when some runtimes expose programmable task creation and others expose human-clicked task chips or agent-view rows. Compare Codex app task creation, Codex subagent workflows, Claude Code agent view, Claude Code forked skills/background agents, and Claude Code desktop task chips while preserving launch-time control enforcement and truthful launch-result states.
+Define a small schema for runtime-owned model/effort mappings so Codex, Claude Code, and later agents can share validation rules without sharing provider values. Validate abstract tier coverage, effort coverage, fallback rules, refresh metadata, and host/account-specific overrides.
 
-Dependencies: AO-018, AO-019, AO-032, AO-033, and AO-034.
+Dependencies: AO-009, AO-014 through AO-019, and AO-032 through AO-035.
 
 Priority: P1. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 

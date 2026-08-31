@@ -6,6 +6,8 @@ The contract is provider-neutral. It describes the shape of the adapter input an
 
 If a parent runtime can create a new task or session, use `references/launch-contract.md` before child-task creation. This runtime adapter contract records what an already-running task can apply, emulate, approval-gate, or decline after launch; it is not a substitute for launch-time model or reasoning controls.
 
+For parallel GUI-visible children or manual handoffs, use `references/parallel-gui-manual-handoff.md` before this post-launch adapter result. That contract records whether the child was created, queued, manually required, started with unknown controls, not launched, or rejected; this adapter records only the effective behavior once a current session or child is actually running.
+
 ## Conceptual Operation
 
 ```text

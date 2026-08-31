@@ -88,6 +88,17 @@ Codex supports subagent workflows by spawning specialized agents in parallel and
 
 When applying `delegation: implementation_plus_review`, Codex subagents may be a direct runtime path only when the current client/account/runtime can spawn and observe separate agent work with adequate controls. If that cannot be established, retain the existing inline-review fallback from the delegation prototype. Do not treat a subagent result as an independent review if the parent cannot verify that a distinct child ran or if the requested model/effort posture was required and remains unknown.
 
+## AO-035 Parallel And Manual Child Semantics
+
+Use `../parallel-gui-manual-handoff.md` when a running Codex task participates in a cross-runtime parallel launch plan or reports manual child handoff requirements. The managed-task mapping contributes these concrete facts to the normalized AO-035 shape:
+
+- Parent-created Codex tasks can be programmatically dispatched only by an outer parent/control plane that can set task-creation metadata before the child starts. A ready `threadId` maps to `launch_state: created`; a setup-only `clientThreadId` maps to `launch_state: queued`.
+- Codex subagent workflows are in-process parallel children. They count as programmatic dispatch only when the runtime can spawn the child and expose enough result or agent-thread evidence to distinguish that child from inline work. If the parent only receives a merged answer, result collection is supported for the parent turn but independent child identity remains unknown.
+- Forked Codex tasks are child branches, not automatic control changes. Same-directory forks with a returned child id map to `created`; worktree forks with only a queued client handle map to `queued`.
+- GUI model picker or composer control is a manual handoff unless a parent tool can perform it under the user's authority and verify the effect. Until the human confirms the action, the launch state is `manually_required` with `identifier_state: pending_user_action`.
+- If a child appears to have started but current model or reasoning controls cannot be verified and the fallback permits continuing, record `launch_state: started_with_unknown_controls`. Do not report it as `created` unless the required controls are known or the profile explicitly allows a recommendation-only fallback.
+- Progress observation, cancellation, and result collection must be recorded independently. A returned child id does not prove that progress is observable, cancellation is available, or final output can be collected without user help.
+
 ## Normalized Probe Facts For AO-034
 
 A Codex runtime probe can normalize the current evidence as follows; concrete names and fields stay in this file or the adapter that produced them:
