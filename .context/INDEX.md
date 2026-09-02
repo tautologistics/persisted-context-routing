@@ -6,7 +6,7 @@ Top-level context files may act as hubs. If a hub links to breakout files, read 
 
 ## Standing Handoff Rule
 
-Meaning of "launch next", "start next", and equivalent short requests after completing a task.
+Meaning of "launch next", "start next", and equivalent short requests after completing a task, including the per-runtime step-6 launch mechanism (Codex task/worktree vs Claude Code task chip).
 
 -> launch-next.md
 
