@@ -4,6 +4,26 @@ This runtime-owned mapping adapts a launch directive into Claude Code task or se
 
 Refresh this mapping against current Claude Code documentation and the user's installed version before using it, because model aliases, effort levels, skill frontmatter, subagent schemas, hook fields, and UI task controls can change. This mapping was refreshed on 2026-08-30 against the Claude Code CLI reference, model configuration, interactive mode, skills, subagents, hooks, status line, monitoring, permissions, Agent SDK tool schema, agent-view documentation, and desktop task-chip documentation. The documented CLI exposes `--model` for a session and `--effort` for a single session; `claude agents` exposes `--model` and `--effort` as dispatch defaults for sessions launched from agent view; agent view also documents `/model <name>` in the dispatch input for subsequent sessions. Desktop documentation says a task chip starts a new session with its own worktree, but it does not document per-chip model or effort fields. A local Claude Code 2.1.236 check on 2026-08-30 confirmed `--model`, `--effort`, `--agent`, `--bg`/`--background`, `--worktree`, `--fork-session`, and `claude agents --model/--effort/--agent` help output without dispatching a session; that local help listed `low`, `medium`, `high`, `xhigh`, and `max` effort values, so launchers must still check the target installation before using newer documented values.
 
+## Runtime Mapping Schema Conformance
+
+This mapping conforms to `../runtime-mapping-schema.md`. A launcher must pass this block through `scripts/verify-runtime-mapping-schema.mjs` before using the mapping as a launch-control source.
+
+```yaml
+# runtime-mapping-conformance
+runtime_mapping_schema_version: 1
+refresh_metadata:
+  last_refreshed: 2026-08-30
+  sources:
+    - Claude Code CLI reference, model configuration, interactive mode, skills, subagents, hooks, status line, monitoring, and permissions documentation
+    - Agent SDK tool schema, agent-view documentation, and desktop task-chip documentation
+    - Local Claude Code 2.1.236 help-output check for launch and effort flags
+  drift_review: Model aliases, effort levels, skill and subagent schemas, hook fields, and UI task controls change between versions; re-verify against the installed version before a version-sensitive launch.
+model_tier_coverage: [small, standard, strong, frontier]
+reasoning_effort_coverage: [low, medium, high]
+fallback_rules: Defined in "Creation Policy", "Current-Session Observation And In-Session Correction", and "Fallback And Result Record"; the abstract execution_profile is preserved, pending gates are approval_required, rejected pairs are recorded as rejected, and missing required mappings fail validation before launch.
+host_account_overrides: supported
+```
+
 ## Runtime Scope
 
 Claude Code launch surfaces can expose model and effort selection before a child session starts. Current documentation describes:

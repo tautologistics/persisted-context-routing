@@ -174,11 +174,11 @@ Acceptance criteria:
 - Requires launch results to distinguish created, queued, manually-required, started-with-unknown-controls, not-launched, and rejected states.
 - Leaves schemas, audit persistence, approval gates, and end-to-end launch scenarios to their existing follow-on tasks unless this task exposes a necessary contract gap.
 
-Completion: `references/parallel-gui-manual-handoff.md` now defines portable parallel GUI/manual handoff semantics, including surface comparison dimensions, manual handoff prompt shape, normalized `created`, `queued`, `manually_required`, `started_with_unknown_controls`, `not_launched`, and `rejected` launch states, and separate progress observation, cancellation, result collection, and child-identifier reporting. Codex and Claude Code runtime-owned mappings project their concrete task creation, subagent, forked/background, agent-view, and task-chip surfaces into that normalized shape. `scripts/verify-parallel-gui-manual-handoff.mjs` provides the focused no-dispatch source check. AO-020 is now the next P1 task.
+Completion: `references/parallel-gui-manual-handoff.md` now defines portable parallel GUI/manual handoff semantics, including surface comparison dimensions, manual handoff prompt shape, normalized `created`, `queued`, `manually_required`, `started_with_unknown_controls`, `not_launched`, and `rejected` launch states, and separate progress observation, cancellation, result collection, and child-identifier reporting. Codex and Claude Code runtime-owned mappings project their concrete task creation, subagent, forked/background, agent-view, and task-chip surfaces into that normalized shape. `scripts/verify-parallel-gui-manual-handoff.mjs` provides the focused no-dispatch source check. AO-020 is now Completed; AO-021 is the next P1 task.
 
 #### AO-020 - Add Versioned Runtime Mapping Schema
 
-Status: Open
+Status: Completed
 
 Define a small schema for runtime-owned model/effort mappings so Codex, Claude Code, and later agents can share validation rules without sharing provider values.
 
@@ -188,6 +188,8 @@ Acceptance criteria:
 - Concrete model names and flags remain in runtime mapping files.
 - Missing required mappings fail validation before launch.
 - Schema supports host/account-specific overrides without changing shared policy.
+
+Completion: `references/runtime-mapping-schema.md` defines schema version 1: a `# runtime-mapping-conformance` block that every runtime mapping embeds, requiring a supported integer schema version, `refresh_metadata` (`last_refreshed` date, at least one `sources` entry, `drift_review`), exact abstract coverage of `model_tier` (`small|standard|strong|frontier`) and `reasoning_effort` (`low|medium|high`), a `fallback_rules` pointer, and a `host_account_overrides` declaration. Host/account differences are expressed as separate override files that may replace concrete values or narrow `frontier` but must not rename abstract tiers/efforts, change fallback semantics, or move concrete values into shared policy. `codex-task-launch.md` and `claude-code-task-launch.md` now carry conforming blocks. `scripts/verify-runtime-mapping-schema.mjs` validates both mappings offline, checks the schema reference stays provider-neutral, and runs negative self-test fixtures proving a missing tier, missing effort, absent fallback rules, or absent refresh metadata each fail validation before launch. AO-021 is now the next P1 task.
 
 #### AO-021 - Add Child Prompt Compiler
 

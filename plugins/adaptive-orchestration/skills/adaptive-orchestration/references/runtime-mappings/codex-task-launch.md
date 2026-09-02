@@ -6,6 +6,25 @@ Refresh this mapping against the current Codex host before using it, because ava
 
 This mapping was refreshed on 2026-08-30 against official Codex documentation for developer slash commands, app-server, SDK thread creation, subagents, hooks, and changelog model-switching notes, plus the active Codex app task-control schema exposed to this session.
 
+## Runtime Mapping Schema Conformance
+
+This mapping conforms to `../runtime-mapping-schema.md`. A launcher must pass this block through `scripts/verify-runtime-mapping-schema.mjs` before using the mapping as a launch-control source.
+
+```yaml
+# runtime-mapping-conformance
+runtime_mapping_schema_version: 1
+refresh_metadata:
+  last_refreshed: 2026-08-30
+  sources:
+    - Official Codex documentation for developer slash commands, app-server, SDK thread creation, subagents, hooks, and changelog model-switching notes
+    - Active Codex app task-control schema exposed to this session
+  drift_review: Available models and supported reasoning efforts change by host and account; re-verify model names and thinking values against the active host before a version-sensitive launch.
+model_tier_coverage: [small, standard, strong, frontier]
+reasoning_effort_coverage: [low, medium, high]
+fallback_rules: Defined in "Creation Policy" and "Fallback And Result Record"; the abstract execution_profile is preserved, pending gates are approval_required, rejected pairs are recorded as rejected, and missing required mappings fail validation before launch.
+host_account_overrides: supported
+```
+
 ## Runtime Scope
 
 This mapping assumes a parent Codex task can create a new Codex task with:
