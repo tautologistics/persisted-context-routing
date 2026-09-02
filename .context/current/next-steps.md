@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-021 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add a portable child prompt compiler that turns a launch directive into a child task prompt (objective, scope, routed context boundary, selected abstract profile, verification, escalation, durable persistence) without duplicating concrete model/effort metadata and with fallback disclosure when launch controls are unavailable.
+- Start AO-022 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add the durable, compact launch result and audit record (requested abstract profile, mapped runtime controls, fallback status, child task identifier, next action) that flags requested-vs-launched mismatches and supports post-launch reassessment, without storing raw transcripts or provider telemetry.
 
 ## Later
 

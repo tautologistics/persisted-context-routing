@@ -301,7 +301,7 @@ For agent view, `model_tier` and `reasoning_effort` are `mapped` only when the l
 
 ## Child Prompt Additions
 
-The child prompt should carry the abstract profile, routed context boundary, verification requirements, escalation boundaries, and durable context expectations. Concrete Claude Code model aliases and effort values should be applied through task-chip or CLI launch controls whenever available.
+Compile the child prompt with `../child-prompt-compiler.md`; this mapping does not fork the prompt structure. The compiled prompt carries the abstract profile, routed context boundary, verification requirements, escalation boundaries, durable context expectations, and the launch-control disclosure. Concrete Claude Code model aliases and effort values are applied through task-chip, agent-view, or CLI launch controls whenever available, not embedded in that prompt. When this mapping records a control as `recommendation_only` or `unavailable`, the compiler adds the fallback disclosure for it.
 
 ## AO-014 Fixture Projections
 

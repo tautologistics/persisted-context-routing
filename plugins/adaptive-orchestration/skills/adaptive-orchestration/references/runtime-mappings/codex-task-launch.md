@@ -165,7 +165,7 @@ Codex should return `manually_required` when the parent can only prepare instruc
 
 ## Child Prompt Additions
 
-The child prompt should include the abstract `execution_profile`, routed context boundary, verification requirements, escalation boundaries, and durable context expectations. The concrete Codex `model` and `thinking` values should be sent through launch metadata when available, not embedded as shared policy.
+Compile the child prompt with `../child-prompt-compiler.md`; this mapping does not fork the prompt structure. The compiled prompt carries the abstract `execution_profile`, routed context boundary, verification requirements, escalation boundaries, durable context expectations, and the launch-control disclosure. The concrete Codex `model` and `thinking` values are sent through task-creation metadata when available, not embedded in that prompt. When this mapping records a control as `recommendation_only` or `unavailable`, the compiler adds the fallback disclosure for it.
 
 ## AO-014 Fixture Projections
 

@@ -193,7 +193,7 @@ Completion: `references/runtime-mapping-schema.md` defines schema version 1: a `
 
 #### AO-021 - Add Child Prompt Compiler
 
-Status: Open
+Status: Completed
 
 Create a reusable prompt template or compiler that turns a launch directive into a child task prompt.
 
@@ -203,6 +203,8 @@ Acceptance criteria:
 - Prompt does not duplicate concrete model or effort metadata when those are sent through launch controls.
 - Prompt includes fallback disclosure when launch controls are unavailable.
 - Prompt is portable across Codex and Claude Code.
+
+Completion: `references/child-prompt-compiler.md` defines the single provider-neutral `compile_child_prompt(launch_directive) -> child_task_prompt` operation: ordered Objective, Scope, Routed context boundary, Selected execution profile (every abstract field verbatim), Verification, Escalation, Durable persistence, and Launch controls sections, using abstract values only. When `model_tier`, `reasoning_effort`, and `delegation` are all `mapped` the prompt states the controls rode through pre-dispatch metadata and does not restate concrete values; when any control is `recommendation_only`/`unavailable` the compiler adds a mandatory "not enforced through launch controls" fallback disclosure, and `approval_required` adds a gated-action stop. The Codex and Claude Code mappings' "Child Prompt Additions" now point at the compiler instead of forking the prompt shape. `scripts/verify-child-prompt-compiler.mjs` checks the contract, provider neutrality across shared-core files, the runtime-mapping pointers, and negative self-tests proving a missing section, mapped-control metadata leakage, and an absent fallback disclosure each fail validation. AO-022 (launch result and audit record) is now the next P1 task.
 
 #### AO-022 - Add Launch Result And Audit Record
 
