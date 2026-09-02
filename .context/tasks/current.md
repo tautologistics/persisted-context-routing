@@ -4,16 +4,17 @@ Use this file for open, in-progress, blocked, and soon actionable context-level 
 
 ## Open
 
-### AO-022 - Add Launch Result And Audit Record
+### AO-023 - Add Launch Approval Gates
 
-Define the durable, compact record produced after launch so the parent can verify what was requested, mapped, launched, or blocked: requested abstract profile, mapped runtime controls, fallback status, child task identifier, and next action; no raw transcripts or provider telemetry unless synthesized; flag requested-vs-launched mismatches; support post-launch reassessment when the child reports a launch-control gap.
+Define approval behavior before launching high-cost, frontier, irreversible, public, credentialed, destructive, or otherwise high-consequence child tasks: approval gates run before child task creation, integrate with `human_gate`, `request_approval`, and `pause_for_review`, keep runtime-specific approval mechanics in mappings/adapters, and block launch when denied or unavailable approval would leave an unsafe fallback.
 
-Dependencies: AO-014 through AO-021.
+Dependencies: AO-014 through AO-022.
 
 Priority: P1. Full launch-enforcement backlog: `.context/topics/adaptive-orchestration/launch-enforcement.md`.
 
 ## Recently Completed
 
+- AO-022 - Added the durable launch result and audit record (`references/launch-result-record.md`): `record_launch_result(launch_directive, runtime_launch_result) -> launch_result_record` (`launch_result_record/v1`) carrying the abstract `requested_profile` (never mutated), `mapped_controls` statuses, `fallback_status`, the normalized `launch_state`, `child_identifier`, a `control_mismatch` block, and the 5-value `next_required_action`. Concrete runtime values are referenced only via an opaque `runtime_value_ref`; the runtime mapping supplies abstract `launched_tier`/`launched_effort` so a requested-vs-launched mismatch is always flagged. A running child cannot repair its own controls: a child-reported gap drives `post_launch_reassessment.parent_action` (`reassess|relaunch|pause_for_review|block`) per `control-reconciliation.md`/`reassessment.md`. Persistence is synthesized-only: raw transcripts always excluded, telemetry excluded unless a typed `durable_context_refs` entry. Both launch mappings' result-record sections now point at the shared record. `scripts/verify-launch-result-record.mjs` self-tests that a missing required field, an unflagged mismatch, and embedded raw transcript/telemetry each fail validation.
 - AO-021 - Added the provider-neutral child prompt compiler (`references/child-prompt-compiler.md`): `compile_child_prompt(launch_directive) -> child_task_prompt` with ordered Objective/Scope/Routed context boundary/Selected execution profile/Verification/Escalation/Durable persistence/Launch controls sections in abstract values only; mapped controls are not restated as concrete metadata, non-`mapped` controls get a mandatory "not enforced through launch controls" fallback disclosure. Both runtime mappings' "Child Prompt Additions" point at the compiler. `scripts/verify-child-prompt-compiler.mjs` self-tests that a missing section, mapped-control metadata leakage, and an absent fallback disclosure each fail validation.
 - AO-020 - Added the versioned runtime mapping schema (`references/runtime-mapping-schema.md`, schema version 1), conforming blocks in the Codex and Claude Code launch mappings, and `scripts/verify-runtime-mapping-schema.mjs` with negative self-tests proving missing tier/effort/fallback/refresh-metadata each fail validation before launch.
 

@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-022 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add the durable, compact launch result and audit record (requested abstract profile, mapped runtime controls, fallback status, child task identifier, next action) that flags requested-vs-launched mismatches and supports post-launch reassessment, without storing raw transcripts or provider telemetry.
+- Start AO-023 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add launch approval gates that run before child task creation, integrate with `human_gate`, `request_approval`, and `pause_for_review`, keep runtime-specific approval mechanics in mappings/adapters, and block launch when denied or unavailable approval would leave an unsafe fallback.
 
 ## Later
 

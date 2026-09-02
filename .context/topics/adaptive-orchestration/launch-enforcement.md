@@ -208,7 +208,7 @@ Completion: `references/child-prompt-compiler.md` defines the single provider-ne
 
 #### AO-022 - Add Launch Result And Audit Record
 
-Status: Open
+Status: Completed
 
 Define the durable, compact record produced after launch so the parent can verify what was requested, mapped, launched, or blocked.
 
@@ -218,6 +218,8 @@ Acceptance criteria:
 - Omits raw transcripts and provider telemetry unless synthesized into durable context.
 - Flags mismatches between requested and launched model/effort controls.
 - Supports post-launch reassessment if the child reports a launch-control gap.
+
+Completion: `references/launch-result-record.md` defines the provider-neutral `record_launch_result(launch_directive, runtime_launch_result) -> launch_result_record`. The `launch_result_record/v1` shape carries the abstract `requested_profile` (never mutated), `mapped_controls` for `model_tier`/`reasoning_effort`/`delegation` with status in `mapped|recommendation_only|approval_required|unavailable|rejected`, `fallback_status`, the normalized `launch_state` (`created|queued|manually_required|started_with_unknown_controls|not_launched|rejected`), `child_identifier`, a `control_mismatch` block, and `next_required_action` in `none|ask_user|request_approval|pause_for_review|block`. Concrete runtime values are never enumerated; they are referenced only through an opaque `runtime_value_ref`, and the runtime mapping supplies an abstract `launched_tier`/`launched_effort` read-back so a requested-vs-launched mismatch is always flagged. A running child cannot repair its own launch controls: a child-reported gap sets `post_launch_reassessment` with `parent_action` in `reassess|relaunch|pause_for_review|block`, consistent with `control-reconciliation.md` and `reassessment.md` (relaunch stays a parent-side runtime action, not a new `next_required_action` value). Persistence stays synthesized-only per `project-context-handoff.md`: `excluded.raw_transcripts` is always `excluded`, provider telemetry is `excluded_unless_synthesized`, and any derived fact is a typed `durable_context_refs` entry. The Codex and Claude Code launch mappings' result-record sections now point at the shared record. `scripts/verify-launch-result-record.mjs` checks the contract, provider neutrality across shared-core files, the runtime-mapping pointers, and negative self-tests proving a missing required field, an unflagged requested-vs-launched mismatch, and embedded raw transcript/telemetry each fail validation. Observed and reconciled: `next_required_action` is a 5-value set in `launch-contract.md` and the runtime result blocks, while `parallel-gui-manual-handoff.md` adds `relaunch` to its own `parallel_launch_result.next_required_action`; the audit record keeps the 5-value set and carries relaunch under `post_launch_reassessment.parent_action`. AO-023 (launch approval gates) is now the next P1 task.
 
 #### AO-023 - Add Launch Approval Gates
 

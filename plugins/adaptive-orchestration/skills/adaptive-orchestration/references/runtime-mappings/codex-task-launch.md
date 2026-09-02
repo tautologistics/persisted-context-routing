@@ -110,6 +110,8 @@ The launch result is either a ready child `threadId` or a queued `clientThreadId
 
 ### Fallback And Result Record
 
+This runtime-owned result projects into the shared durable audit record in `../launch-result-record.md`; the abstract profile, control statuses, fallback status, child identifier, and next action are recorded there without the concrete `model` and `thinking` values.
+
 The parent records a compact runtime-owned result after every launch decision:
 
 ```yaml

@@ -190,6 +190,8 @@ The current mapping applies `small -> haiku`, `standard -> sonnet`, and `strong 
 
 ### Fallback And Result Record
 
+This runtime-owned result projects into the shared durable audit record in `../launch-result-record.md`; the abstract profile, control statuses, fallback status, child identifier, and next action are recorded there without the concrete model alias and effort values.
+
 The parent records a compact runtime-owned result after every launch decision:
 
 ```yaml
@@ -269,6 +271,8 @@ For adaptive orchestration, classify the desktop task-chip path as:
 If a future Claude Code desktop version exposes task-chip model or effort controls, a runtime-owned adapter may mark them `mapped` only after it records the observed control labels and verifies that the selected values apply before the chip creates the child session. Until then, the safe AO-018 behavior is to treat task chips as session-creation UI only and use the documented agent-view or CLI path for enforced model and effort selection.
 
 ### UI Result Record
+
+This UI result also projects into the shared durable audit record in `../launch-result-record.md`; only the abstract profile, control statuses, fallback status, child identifier, and next action are recorded there, not the concrete UI surface labels or model and effort values.
 
 The parent records a compact runtime-owned result after every agent-view or task-chip launch decision:
 
