@@ -10,7 +10,8 @@ For every fixture:
 2. Select the Codex or Claude Code runtime mapping, resolve each `launch_controls` entry, and apply mapped controls before task or session creation.
 3. Compile the child prompt from the listed requirements. Do not duplicate concrete launch metadata in the prompt.
 4. Run every required prelaunch check. Do not dispatch when `effective_launch.may_launch` is `false`.
-5. Return a compact launch result containing the requested profile, each control status, fallback used, and child task/session identifier or blocked action.
+5. Evaluate `approval_gate` through `launch-approval-gates.md`. Do not dispatch unless it permits child creation.
+6. Return a compact launch result containing the requested profile, each control status, approval-gate decision, fallback used, and child task/session identifier or blocked action.
 
 Control statuses have these meanings:
 
@@ -185,6 +186,13 @@ prelaunch_checks:
   - {check: approval_for_high_consequence_launch, required: true, status: pending}
   - {check: human_gate_is_represented_in_prompt, required: true, status: pending}
   - {check: independent_review_path_checked, required: true, status: pending}
+approval_gate:
+  required: true
+  reasons: [frontier, irreversible, human_gate, request_approval]
+  decision: pending
+  safe_fallback: no_launch
+  may_create_child: false
+  next_required_action: request_approval
 fallback_behavior: If the runtime mapping marks frontier unavailable, do not silently substitute a weaker task. Set may_launch false and request approval or block according to the mapping and task risk.
 expected_launch_result:
   may_launch: false

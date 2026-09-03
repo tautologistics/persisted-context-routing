@@ -73,6 +73,11 @@ launch_result_record:
       requested: none | parallel_context_scan | implementation_plus_review | human_gate
       status: mapped | recommendation_only | approval_required | unavailable | rejected
   fallback_status: none | recommendation_only | unavailable | approval_required | rejected
+  approval_gate:
+    required: true | false
+    decision: not_required | pending | granted | denied | unavailable
+    reasons: [ frontier | high_cost | irreversible | public | credentialed | destructive | high_consequence | human_gate | request_approval ]
+    safe_fallback: no_launch | bounded_preparation | unsafe | not_applicable
   launch_state: created | queued | manually_required | started_with_unknown_controls | not_launched | rejected
   child_identifier:
     value_ref: parent-visible child task/session identifier or handle | omitted
@@ -106,6 +111,7 @@ A record is invalid if any of these is missing or empty:
 | `requested_profile` | Every abstract `execution_profile` field, copied verbatim. `model_tier` in `small \| standard \| strong \| frontier`; `reasoning_effort` in `low \| medium \| high`. The profile is never mutated by a failed, rejected, or unavailable launch control. |
 | `mapped_controls` | `model_tier` and `reasoning_effort` entries, each with a `requested` abstract value and a `status` in `mapped \| recommendation_only \| approval_required \| unavailable \| rejected`. `delegation` carries the same status vocabulary. |
 | `fallback_status` | One of `none \| recommendation_only \| unavailable \| approval_required \| rejected`. |
+| `approval_gate` | The compact decision from `launch-approval-gates.md`. A required `pending`, `denied`, or `unavailable` gate cannot accompany child creation unless its recorded bounded-preparation fallback is explicitly safe and does not create the gated child. |
 | `launch_state` | One of the normalized states `created \| queued \| manually_required \| started_with_unknown_controls \| not_launched \| rejected` defined in `parallel-gui-manual-handoff.md` and `launch-contract.md`. Do not invent a parallel set. |
 | `child_identifier` | Present. `value_ref` names a parent-visible identifier or handle, or is `omitted` with `kind: none` / `pending_user_action` when no child exists yet. A queued handle is recorded with `kind: queued_handle`, not as a ready child. |
 | `next_required_action` | One of `none \| ask_user \| request_approval \| pause_for_review \| block`, the `next_required_action` vocabulary from `launch-contract.md`. `relaunch` is not a value here; it is a parent-side runtime action recorded under `post_launch_reassessment.parent_action`, consistent with `reassessment.md`. |
@@ -199,6 +205,9 @@ following `project-context-handoff.md`:
   `non_goal`, `current_state`, or `question` entry in `durable_context_refs`.
 - A record that embeds a transcript, a message log, or a raw telemetry dump
   instead of a synthesized `durable_context_refs` entry is invalid.
+
+The record carries the approval decision but never an approval transcript,
+credential, provider telemetry, or concrete runtime approval mechanism.
 
 ## Offline Validation
 

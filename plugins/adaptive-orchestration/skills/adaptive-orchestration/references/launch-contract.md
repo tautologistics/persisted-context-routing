@@ -45,6 +45,13 @@ prelaunch_checks:
   - check: provider-neutral check name
     required: true | false
     status: passed | pending | failed | unavailable
+approval_gate:
+  required: true | false
+  reasons: [ frontier | high_cost | irreversible | public | credentialed | destructive | high_consequence | human_gate | request_approval ]
+  decision: not_required | pending | granted | denied | unavailable
+  safe_fallback: no_launch | bounded_preparation | unsafe | not_applicable
+  may_create_child: true | false
+  next_required_action: none | request_approval | pause_for_review | block
 effective_launch:
   may_launch: true | false
   next_required_action: none | ask_user | request_approval | pause_for_review | block
@@ -58,6 +65,8 @@ Rules:
 - Map `model_tier` and `reasoning_effort` before creating the child task whenever the launcher has authority and controls to do so.
 - Do not ask the child task to "switch" models after launch as a substitute for a launch control. If launch control is unavailable, record `recommendation_only` or `unavailable` and decide whether the task may still proceed.
 - For `frontier`, high-consequence, high-ambiguity, irreversible, or repeatedly failing work, do not launch automatically under weaker controls unless project rules or the user explicitly accept the fallback.
+- Evaluate `approval_gate` through `launch-approval-gates.md` after capability and ordinary prelaunch checks, but before task creation, queued setup, or a manual-dispatch handoff. A required gate must be `granted` and `may_create_child: true`; a child prompt, pending approval, or pause for review is not launch authorization.
+- When approval is denied or unavailable, do not create the child whenever the fallback is unsafe. A bounded-preparation fallback is allowed only when it has no gated side effect and remains separate from child creation.
 - Include the abstract profile in the child task prompt even when launch controls are mapped successfully, so the child can verify the intended posture and report runtime gaps.
 - Preserve `persistence_policy: durable_updates_only`; child prompts should ask for synthesized durable findings, decisions, issues, actions, non-goals, current-state changes, or questions, not raw transcripts.
 
@@ -102,4 +111,4 @@ Runtime-owned launch results must distinguish these normalized states when repor
 - `not_launched`: prelaunch checks, fallback policy, missing authority, or unavailable controls prevented launch.
 - `rejected`: the runtime refused the dispatch request or selected controls.
 
-Use `references/parallel-gui-manual-handoff.md` for the full result shape. Schemas, audit persistence, approval gates, launch strategies, drift checks, and end-to-end scenarios remain separate follow-on responsibilities.
+Use `references/parallel-gui-manual-handoff.md` for the full result shape. Schemas, audit persistence, launch strategies, drift checks, and end-to-end scenarios remain separate follow-on responsibilities.

@@ -167,10 +167,11 @@ The parent supplies:
 Before dispatch, the parent must:
 
 1. Confirm that `effective_launch.may_launch` is `true`.
-2. Confirm that the requested tier and effort have entries in the table above and that both controls have status `mapped`.
-3. Confirm that the installed Claude Code CLI exposes `--model` and `--effort`, and that the selected model supports the requested effort. If the CLI rejects the effort, it must report the effective fallback rather than infer that the request succeeded.
-4. Confirm that `child_task_prompt` contains the portable sections required by `references/launch-directive-fixtures.md`: Objective, Scope, Routed context boundary, Selected execution profile, Verification, Escalation, and Durable persistence.
-5. Keep concrete launch values out of that prompt. They are command-line launch metadata, not child instructions.
+2. Normalize this runtime's approval mechanism through `../launch-approval-gates.md` and confirm that `approval_gate.may_create_child` is `true`. A pending, denied, or unavailable required gate does not permit session creation; use its `request_approval`, `pause_for_review`, or `block` result instead.
+3. Confirm that the requested tier and effort have entries in the table above and that both controls have status `mapped`.
+4. Confirm that the installed Claude Code CLI exposes `--model` and `--effort`, and that the selected model supports the requested effort. If the CLI rejects the effort, it must report the effective fallback rather than infer that the request succeeded.
+5. Confirm that `child_task_prompt` contains the portable sections required by `references/launch-directive-fixtures.md`: Objective, Scope, Routed context boundary, Selected execution profile, Verification, Escalation, and Durable persistence.
+6. Keep concrete launch values out of that prompt. They are command-line launch metadata, not child instructions.
 
 ### Mapped CLI Invocation
 
@@ -190,7 +191,7 @@ The current mapping applies `small -> haiku`, `standard -> sonnet`, and `strong 
 
 ### Fallback And Result Record
 
-This runtime-owned result projects into the shared durable audit record in `../launch-result-record.md`; the abstract profile, control statuses, fallback status, child identifier, and next action are recorded there without the concrete model alias and effort values.
+This runtime-owned result projects into the shared durable audit record in `../launch-result-record.md`; the abstract profile, control statuses, approval-gate decision, fallback status, child identifier, and next action are recorded there without the concrete model alias and effort values. This mapping owns its concrete approval mechanics and projects only the normalized result from `../launch-approval-gates.md`.
 
 The parent records a compact runtime-owned result after every launch decision:
 

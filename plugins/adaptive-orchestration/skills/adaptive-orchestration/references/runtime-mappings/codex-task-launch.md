@@ -79,9 +79,10 @@ The parent supplies:
 Before dispatch, the parent must:
 
 1. Confirm that `effective_launch.may_launch` is `true`.
-2. Confirm that the requested tier and effort have entries in the table above and that both controls have status `mapped`.
-3. Confirm that `child_task_prompt` contains the portable sections required by `references/launch-directive-fixtures.md`: Objective, Scope, Routed context boundary, Selected execution profile, Verification, Escalation, and Durable persistence.
-4. Keep concrete launch values out of that prompt. They are task-creation metadata, not child instructions.
+2. Normalize this runtime's approval mechanism through `../launch-approval-gates.md` and confirm that `approval_gate.may_create_child` is `true`. A pending, denied, or unavailable required gate does not permit task creation; use its `request_approval`, `pause_for_review`, or `block` result instead.
+3. Confirm that the requested tier and effort have entries in the table above and that both controls have status `mapped`.
+4. Confirm that `child_task_prompt` contains the portable sections required by `references/launch-directive-fixtures.md`: Objective, Scope, Routed context boundary, Selected execution profile, Verification, Escalation, and Durable persistence.
+5. Keep concrete launch values out of that prompt. They are task-creation metadata, not child instructions.
 
 When the parent is creating repository work in a worktree, omit `startingState` unless the user explicitly selected a different ref. That starts the child from the saved project's default branch. The caller must first resolve a project target that is a Git repository; use a projectless target only for non-repository work.
 
@@ -110,7 +111,7 @@ The launch result is either a ready child `threadId` or a queued `clientThreadId
 
 ### Fallback And Result Record
 
-This runtime-owned result projects into the shared durable audit record in `../launch-result-record.md`; the abstract profile, control statuses, fallback status, child identifier, and next action are recorded there without the concrete `model` and `thinking` values.
+This runtime-owned result projects into the shared durable audit record in `../launch-result-record.md`; the abstract profile, control statuses, approval-gate decision, fallback status, child identifier, and next action are recorded there without the concrete `model` and `thinking` values. This mapping owns its concrete approval mechanics and projects only the normalized result from `../launch-approval-gates.md`.
 
 The parent records a compact runtime-owned result after every launch decision:
 

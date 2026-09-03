@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-023 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add launch approval gates that run before child task creation, integrate with `human_gate`, `request_approval`, and `pause_for_review`, keep runtime-specific approval mechanics in mappings/adapters, and block launch when denied or unavailable approval would leave an unsafe fallback.
+- Start AO-024 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: map `delegation: parallel_context_scan` to bounded, independent read-only child work or a sequential fallback, then reconcile results before any write or conclusion.
 
 ## Later
 

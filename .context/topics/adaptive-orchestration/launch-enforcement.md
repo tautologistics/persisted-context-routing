@@ -223,7 +223,7 @@ Completion: `references/launch-result-record.md` defines the provider-neutral `r
 
 #### AO-023 - Add Launch Approval Gates
 
-Status: Open
+Status: Completed
 
 Define approval behavior before launching high-cost, frontier, irreversible, public, credentialed, destructive, or otherwise high-consequence child tasks.
 
@@ -233,6 +233,8 @@ Acceptance criteria:
 - Approval requirements integrate with `human_gate`, `request_approval`, and `pause_for_review`.
 - Runtime-specific approval mechanics stay in mappings or adapters.
 - Denied or unavailable approval blocks launch when the fallback would be unsafe.
+
+Completion: `references/launch-approval-gates.md` defines a provider-neutral pre-creation gate after capability and ordinary prelaunch checks. It requires explicit approval for frontier, high-cost, irreversible, public, credentialed, destructive, or other high-consequence launches and for `human_gate`/`request_approval`; pending approval requests approval, while denied or unavailable approval blocks when no safe no-launch or bounded-preparation fallback exists. The launch contract, fixtures, child-launch mappings, and audit record consume the normalized decision; concrete mechanics remain runtime-owned. `scripts/verify-launch-approval-gates.mjs` checks provider neutrality, runtime-mapping pointers, and negative gate data, unsafe fallback, and concrete-runtime leakage cases. AO-024 is now the next P1 task.
 
 ### P1 - Delegation And Multi-Task Launch
 
