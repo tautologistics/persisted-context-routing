@@ -172,6 +172,12 @@ Use `../parallel-context-scan-launch.md` before creating more than one scan chil
 
 When parallel dispatch is supported, collect each ready child result by its returned identifier; materialize a queued child before collection. If parallel dispatch is unavailable, run the same focused scans sequentially only when the loss is latency alone. The parent reconciles all collected results before editing, concluding, merging, or taking a dependent action. Concrete task creation, result-reading, and child identifiers remain in this mapping; they do not grant scan children write authority.
 
+## AO-025 Implementation-Plus-Review Projection
+
+Use `../implementation-plus-review-launch.md` for `implementation_plus_review`. When a fresh runtime probe establishes that this parent can create, observe, and collect two distinct child tasks with adequate controls, create the implementer first after its own `../launch-approval-gates.md` decision permits it. Reconcile the implementation result into bounded changed surfaces, verification evidence, known gaps, and review questions before creating the separate reviewer. Give the reviewer its own abstract review profile and `../child-prompt-compiler.md` output; the reviewer is read-only and cannot commit, merge, push, approve, or alter the implementation.
+
+Evaluate the reviewer approval gate independently; the implementer gate does not authorize reviewer creation, a broader review scope, or relaunch. Collect and reconcile the reviewer result before any commit, merge, push, or other required dependent side effect. If distinct reviewer dispatch, collection, or adequate controls are unavailable, record the explicit `inline_second_pass` fallback and perform a separate review pass only when it is adequate. When true independence is materially required, leave those side effects blocked and pause for review rather than treating inline work as independent.
+
 ## Child Prompt Additions
 
 Compile the child prompt with `../child-prompt-compiler.md`; this mapping does not fork the prompt structure. The compiled prompt carries the abstract `execution_profile`, routed context boundary, verification requirements, escalation boundaries, durable context expectations, and the launch-control disclosure. The concrete Codex `model` and `thinking` values are sent through task-creation metadata when available, not embedded in that prompt. When this mapping records a control as `recommendation_only` or `unavailable`, the compiler adds the fallback disclosure for it.

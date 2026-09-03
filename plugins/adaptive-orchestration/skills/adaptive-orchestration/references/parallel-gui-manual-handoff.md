@@ -95,12 +95,13 @@ Do not collapse `manually_required` into `queued`: queued means the runtime acce
 For parallel launch plans:
 
 1. For `parallel_context_scan`, follow `parallel-context-scan-launch.md`: split only independent read-only scopes with bounded manifests and expected output shapes. A parent must reconcile child outputs before edits, conclusions, merges, public actions, or other dependent side effects.
-2. Apply model tier and reasoning effort through pre-dispatch controls for each child whenever the selected surface supports them.
-3. If any child requires manual dispatch, return the manual handoff prompt and mark that child `manually_required` until the human action is confirmed.
-4. If a child starts but required controls are unknown, use `started_with_unknown_controls` and immediately apply the safe fallback from `references/runtime-capability-probe.md`, `references/control-reconciliation.md`, and `references/reassessment.md`.
-5. Record parent-visible identifiers independently from progress, cancellation, and result collection. A visible identifier does not guarantee progress observation or cancellation.
-6. Treat prompt-only model or effort instructions as `recommendation_only`, never as `mapped`.
-7. Preserve child prompt portability. Concrete runtime metadata belongs in launch controls or runtime-owned manual instructions, not in shared prompt text.
+2. For `implementation_plus_review`, follow `implementation-plus-review-launch.md`: evaluate each child approval gate separately, reconcile implementation into bounded review input before reviewer dispatch, and reconcile review output before any required commit, merge, push, or dependent side effect.
+3. Apply model tier and reasoning effort through pre-dispatch controls for each child whenever the selected surface supports them.
+4. If any child requires manual dispatch, return the manual handoff prompt and mark that child `manually_required` until the human action is confirmed.
+5. If a child starts but required controls are unknown, use `started_with_unknown_controls` and immediately apply the safe fallback from `references/runtime-capability-probe.md`, `references/control-reconciliation.md`, and `references/reassessment.md`.
+6. Record parent-visible identifiers independently from progress, cancellation, and result collection. A visible identifier does not guarantee progress observation or cancellation.
+7. Treat prompt-only model or effort instructions as `recommendation_only`, never as `mapped`.
+8. Preserve child prompt portability. Concrete runtime metadata belongs in launch controls or runtime-owned manual instructions, not in shared prompt text.
 
 ## Contract Boundaries
 

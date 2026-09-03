@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-025 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the implementation-plus-review launch strategy with a separately launched reviewer and an explicit inline-review fallback.
+- Start AO-026 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the human-gate launch strategy that prepares context and pauses before approval-required child actions.
 
 ## Later
 

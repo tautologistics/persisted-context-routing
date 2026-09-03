@@ -86,6 +86,8 @@ If a runtime can only set model or effort at launch time, treat this contract as
 
 When `delegation: parallel_context_scan` produces more than one child, use `references/parallel-context-scan-launch.md` before dispatch. It limits each child to an independent read-only scan with a bounded manifest and expected output, requires the existing approval gate for every child, and reserves all writes and conclusions for parent reconciliation.
 
+When `delegation: implementation_plus_review` produces implementation followed by review, use `references/implementation-plus-review-launch.md` before dispatch. It requires separate child approval decisions, a parent-reconciled bounded implementation handoff before a separately compiled reviewer prompt, and parent reconciliation of review results before a required commit, merge, push, or other side effect. When independent review is unavailable, the strategy makes inline second-pass review explicit and pauses or blocks when true independence is material.
+
 When a launch directive is one child in a parallel GUI-visible or manual handoff plan, use `references/parallel-gui-manual-handoff.md` after this contract. That reference defines how the parent records programmatic dispatch, manual dispatch, parent-visible child identifiers, progress observation, cancellation, result collection, and normalized launch states across heterogeneous child surfaces.
 
 ## Child Prompt Requirements

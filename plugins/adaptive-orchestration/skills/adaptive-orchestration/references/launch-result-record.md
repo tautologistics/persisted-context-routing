@@ -21,6 +21,8 @@ It only defines how the launch outcome is recorded and validated.
 
 For `parallel_context_scan`, use `parallel-context-scan-launch.md` to record one launch decision per bounded child and to keep the parent outcome non-durable until it reconciles the collected child outputs. This record does not turn child findings into a write authorization or conclusion.
 
+For `implementation_plus_review`, use `implementation-plus-review-launch.md` to record one launch decision per implementer or separate reviewer. The parent persists only the synthesized, reconciled review outcome; an implementation result or unreconciled review output does not authorize commit, merge, push, or another dependent side effect.
+
 ## Conceptual Operation
 
 ```text

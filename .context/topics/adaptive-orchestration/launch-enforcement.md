@@ -255,7 +255,7 @@ Completion: `references/parallel-context-scan-launch.md` defines the provider-ne
 
 #### AO-025 - Implement Implementation-Plus-Review Launch Strategy
 
-Status: Open
+Status: Completed
 
 Map `delegation: implementation_plus_review` into an implementer child task plus a separate reviewer child task when the runtime supports it.
 
@@ -265,6 +265,8 @@ Acceptance criteria:
 - Parent coordinates handoff from implementation output to review input.
 - Inline review fallback remains explicit when separate reviewer launch is unavailable.
 - Commit/merge/push gates can require review completion for high-risk tasks.
+
+Completion: `references/implementation-plus-review-launch.md` defines a provider-neutral two-stage strategy: the implementer and a separate read-only reviewer each receive their own profile and compiled prompt, each remains behind its own pre-creation approval decision, and the parent reconciles implementation into bounded review input before reviewer dispatch. The parent alone reconciles review output and owns commit, merge, push, or other side effects; `inline_second_pass` is explicit when independent review is unavailable, while material independence pauses or blocks. Codex and Claude Code mappings retain concrete dispatch and identifiers. `scripts/verify-implementation-plus-review-launch.mjs` rejects early reviewer launch, missing reviewer profile/prompt, unreconciled review before commit/merge/push, absent explicit fallback, approval bypass, and concrete-runtime leakage. AO-026 is now the next P1 task.
 
 #### AO-026 - Define Human-Gate Launch Strategy
 
