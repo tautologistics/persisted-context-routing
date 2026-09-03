@@ -30,9 +30,12 @@ const validatePlan = (label, plan) => {
     if (!child.profile) fail(`${name} needs its own profile`);
     if (!child.child_prompt) fail(`${name} needs a compiled prompt`);
     if (child.approval_gate_may_create_child !== true) fail(`${name} approval gate must permit dispatch`);
-    if (!statuses.has(child.launch_status)) fail(`${name} launch status is invalid`);
+    if (!statuses.has(child.launch_status) || child.launch_status === "not_applicable") fail(`${name} launch status is invalid`);
   }
   if (!reconciliation.has(plan.implementation_reconciliation?.status)) fail("implementation reconciliation is invalid");
+  if (plan.implementation_reconciliation?.status === "reconciled" && plan.implementer?.launch_status !== "completed") {
+    fail("implementation reconciliation requires a completed implementer");
+  }
   const reviewer = plan.reviewer;
   if (!reviewer) fail("reviewer is required");
   else if (plan.execution_mode === "separate_reviewer") {
@@ -75,6 +78,8 @@ const valid = {
 };
 if (validatePlan("valid plan", valid).length) failures.push("valid plan was incorrectly rejected");
 const negatives = {
+  "implementer is not applicable": { ...clone(valid), implementer: { ...clone(valid.implementer), launch_status: "not_applicable" } },
+  "implementation reconciliation without completed implementer": { ...clone(valid), implementer: { ...clone(valid.implementer), launch_status: "pending" } },
   "reviewer begins before implementation reconciliation": { ...clone(valid), implementation_reconciliation: { status: "pending", bounded_review_input: "omitted" } },
   "reviewer lacks own profile or prompt": { ...clone(valid), reviewer: { ...clone(valid.reviewer), profile: null, child_prompt: "" } },
   "unreconciled review before commit merge push": { ...clone(valid), review_reconciliation: { status: "pending", required_before_side_effect: true }, parent_may_commit_merge_or_push: true },
