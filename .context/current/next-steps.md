@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-024 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: map `delegation: parallel_context_scan` to bounded, independent read-only child work or a sequential fallback, then reconcile results before any write or conclusion.
+- Start AO-025 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the implementation-plus-review launch strategy with a separately launched reviewer and an explicit inline-review fallback.
 
 ## Later
 

@@ -19,6 +19,8 @@ replace `launch-contract.md`, `child-prompt-compiler.md`,
 `runtime-capability-probe.md`, `control-reconciliation.md`, or `reassessment.md`.
 It only defines how the launch outcome is recorded and validated.
 
+For `parallel_context_scan`, use `parallel-context-scan-launch.md` to record one launch decision per bounded child and to keep the parent outcome non-durable until it reconciles the collected child outputs. This record does not turn child findings into a write authorization or conclusion.
+
 ## Conceptual Operation
 
 ```text

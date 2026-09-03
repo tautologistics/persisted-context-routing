@@ -94,7 +94,7 @@ Do not collapse `manually_required` into `queued`: queued means the runtime acce
 
 For parallel launch plans:
 
-1. Split only independent child scopes. A parent must reconcile child outputs before edits, conclusions, merges, public actions, or other side effects that depend on more than one child.
+1. For `parallel_context_scan`, follow `parallel-context-scan-launch.md`: split only independent read-only scopes with bounded manifests and expected output shapes. A parent must reconcile child outputs before edits, conclusions, merges, public actions, or other dependent side effects.
 2. Apply model tier and reasoning effort through pre-dispatch controls for each child whenever the selected surface supports them.
 3. If any child requires manual dispatch, return the manual handoff prompt and mark that child `manually_required` until the human action is confirmed.
 4. If a child starts but required controls are unknown, use `started_with_unknown_controls` and immediately apply the safe fallback from `references/runtime-capability-probe.md`, `references/control-reconciliation.md`, and `references/reassessment.md`.

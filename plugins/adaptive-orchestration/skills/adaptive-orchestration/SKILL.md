@@ -47,12 +47,13 @@ Adaptive orchestration owns:
 12. Read `references/launch-contract.md` when a parent agent, CLI, UI task chip, or launcher can create a new task/session and may set model, reasoning effort, delegation, context, or approval controls before launch.
 13. Read `references/launch-approval-gates.md` before creating a high-cost, frontier, irreversible, public, credentialed, destructive, or otherwise high-consequence child task.
 14. Read `references/launch-directive-fixtures.md` when implementing or validating parent-launcher directives; pair its abstract fixtures with the selected runtime-owned mapping.
-14. Read `references/parallel-gui-manual-handoff.md` when coordinating parallel GUI-visible work, manual task handoffs, subagent children, forked or background children, child identifiers, progress observation, cancellation, or result collection.
-15. Read `references/codex-launch-verification.md` when validating the Codex parent-side launch mapping; run its focused no-dispatch smoke check before any authorized live observation.
-16. Read `references/claude-code-launch-verification.md` when validating Claude Code parent-side launch mappings; run its focused no-dispatch smoke checks before any authorized local observation.
-17. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-18. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-19. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+15. Read `references/parallel-gui-manual-handoff.md` when coordinating parallel GUI-visible work, manual task handoffs, subagent children, forked or background children, child identifiers, progress observation, cancellation, or result collection.
+16. Read `references/parallel-context-scan-launch.md` when mapping `delegation: parallel_context_scan` into child work. Keep each child independent and read-only, then reconcile outputs before any write or conclusion.
+17. Read `references/codex-launch-verification.md` when validating the Codex parent-side launch mapping; run its focused no-dispatch smoke check before any authorized live observation.
+18. Read `references/claude-code-launch-verification.md` when validating Claude Code parent-side launch mappings; run its focused no-dispatch smoke checks before any authorized local observation.
+19. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+20. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+21. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
@@ -69,5 +70,6 @@ Adaptive orchestration owns:
 - `references/launch-approval-gates.md`: provider-neutral pre-creation approval decision for high-consequence child launches and their safe fallback boundary.
 - `references/launch-directive-fixtures.md`: abstract launch-directive fixtures and child-prompt checks; combine these with a runtime-owned mapping before dispatch.
 - `references/parallel-gui-manual-handoff.md`: portable semantics for parallel GUI-visible children, manual dispatch prompts, normalized launch states, progress observation, cancellation, and result collection.
+- `references/parallel-context-scan-launch.md`: bounded read-only child-scan strategy, per-child approval boundary, parent reconciliation gate, and latency-only sequential fallback.
 - `references/codex-launch-verification.md`: focused source smoke check and authorization-gated live-observation record for the Codex parent-side mapping.
 - `references/claude-code-launch-verification.md`: focused source smoke checks and authorization-gated local-observation record for Claude Code parent-side launch mappings.

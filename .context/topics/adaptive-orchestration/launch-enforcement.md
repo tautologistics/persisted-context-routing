@@ -240,7 +240,7 @@ Completion: `references/launch-approval-gates.md` defines a provider-neutral pre
 
 #### AO-024 - Implement Parallel Context Scan Launch Strategy
 
-Status: Open
+Status: Completed
 
 Map `delegation: parallel_context_scan` into multiple child tasks or runtime-supported parallel reads when a parent launcher can coordinate them.
 
@@ -250,6 +250,8 @@ Acceptance criteria:
 - Gives each child a bounded context manifest and expected output shape.
 - Reconciles child outputs before any write or conclusion.
 - Falls back to sequential scan when only latency is lost.
+
+Completion: `references/parallel-context-scan-launch.md` defines the provider-neutral `prepare_parallel_context_scan` strategy: only `independent_read_only` child scopes with bounded manifests, expected output shapes, and no write/conclusion authority may dispatch; each child remains behind `approval_gate.may_create_child`; and the parent reconciles all outputs before any write, conclusion, merge, public action, or dependent side effect. The sequential fallback is valid only when latency is lost. `launch-contract.md`, capability probe, GUI/manual handoff, launch record, shared skill, and Codex/Claude Code mappings point at the contract while concrete dispatch and identifiers remain runtime-owned. `scripts/verify-parallel-context-scan-launch.mjs` verifies provider neutrality and rejects dependent or write-capable scopes, missing manifests/output shapes, unreconciled side effects, unsafe sequential fallback, approval bypass, and concrete-runtime leakage. AO-025 is now the next P1 task.
 
 #### AO-025 - Implement Implementation-Plus-Review Launch Strategy
 

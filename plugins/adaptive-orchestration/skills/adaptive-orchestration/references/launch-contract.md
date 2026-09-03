@@ -84,6 +84,8 @@ Each mapping should state:
 
 If a runtime can only set model or effort at launch time, treat this contract as the primary enforcement path and use `references/runtime-adapter-contract.md` only for reporting what happened after the child task starts.
 
+When `delegation: parallel_context_scan` produces more than one child, use `references/parallel-context-scan-launch.md` before dispatch. It limits each child to an independent read-only scan with a bounded manifest and expected output, requires the existing approval gate for every child, and reserves all writes and conclusions for parent reconciliation.
+
 When a launch directive is one child in a parallel GUI-visible or manual handoff plan, use `references/parallel-gui-manual-handoff.md` after this contract. That reference defines how the parent records programmatic dispatch, manual dispatch, parent-visible child identifiers, progress observation, cancellation, result collection, and normalized launch states across heterogeneous child surfaces.
 
 ## Child Prompt Requirements

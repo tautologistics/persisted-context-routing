@@ -119,6 +119,8 @@ For every child kind, the identifier entry records whether the parent receives a
 
 Use `references/parallel-gui-manual-handoff.md` when these facts must be turned into a parallel launch or manual handoff result. In particular, a pending human click or control choice is `manually_required`, not `queued`; a queued runtime setup handle is not a ready child; and a child that appears to have started without verified control acceptance must be reported separately from a fully created child.
 
+For `delegation: parallel_context_scan`, use `references/parallel-context-scan-launch.md` after this probe. It may dispatch only bounded independent read-only scans, and its parent reconciliation gate remains required even when this probe reports parallel support.
+
 ## Freshness And Fallback
 
 Treat `fresh` evidence as scoped, not permanent. A probe becomes stale when its declared invalidator occurs, including a target, session, runtime-version, user-setting, or relevant elapsed-time change. A result with `missing` or `unknown` freshness cannot be upgraded by assumption.

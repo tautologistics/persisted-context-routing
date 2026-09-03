@@ -166,6 +166,12 @@ Use `../parallel-gui-manual-handoff.md` when Codex is one surface in a cross-run
 
 Codex should return `manually_required` when the parent can only prepare instructions for a human to choose GUI controls or create the task. It should return `started_with_unknown_controls` when a child exists but the parent cannot verify whether model or thinking controls were accepted, and that uncertainty was explicitly allowed by the fallback policy. It should return `not_launched` when required controls are unavailable and the task's risk does not permit recommendation-only launch.
 
+## AO-024 Parallel Context Scan Projection
+
+Use `../parallel-context-scan-launch.md` before creating more than one scan child. The parent may use task creation or a supported in-process read-only child surface only for scopes labeled `independent_read_only`, with a bounded manifest, expected output shape, and `may_write: false`. Evaluate `../launch-approval-gates.md` separately for each child and do not create it unless its normalized gate permits creation.
+
+When parallel dispatch is supported, collect each ready child result by its returned identifier; materialize a queued child before collection. If parallel dispatch is unavailable, run the same focused scans sequentially only when the loss is latency alone. The parent reconciles all collected results before editing, concluding, merging, or taking a dependent action. Concrete task creation, result-reading, and child identifiers remain in this mapping; they do not grant scan children write authority.
+
 ## Child Prompt Additions
 
 Compile the child prompt with `../child-prompt-compiler.md`; this mapping does not fork the prompt structure. The compiled prompt carries the abstract `execution_profile`, routed context boundary, verification requirements, escalation boundaries, durable context expectations, and the launch-control disclosure. The concrete Codex `model` and `thinking` values are sent through task-creation metadata when available, not embedded in that prompt. When this mapping records a control as `recommendation_only` or `unavailable`, the compiler adds the fallback disclosure for it.
