@@ -270,7 +270,7 @@ Completion: `references/implementation-plus-review-launch.md` defines a provider
 
 #### AO-026 - Define Human-Gate Launch Strategy
 
-Status: Open
+Status: Completed
 
 Define how parent launchers prepare, pause, and request approval before launching tasks that require `delegation: human_gate`.
 
@@ -280,6 +280,8 @@ Acceptance criteria:
 - No child task is launched past the gated action until approval is granted.
 - Approval request identifies side-effect category and fallback.
 - Durable context records only the approved decision or open blocker, not raw approval transcript.
+
+Completion: `references/human-gate-launch.md` now defines the provider-neutral strategy for `human_gate`: a parent collects enough bounded context to name the exact action, its side-effect category, approval scope, and safe fallback, then pauses before a child is created or the action begins. It reuses `launch-approval-gates.md`; no prompt, pending request, or prior unrelated grant may cross the gate. Both runtime mappings retain concrete mechanics, while `scripts/verify-human-gate-launch.mjs` rejects missing context, pre-grant launch/action, missing side-effect category or fallback, raw approval-transcript persistence, approval bypass, and concrete-runtime leakage. AO-027 is now the next P2 task.
 
 ### P2 - Harden And Expand
 

@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-026 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the human-gate launch strategy that prepares context and pauses before approval-required child actions.
+- Start AO-027 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the provider-neutral cross-agent mapping registry and its unknown-runtime fallback.
 
 ## Later
 

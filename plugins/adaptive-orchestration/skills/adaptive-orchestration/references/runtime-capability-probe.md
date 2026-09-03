@@ -121,6 +121,8 @@ Use `references/parallel-gui-manual-handoff.md` when these facts must be turned 
 
 For `delegation: parallel_context_scan`, use `references/parallel-context-scan-launch.md` after this probe. It may dispatch only bounded independent read-only scans, and its parent reconciliation gate remains required even when this probe reports parallel support.
 
+For `delegation: human_gate`, use `references/human-gate-launch.md` after this probe. Fresh approval capability facts can support preparation, but they are not a grant; the strategy pauses before child creation or the gated action until the existing approval gate explicitly permits the bounded scope.
+
 ## Freshness And Fallback
 
 Treat `fresh` evidence as scoped, not permanent. A probe becomes stale when its declared invalidator occurs, including a target, session, runtime-version, user-setting, or relevant elapsed-time change. A result with `missing` or `unknown` freshness cannot be upgraded by assumption.

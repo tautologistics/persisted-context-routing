@@ -178,6 +178,10 @@ Use `../implementation-plus-review-launch.md` for `implementation_plus_review`. 
 
 Evaluate the reviewer approval gate independently; the implementer gate does not authorize reviewer creation, a broader review scope, or relaunch. Collect and reconcile the reviewer result before any commit, merge, push, or other required dependent side effect. If distinct reviewer dispatch, collection, or adequate controls are unavailable, record the explicit `inline_second_pass` fallback and perform a separate review pass only when it is adequate. When true independence is materially required, leave those side effects blocked and pause for review rather than treating inline work as independent.
 
+## AO-026 Human-Gate Projection
+
+Use `../human-gate-launch.md` for `human_gate`. Before this mapping creates a task, queues setup, or prepares a manual dispatch, the parent uses the existing normalized `../launch-approval-gates.md` result to prepare the bounded action, explicit side-effect category, approval scope, and safe fallback. Pending, denied, unavailable, or out-of-scope approval leaves the task `not_launched` or `manually_required`; a prompt, prepared task, or child identifier is not approval. Concrete approval controls and task identifiers remain runtime-owned.
+
 ## Child Prompt Additions
 
 Compile the child prompt with `../child-prompt-compiler.md`; this mapping does not fork the prompt structure. The compiled prompt carries the abstract `execution_profile`, routed context boundary, verification requirements, escalation boundaries, durable context expectations, and the launch-control disclosure. The concrete Codex `model` and `thinking` values are sent through task-creation metadata when available, not embedded in that prompt. When this mapping records a control as `recommendation_only` or `unavailable`, the compiler adds the fallback disclosure for it.

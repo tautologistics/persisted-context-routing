@@ -64,7 +64,7 @@ AO-008 added portable manual evaluation scenarios for the current example classe
 
 ## Current Launch Enforcement State
 
-AO-025 is complete. `references/implementation-plus-review-launch.md` maps `implementation_plus_review` to separately approved implementer and read-only reviewer children with their own profiles and compiled prompts. The parent reconciles implementation into bounded review input before reviewer dispatch, and reconciles review output before required commit, merge, push, or other dependent side effects. The explicit `inline_second_pass` fallback remains available only when adequate; material independence pauses or blocks. The focused offline verifier rejects early review, absent reviewer profile/prompt, unreconciled review side effects, missing fallback, approval bypass, and runtime leakage. AO-026 is the next P1 task: define the human-gate launch strategy.
+AO-026 is complete. `references/human-gate-launch.md` maps `human_gate` to bounded parent-side preparation: name the exact action, explicit side-effect category, approval scope, and safe fallback, then pause before child creation or the action. It reuses the normalized pre-creation approval gate, so only an explicit scoped grant can permit the action; durable persistence is synthesized decision or blocker only. The focused offline verifier rejects missing action context, pre-grant launch/action, missing category or fallback, raw approval-transcript persistence, approval bypass, and runtime leakage. AO-027 is the next P2 task: define the cross-agent mapping registry.
 
 ## Non-Goals
 

@@ -88,6 +88,8 @@ When `delegation: parallel_context_scan` produces more than one child, use `refe
 
 When `delegation: implementation_plus_review` produces implementation followed by review, use `references/implementation-plus-review-launch.md` before dispatch. It requires separate child approval decisions, a parent-reconciled bounded implementation handoff before a separately compiled reviewer prompt, and parent reconciliation of review results before a required commit, merge, push, or other side effect. When independent review is unavailable, the strategy makes inline second-pass review explicit and pauses or blocks when true independence is material.
 
+When `delegation: human_gate` is selected, use `references/human-gate-launch.md` before any child creation or gated action. The parent prepares the bounded action, explicit side-effect category, approval scope, and safe fallback, then pauses. Only the existing granted `approval_gate.may_create_child: true` permits the scoped child or action.
+
 When a launch directive is one child in a parallel GUI-visible or manual handoff plan, use `references/parallel-gui-manual-handoff.md` after this contract. That reference defines how the parent records programmatic dispatch, manual dispatch, parent-visible child identifiers, progress observation, cancellation, result collection, and normalized launch states across heterogeneous child surfaces.
 
 ## Child Prompt Requirements

@@ -213,6 +213,8 @@ following `project-context-handoff.md`:
 The record carries the approval decision but never an approval transcript,
 credential, provider telemetry, or concrete runtime approval mechanism.
 
+For `human_gate`, use `human-gate-launch.md` to prepare and pause before the gate. This record may retain only its synthesized approved decision or open blocker; it is not an approval transcript or a dispatch authorization.
+
 ## Offline Validation
 
 `scripts/verify-launch-result-record.mjs` is the offline checker. It performs no

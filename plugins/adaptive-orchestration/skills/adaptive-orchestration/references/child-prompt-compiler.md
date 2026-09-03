@@ -114,6 +114,8 @@ If a runtime cannot apply a control, that mapping records
 `recommendation_only` or `unavailable`, and the compiler adds the fallback
 disclosure for that control. The prompt body still names only abstract values.
 
+For `human_gate`, use `human-gate-launch.md` before creating a child. A compiled prompt may describe a later stop boundary, but it cannot authorize child creation or the gated action.
+
 ## Offline Validation
 
 `scripts/verify-child-prompt-compiler.mjs` is the offline checker. It performs no
