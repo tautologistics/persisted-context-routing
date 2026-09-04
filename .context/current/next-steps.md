@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-030 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: package the verified launch-preparation surface with Codex and Claude Code usage examples, keeping dispatch boundaries and runtime-owned controls explicit.
+- No launchable adaptive-orchestration task is currently prioritized. AO-031 remains deferred until repeated compact launch outcomes justify advisory policy feedback; do not create it speculatively.
 
 ## Later
 

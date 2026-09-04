@@ -54,9 +54,10 @@ Adaptive orchestration owns:
 19. Read `references/codex-launch-verification.md` when validating the Codex parent-side launch mapping; run its focused no-dispatch smoke check before any authorized live observation.
 20. Read `references/claude-code-launch-verification.md` when validating Claude Code parent-side launch mappings; run its focused no-dispatch smoke checks before any authorized local observation.
 21. Read `references/cross-agent-mapping-registry.md` when selecting a runtime-owned launch mapping for a parent-created child. Resolve an unknown environment to recommendation-only, no-dispatch fallback rather than inferred enforcement.
-22. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
-23. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
-24. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
+22. Read `references/launcher-surface.md` when a user needs the installed plugin's launch-preparation flow, runtime-specific usage guidance, or marketplace validation. It composes existing contracts and never authorizes or performs child dispatch.
+23. Assess the task and return execution policy using abstract tiers and runtime-portable guidance.
+24. Reassess when verification fails, scope changes, high-consequence evidence appears, context contradicts the current plan, or the user corrects direction.
+25. Return only durable outcomes to `project-context`; discard exploratory transcripts and routine process notes.
 
 ## Policy References
 
@@ -79,3 +80,4 @@ Adaptive orchestration owns:
 - `references/codex-launch-verification.md`: focused source smoke check and authorization-gated live-observation record for the Codex parent-side mapping.
 - `references/claude-code-launch-verification.md`: focused source smoke checks and authorization-gated local-observation record for Claude Code parent-side launch mappings.
 - `references/cross-agent-mapping-registry.md`: provider-neutral resolver for selecting a conforming runtime-owned mapping, with recommendation-only no-dispatch fallback for unknown environments.
+- `references/launcher-surface.md`: installed-plugin launch-preparation flow, Codex and Claude Code user guidance, explicit dispatch boundary, and marketplace validation steps.

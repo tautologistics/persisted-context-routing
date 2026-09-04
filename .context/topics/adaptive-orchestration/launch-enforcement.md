@@ -332,7 +332,7 @@ Completion: `references/end-to-end-launch-scenarios.md` and `scripts/verify-end-
 
 #### AO-030 - Package The Launcher Surface
 
-Status: Open
+Status: Completed
 
 Expose the launch-time behavior through the plugin shape that users actually invoke.
 
@@ -342,6 +342,8 @@ Acceptance criteria:
 - Provides Codex and Claude Code usage examples.
 - States which parts are automatic and which remain manual for each runtime.
 - Includes validation instructions for marketplace installation.
+
+Completion: `references/launcher-surface.md` packages the installed skill's existing context-routing, profile, directive, mapping, freshness, capability, prompt, approval, result, and scenario contracts as one no-dispatch preparation flow. It supplies Codex and Claude Code examples, makes separately authorized runtime-owned dispatch explicit, and points to marketplace installation and validation. `scripts/verify-launcher-surface.mjs` rejects a missing entry point, omitted runtime disclosure, shared concrete-control leakage, unsafe automatic dispatch, and missing validation guidance; the focused contract checks and Claude marketplace validation pass. AO-031 remains deferred until repeated compact outcomes justify advisory feedback.
 
 #### AO-031 - Add Policy Feedback Loop
 

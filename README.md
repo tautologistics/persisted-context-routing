@@ -51,6 +51,25 @@ After loading, invoke the skill with:
 /project-context:project-context
 ```
 
+To prepare an adaptive launch without creating a child, invoke:
+
+```text
+/adaptive-orchestration:adaptive-orchestration
+Prepare, but do not dispatch, a launch for: <objective>.
+```
+
+The packaged launcher flow returns an abstract profile, control statuses,
+approval decision, fallback, and next action. Child creation remains a separate,
+explicitly authorized runtime-owned action.
+
+Validate marketplace metadata and the packaged launcher flow from the repository
+root:
+
+```bash
+npx -y @anthropic-ai/claude-code plugin validate .
+node scripts/verify-launcher-surface.mjs
+```
+
 ## Project Bootstrap
 
 To make context management follow every substantive task in a project, merge the relevant template into that project's startup instructions:
@@ -67,3 +86,8 @@ This bootstrap check is not automatic on plugin install or update. Invoke the sk
 ## Codex
 
 Use `.agents/plugins/marketplace.json` as the repository marketplace manifest. Plugin sources are under `./plugins/`.
+
+After enabling `adaptive-orchestration` through the active Codex marketplace
+surface, ask it to prepare a launch directive for a bounded task and explicitly
+state that it must not create a child. Runtime-specific creation controls remain
+separately authorized and documented in the plugin's runtime mappings.
