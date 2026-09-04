@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-027 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: define the provider-neutral cross-agent mapping registry and its unknown-runtime fallback.
+- Start AO-028 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add mapping drift checks that keep stale runtime mapping evidence from being used for high-risk launches.
 
 ## Later
 

@@ -64,7 +64,7 @@ AO-008 added portable manual evaluation scenarios for the current example classe
 
 ## Current Launch Enforcement State
 
-AO-026 is complete. `references/human-gate-launch.md` maps `human_gate` to bounded parent-side preparation: name the exact action, explicit side-effect category, approval scope, and safe fallback, then pause before child creation or the action. It reuses the normalized pre-creation approval gate, so only an explicit scoped grant can permit the action; durable persistence is synthesized decision or blocker only. The focused offline verifier rejects missing action context, pre-grant launch/action, missing category or fallback, raw approval-transcript persistence, approval bypass, and runtime leakage. AO-027 is the next P2 task: define the cross-agent mapping registry.
+AO-027 is complete. `references/cross-agent-mapping-registry.md` resolves an opaque runtime environment key to a runtime-owned mapping without changing the abstract execution profile or duplicating the launch contract, capability probe, approval gate, mapping schema, or launch-result record. `runtime-mappings/registry.md` owns the current Codex and Claude Code entries; adding a future conforming mapping and entry needs no shared-policy edit. Unknown, missing, or unsupported mappings return recommendation-only controls and a truthful no-dispatch `not_launched` fallback, never inferred enforcement. `scripts/verify-cross-agent-mapping-registry.mjs` rejects missing/unknown mapping, concrete runtime leakage in shared files, unsupported mapping-schema conformance, unsafe fallback, and profile mutation. AO-028 is the next P2 task: add mapping drift checks.
 
 ## Non-Goals
 
