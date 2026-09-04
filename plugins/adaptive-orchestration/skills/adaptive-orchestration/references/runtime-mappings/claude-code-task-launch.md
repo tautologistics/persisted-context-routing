@@ -24,6 +24,17 @@ fallback_rules: Defined in "Creation Policy", "Current-Session Observation And I
 host_account_overrides: supported
 ```
 
+## Mapping Refresh Procedure
+
+Before a version-sensitive or high-risk launch, re-check the installed CLI and
+the Claude Code-owned documentation sources named in `refresh_metadata` for
+model aliases, supported effort values, launch and agent-view controls, skill
+and subagent schema changes, and desktop task-chip control availability. Update
+this mapping's runtime-owned source references, date, and drift review only
+after those checks. Run `../mapping-drift-checks.md` after the existing schema
+check; stale, missing, or unknown freshness is never mapped enforcement, and
+high-risk work pauses or blocks under the shared fallback contract.
+
 ## Runtime Scope
 
 Claude Code launch surfaces can expose model and effort selection before a child session starts. Current documentation describes:

@@ -64,7 +64,7 @@ AO-008 added portable manual evaluation scenarios for the current example classe
 
 ## Current Launch Enforcement State
 
-AO-027 is complete. `references/cross-agent-mapping-registry.md` resolves an opaque runtime environment key to a runtime-owned mapping without changing the abstract execution profile or duplicating the launch contract, capability probe, approval gate, mapping schema, or launch-result record. `runtime-mappings/registry.md` owns the current Codex and Claude Code entries; adding a future conforming mapping and entry needs no shared-policy edit. Unknown, missing, or unsupported mappings return recommendation-only controls and a truthful no-dispatch `not_launched` fallback, never inferred enforcement. `scripts/verify-cross-agent-mapping-registry.mjs` rejects missing/unknown mapping, concrete runtime leakage in shared files, unsupported mapping-schema conformance, unsafe fallback, and profile mutation. AO-028 is the next P2 task: add mapping drift checks.
+AO-028 is complete. `references/mapping-drift-checks.md` adds a provider-neutral selected-mapping freshness evaluation after schema validation and before mapping adaptation; it does not change general shared-policy validation. A stale, missing, or unknown mapping is never inferred as mapped enforcement, and a high-risk launch pauses or blocks through the existing fallback contract. Concrete refresh procedures stay beside the Codex and Claude Code mappings. `scripts/verify-mapping-drift-checks.mjs` is offline and rejects stale metadata, missing source references, unsupported or unknown freshness, shared-core runtime leakage, and unsafe high-risk fallback. AO-029 is the next P2 task: add authorization-gated end-to-end launch scenarios.
 
 ## Non-Goals
 

@@ -16,7 +16,7 @@ Inputs:
 - `context_manifest`: the minimum durable project context resolved through `project-context`.
 - `launcher_capabilities`: runtime-owned facts about which task/session creation controls exist before launch.
 
-The launcher first produces an abstract `execution_profile` from `references/policy.md`, then obtains a fresh normalized capability result through `references/runtime-capability-probe.md`, and finally adapts it into concrete task/session creation settings through a runtime-owned mapping. Stale, missing, or unknown probe evidence cannot be presented as mapped enforcement.
+The launcher first produces an abstract `execution_profile` from `references/policy.md`, then obtains a fresh normalized capability result through `references/runtime-capability-probe.md`, validates the selected mapping through `references/runtime-mapping-schema.md`, evaluates its freshness through `references/mapping-drift-checks.md`, and finally adapts it into concrete task/session creation settings through a runtime-owned mapping. Stale, missing, or unknown probe or mapping-freshness evidence cannot be presented as mapped enforcement.
 
 ## Launch Directive Schema
 
@@ -63,6 +63,7 @@ Rules:
 - Produce the abstract `execution_profile` before mapping launch controls.
 - Keep shared launch policy abstract. Concrete model names, effort flags, task-chip controls, CLI arguments, account settings, and provider feature names belong in runtime-owned mappings.
 - Map `model_tier` and `reasoning_effort` before creating the child task whenever the launcher has authority and controls to do so.
+- Before adapting a selected mapping, require a fresh mapping-drift result. Stale, missing, or unknown mapping freshness is recommendation-only only when the existing low-risk fallback is adequate; for high-risk launches it must pause for review or block rather than infer mapped enforcement.
 - Do not ask the child task to "switch" models after launch as a substitute for a launch control. If launch control is unavailable, record `recommendation_only` or `unavailable` and decide whether the task may still proceed.
 - For `frontier`, high-consequence, high-ambiguity, irreversible, or repeatedly failing work, do not launch automatically under weaker controls unless project rules or the user explicitly accept the fallback.
 - Evaluate `approval_gate` through `launch-approval-gates.md` after capability and ordinary prelaunch checks, but before task creation, queued setup, or a manual-dispatch handoff. A required gate must be `granted` and `may_create_child: true`; a child prompt, pending approval, or pause for review is not launch authorization.

@@ -25,6 +25,18 @@ fallback_rules: Defined in "Creation Policy" and "Fallback And Result Record"; t
 host_account_overrides: supported
 ```
 
+## Mapping Refresh Procedure
+
+Before a version-sensitive or high-risk launch, re-check the active host's
+task-creation schema for model and thinking fields, supported model and
+thinking combinations, task identifier states, and any current-session or
+GUI-control boundaries used by this mapping. Re-check the Codex-owned
+documentation sources named in `refresh_metadata`, then update this mapping's
+runtime-owned source references, date, and drift review. Run
+`../mapping-drift-checks.md` after the existing schema check; stale, missing,
+or unknown freshness is never mapped enforcement, and high-risk work pauses or
+blocks under the shared fallback contract.
+
 ## Runtime Scope
 
 This mapping assumes a parent Codex task can create a new Codex task with:

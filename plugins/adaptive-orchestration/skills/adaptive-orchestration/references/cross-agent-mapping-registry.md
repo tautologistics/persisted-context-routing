@@ -35,7 +35,9 @@ mapping_resolution:
 
 1. Resolve the opaque key only against the runtime-owned catalog. A matching
    entry is usable only when its referenced mapping passes the existing
-   versioned mapping-schema conformance requirement.
+   versioned mapping-schema conformance requirement. Before adapting that
+   mapping, evaluate the selected mapping through `mapping-drift-checks.md`;
+   a registry entry does not establish fresh runtime evidence.
 2. Pass the existing `launch_directive` through the selected mapping together
    with fresh normalized capability evidence from `runtime-capability-probe.md`.
    The mapping, approval gate, and launch-result record retain their existing

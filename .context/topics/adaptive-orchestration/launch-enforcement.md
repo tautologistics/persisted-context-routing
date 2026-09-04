@@ -298,11 +298,11 @@ Acceptance criteria:
 - Unknown agents fall back to recommendation-only launch directives.
 - Registry can be extended without editing core policy.
 
-Completion: `references/cross-agent-mapping-registry.md` defines a provider-neutral resolver over opaque runtime environment keys while preserving the existing launch-contract, capability-probe, mapping-schema, approval-gate, and launch-result-record boundaries. `runtime-mappings/registry.md` owns the current Codex and Claude Code entries; new conforming runtime-owned entries extend it without a core-policy edit. Unknown, missing, or unsupported mappings produce recommendation-only controls with an unchanged abstract profile and truthful no-dispatch `not_launched` fallback. `scripts/verify-cross-agent-mapping-registry.mjs` validates the shared/runtime boundary and rejects unknown/missing mapping, concrete runtime leakage, unsupported schema conformance, unsafe fallback, and profile mutation. AO-028 is next.
+Completion: `references/cross-agent-mapping-registry.md` defines a provider-neutral resolver over opaque runtime environment keys while preserving the existing launch-contract, capability-probe, mapping-schema, approval-gate, and launch-result-record boundaries. `runtime-mappings/registry.md` owns the current Codex and Claude Code entries; new conforming runtime-owned entries extend it without a core-policy edit. Unknown, missing, or unsupported mappings produce recommendation-only controls with an unchanged abstract profile and truthful no-dispatch `not_launched` fallback. `scripts/verify-cross-agent-mapping-registry.mjs` validates the shared/runtime boundary and rejects unknown/missing mapping, concrete runtime leakage, unsupported schema conformance, unsafe fallback, and profile mutation.
 
 #### AO-028 - Add Mapping Drift Checks
 
-Status: Open
+Status: Completed
 
 Add validation that reminds maintainers to refresh model aliases, effort levels, task-chip controls, and launch APIs before using a runtime mapping.
 
@@ -312,6 +312,8 @@ Acceptance criteria:
 - Runtime-specific docs refresh steps are recorded near each mapping.
 - Drift does not break shared policy validation.
 - High-risk launches pause when mapping freshness is unknown.
+
+Completion: `references/mapping-drift-checks.md` adds provider-neutral selected-mapping freshness evaluation after schema validation and before mapping adaptation, without changing general shared-policy validation. Stale, missing, or unknown mapping evidence never becomes mapped enforcement; high-risk work pauses or blocks through the existing launch fallback. Codex and Claude Code mappings own their concrete refresh procedures. `scripts/verify-mapping-drift-checks.mjs` provides offline checks for stale metadata, missing source references, unsupported/unknown freshness, shared-core runtime leakage, and unsafe high-risk fallback. AO-029 is next.
 
 #### AO-029 - Add End-To-End Launch Scenarios
 

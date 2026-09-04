@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-028 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add mapping drift checks that keep stale runtime mapping evidence from being used for high-risk launches.
+- Start AO-029 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add end-to-end launch scenarios for the existing Codex and Claude Code mappings, keeping real dispatch authorization-gated and concrete controls runtime-owned.
 
 ## Later
 
