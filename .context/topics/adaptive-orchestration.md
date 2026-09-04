@@ -64,7 +64,7 @@ AO-008 added portable manual evaluation scenarios for the current example classe
 
 ## Current Launch Enforcement State
 
-AO-028 is complete. `references/mapping-drift-checks.md` adds a provider-neutral selected-mapping freshness evaluation after schema validation and before mapping adaptation; it does not change general shared-policy validation. A stale, missing, or unknown mapping is never inferred as mapped enforcement, and a high-risk launch pauses or blocks through the existing fallback contract. Concrete refresh procedures stay beside the Codex and Claude Code mappings. `scripts/verify-mapping-drift-checks.mjs` is offline and rejects stale metadata, missing source references, unsupported or unknown freshness, shared-core runtime leakage, and unsafe high-risk fallback. AO-029 is the next P2 task: add authorization-gated end-to-end launch scenarios.
+AO-029 is complete. `references/end-to-end-launch-scenarios.md` and `scripts/verify-end-to-end-launch-scenarios.mjs` compose the existing fixture, registry, mapping-schema/drift, capability-probe, approval-gate, prompt-compiler, and result-record contracts into offline Codex and Claude Code dry-run scenarios. The scenarios cover small, standard, strong, and frontier profiles; mapped, recommendation-only, approval-required, and unavailable controls; complete abstract child prompts; and the runtime-owned concrete-control boundary. Negative fixtures reject unauthorized automatic dispatch, missing prompt/result data, shared concrete-runtime leakage, and unsafe frontier fallback. The checker creates no child, queues no setup, and prepares no manual dispatch. AO-030 is the next P2 task: package the launcher surface.
 
 ## Non-Goals
 

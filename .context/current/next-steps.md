@@ -4,7 +4,7 @@ List concrete next actions that remain relevant across sessions.
 
 ## Immediate
 
-- Start AO-029 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: add end-to-end launch scenarios for the existing Codex and Claude Code mappings, keeping real dispatch authorization-gated and concrete controls runtime-owned.
+- Start AO-030 from `.context/topics/adaptive-orchestration/launch-enforcement.md`: package the verified launch-preparation surface with Codex and Claude Code usage examples, keeping dispatch boundaries and runtime-owned controls explicit.
 
 ## Later
 

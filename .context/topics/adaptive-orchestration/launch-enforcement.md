@@ -317,7 +317,7 @@ Completion: `references/mapping-drift-checks.md` adds provider-neutral selected-
 
 #### AO-029 - Add End-To-End Launch Scenarios
 
-Status: Open
+Status: Completed
 
 Create manual or automated scenarios that launch real or dry-run child tasks for Codex and Claude Code paths.
 
@@ -327,6 +327,8 @@ Acceptance criteria:
 - Covers mapped launch, recommendation-only fallback, approval-required launch, and unavailable launch controls.
 - Verifies child prompts include profile, context, verification, escalation, and persistence instructions.
 - Verifies concrete model/effort values remain runtime-owned.
+
+Completion: `references/end-to-end-launch-scenarios.md` and `scripts/verify-end-to-end-launch-scenarios.mjs` add provider-neutral, offline scenario composition across the existing fixtures, registry, mapping schema/drift checks, capability probe, approval gate, prompt compiler, and result record. They cover Codex and Claude Code routes; small, standard, strong, and frontier profiles; mapped, recommendation-only, approval-required, and unavailable controls; complete abstract child prompt sections; and the concrete-control runtime boundary. Negative fixtures reject automatic dispatch without authorization, missing prompt sections, shared concrete-runtime leakage, missing result/control outcomes, and unsafe frontier fallback. The checker makes no network calls and creates, queues, or manually dispatches no child. AO-030 is next.
 
 #### AO-030 - Package The Launcher Surface
 
