@@ -1,13 +1,35 @@
 # Launch Next Handoff Rule
 
-When the user says to "launch next", "launch the next task", "start next", "start the next session", "launch next prioritized task", or equivalent wording after a task is complete, that short request means the full handoff workflow:
+## Completion Before Handoff
 
-1. Ensure the completed task's intended changes are committed.
+When a task's explicit success criteria are met, its intended changes are
+verified, and there is no open question, decision, blocker, or requested
+follow-up, integrate it immediately unless the user says otherwise:
+
+1. Commit the verified intended changes.
 2. Fast-forward merge the completed work into the real project `main`.
 3. Push `main` to the configured remote.
-4. Verify the real `main`, remote `main`, and relevant worktree are clean and point at the expected commit.
-5. Identify the top prioritized next task from project context.
-6. Start a new session/task for that next prioritized task with the required repository, branch/worktree, model, reasoning, prompt, and context instructions.
+4. Verify the real `main`, remote `main`, and relevant worktree are clean and
+   point at the expected commit.
+
+This is task completion, not a step deferred until another task is launched.
+An unresolved question, decision, conflict, failed check, missing credential,
+or required runtime control means the task is not complete; report the precise
+blocker rather than integrating speculatively.
+
+## Launch Next Handoff Rule
+
+When the user says to "launch next", "launch the next task", "start next", "start the next session", "launch next prioritized task", or equivalent wording after a task is complete, that short request means the full handoff workflow:
+
+1. Confirm the completed task was integrated under **Completion Before Handoff**;
+   if not, finish that integration first.
+2. Reconcile real `main`, remote `main`, and current durable project context.
+3. Identify the top prioritized next task from current project context.
+4. Define clear, testable completion criteria before task creation: intended
+   outcome, bounded scope and non-goals, required verification, durable-context
+   update expectations, and any approval, escalation, or integration boundary.
+5. Start a new session/task with the required repository, branch/worktree,
+   model, reasoning, routed context, and explicit completion criteria.
 
 Agents should not ask the user to repeat the expanded handoff paragraph when the short wording is used. If a required merge, push, or launch step is blocked by permissions, conflicts, missing credentials, or missing runtime controls, stop and report the blocker precisely.
 

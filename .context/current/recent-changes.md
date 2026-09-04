@@ -4,6 +4,8 @@ Record only recent changes that materially alter future reasoning. Fold stale en
 
 ## Changes
 
+- Task completion now requires immediate commit, fast-forward merge to real `main`, push, and clean-state verification once explicit success criteria are met and no open decision or blocker remains. Launch-next handoffs confirm that integration, reconcile current context, and define bounded, testable completion criteria before task creation.
+
 - Added AO-029 provider-neutral end-to-end dry-run launch scenarios in `references/end-to-end-launch-scenarios.md`, checked by `scripts/verify-end-to-end-launch-scenarios.mjs`. The scenarios compose existing contracts for both Codex and Claude Code routes across all abstract model tiers and mapped, recommendation-only, approval-required, and unavailable outcomes. The checker rejects incomplete abstract prompts/results, concrete runtime leakage, unsafe frontier fallback, and unauthorized automatic dispatch; it does not create, queue, or manually dispatch a child.
 
 - Initialized `.context/` for this marketplace repository.
