@@ -3,14 +3,14 @@
   "version": "0.1.5",
   "description": "Progressive project context routing for durable Markdown project memory.",
   "author": {
-    "name": "Local developer"
+    "name": "Chris Winberry"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Project Context",
     "shortDescription": "Route and maintain durable project context.",
     "longDescription": "Project Context helps agents maintain concise Markdown project memory, load only relevant context files, preserve decisions and rationale, and keep durable knowledge synthesized across sessions.",
-    "developerName": "Local developer",
+    "developerName": "Chris Winberry",
     "category": "Productivity",
     "capabilities": [],
       "defaultPrompt": "Use project-context to route and update this project's durable context."

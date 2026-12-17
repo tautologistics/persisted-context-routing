@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "description": "Adaptive execution policy for model tier, reasoning, delegation, context use, verification, and escalation.",
   "author": {
-    "name": "Local developer"
+    "name": "Chris Winberry"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Adaptive Orchestration",
     "shortDescription": "Assess tasks and guide execution policy.",
     "longDescription": "Adaptive Orchestration helps agents choose abstract execution policy for task complexity, consequence, ambiguity, context use, verification, escalation, and persistence while delegating durable context to project-context.",
-    "developerName": "Local developer",
+    "developerName": "Chris Winberry",
     "category": "Productivity",
     "capabilities": [],
     "defaultPrompt": "Use adaptive-orchestration to assess the task and guide execution policy."

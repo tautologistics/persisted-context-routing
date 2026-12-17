@@ -4,7 +4,7 @@
   "version": "0.1.5",
   "description": "Project context routing plugins for durable Markdown project memory.",
   "owner": {
-    "name": "Local developer"
+    "name": "Chris Winberry"
   },
   "plugins": [
     {
@@ -12,7 +12,7 @@
       "description": "Progressive project context routing for durable Markdown project memory.",
       "version": "0.1.5",
       "author": {
-        "name": "Local developer"
+        "name": "Chris Winberry"
       },
       "source": "./plugins/project-context",
       "category": "productivity"
@@ -22,7 +22,7 @@
       "description": "Adaptive execution policy for model tier, reasoning, delegation, context use, verification, and escalation.",
       "version": "0.1.0",
       "author": {
-        "name": "Local developer"
+        "name": "Chris Winberry"
       },
       "source": "./plugins/adaptive-orchestration",
       "category": "productivity"

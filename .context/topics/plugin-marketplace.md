@@ -3,6 +3,7 @@
 ## Current Approach
 
 - The repository is a marketplace for portable agent plugins.
+- The marketplace and both plugins use the MIT License. Keep the copyright notice in the root `LICENSE` and credit Chris Winberry in the plugin manifests.
 - Plugin source belongs under `plugins/<plugin-name>/`.
 - The current `project-context` plugin source lives under `plugins/project-context/`.
 - The adaptive orchestration plugin source lives under `plugins/adaptive-orchestration/`.

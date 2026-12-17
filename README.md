@@ -91,3 +91,7 @@ After enabling `adaptive-orchestration` through the active Codex marketplace
 surface, ask it to prepare a launch directive for a bounded task and explicitly
 state that it must not create a child. Runtime-specific creation controls remain
 separately authorized and documented in the plugin's runtime mappings.
+
+## License
+
+Created by Chris Winberry. Released under the [MIT License](LICENSE).

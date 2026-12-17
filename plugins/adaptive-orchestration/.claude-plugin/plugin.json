@@ -3,6 +3,6 @@
   "version": "0.1.0",
   "description": "Adaptive execution policy for model tier, reasoning, delegation, context use, verification, and escalation.",
   "author": {
-    "name": "Local developer"
+    "name": "Chris Winberry"
   }
 }
