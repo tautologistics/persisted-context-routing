@@ -57,7 +57,7 @@ const mapping = readRepositoryFile(mappingPath);
 requireMatch(
   "the mapping does not state the AO-033 documentation refresh scope",
   mapping,
-  /refreshed on 2026-08-30[\s\S]*?skills, subagents, hooks, status line, monitoring, permissions, Agent SDK tool schema/,
+  /refreshed on 2026-12-23[\s\S]*?skills, subagents, hooks, status line, monitoring, permissions, Agent SDK tool schema/,
 );
 requireMatch(
   "the skill frontmatter section is missing",
@@ -85,9 +85,9 @@ requireMatch(
   /The SDK-visible built-in tool schema names `Agent`; the previous `Task` name is still accepted as an alias[\s\S]*?`model`[\s\S]*?Per-invocation model override/,
 );
 requireMatch(
-  "the mapping overclaims an Agent tool effort field",
+  "the Agent tool effort field is not mapped with its version bound",
   mapping,
-  /documented Agent\/Task input schema does not include an `effort` field/,
+  /Per-invocation effort[\s\S]*?2\.1\.292 or later[\s\S]*?documented Agent\/Task input schema includes an `effort` field/,
 );
 requireMatch(
   "background agent identifier behavior is not mapped",
@@ -112,7 +112,7 @@ requireMatch(
 requireMatch(
   "in-session /model and /effort correction timing is not documented",
   mapping,
-  /`\/model <alias-or-name>`[\s\S]*?next request Claude Code makes in the current turn[\s\S]*?`\/effort <level>`[\s\S]*?next request Claude Code makes in the current turn/,
+  /`\/model <alias-or-name>`[\s\S]*?next request Claude Code makes in the current turn[\s\S]*?`\/effort <level>`[\s\S]*?applies to the next message sent/,
 );
 requireMatch(
   "rejected or denied model switches do not preserve the existing model",
@@ -122,7 +122,7 @@ requireMatch(
 requireMatch(
   "task-chip model and effort behavior is not conservative",
   mapping,
-  /Task-chip model selection \| `unavailable` unless runtime-observed[\s\S]*?Task-chip effort selection \| `unavailable` unless runtime-observed/,
+  /Task-chip model selection \| `mapped` when[^|]*?otherwise `unavailable`[\s\S]*?Task-chip effort selection \| `unavailable` unless runtime-observed/,
 );
 
 for (const sharedCorePath of sharedCorePaths) {

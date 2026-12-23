@@ -41,12 +41,12 @@ const adapter = readRepositoryFile(adapterPath);
 requireMatch(
   "the mapping does not state the current documentation refresh scope",
   adapter,
-  /refreshed on 2026-08-30[\s\S]*?agent-view documentation[\s\S]*?desktop task-chip documentation/,
+  /refreshed on 2026-12-23[\s\S]*?agent-view documentation[\s\S]*?desktop task-chip documentation/,
 );
 requireMatch(
   "the mapping does not distinguish undocumented desktop task-chip model or effort controls",
   adapter,
-  /does not document per-chip model or effort fields/,
+  /does not document a per-suggestion effort field/,
 );
 requireMatch(
   "the AO-018 section is missing",
@@ -69,14 +69,14 @@ requireMatch(
   /Do not embed concrete model aliases or effort values in that prompt/,
 );
 requireMatch(
-  "the mapping overclaims an agent-view effort dispatch-input command",
+  "the agent-view effort dispatch-input command is not version-gated",
   adapter,
-  /does not claim a documented `\/effort` dispatch-input command for agent view/,
+  /On 2\.1\.299 or later, `\/effort <level>` in the dispatch input/,
 );
 requireMatch(
-  "the desktop task-chip path does not mark model selection unavailable by default",
+  "the desktop task-chip path does not bound model selection to an available control",
   adapter,
-  /Task-chip model selection \| `unavailable` unless runtime-observed/,
+  /Task-chip model selection \| `mapped` when `Options` or an observed model field is available, otherwise `unavailable`/,
 );
 requireMatch(
   "the desktop task-chip path does not mark effort selection unavailable by default",
