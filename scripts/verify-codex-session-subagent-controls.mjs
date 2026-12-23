@@ -61,7 +61,7 @@ const launchMapping = readRepositoryFile(launchMappingPath);
 requireMatch(
   "the mapping does not state the AO-034 documentation refresh scope",
   mapping,
-  /refreshed on 2026-08-30[\s\S]*?developer slash commands, hooks, subagents, app-server, SDK thread creation, and changelog model-switching notes/,
+  /refreshed on 2026-12-23[\s\S]*?developer slash commands, hooks, subagents, app-server, and SDK thread creation[\s\S]*?No task, fork, message, or subagent was dispatched/,
 );
 requireMatch(
   "current-session observation and correction section is missing",
@@ -82,6 +82,16 @@ requireMatch(
   "parent follow-up correction is not bounded as a parent control-plane action",
   mapping,
   /`send_message_to_thread`[\s\S]*?parent control-plane action for a follow-up request/,
+);
+requireMatch(
+  "follow-up messaging does not require human authorization",
+  mapping,
+  /only when the human user explicitly authorizes messaging that task/,
+);
+requireMatch(
+  "app-server thread model/effort fields are overclaimed or missing",
+  mapping,
+  /`model` and `reasoningEffort`[\s\S]*?not per-turn execution telemetry/,
 );
 requireMatch(
   "AO-032 pause/relaunch fallback is not defined",
@@ -111,12 +121,12 @@ requireMatch(
 requireMatch(
   "SDK thread creation and fork controls are not mapped",
   mapping,
-  /TypeScript `startThread\(\)`[\s\S]*?Python `thread_start\(model=.*?model_reasoning_effort/,
+  /TypeScript `startThread\(\{ model, modelReasoningEffort \}\)`[\s\S]*?Python `thread_start\(model=[\s\S]*?`run\(effort=/,
 );
 requireMatch(
   "subagent identifier visibility is overclaimed or missing",
   mapping,
-  /Identifier visibility is `correlatable` only when the client exposes agent threads or app-server source-kind filters; otherwise `unknown`/,
+  /Identifier visibility is `correlatable` only when the client exposes agent threads, subagent hook `agent_id`, or app-server subagent thread metadata; otherwise `unknown`/,
 );
 requireMatch(
   "normalized AO-034 probe facts are missing",
